@@ -122,11 +122,11 @@ python run_tests.py
 
 本项目在设计与实现过程中参考了以下开源项目与技术资料：
 
-- [UnipusAI-Helper（上游项目，基于提交 58c48a2）](https://github.com/YSJohnson/UnipusAI-Helper)
+- [UnipusAI-Helper](https://github.com/YSJohnson/UnipusAI-Helper) — 上游项目，基于提交 58c48a2
 - [优学院内容与答案接口](https://ucontent.unipus.cn)
 - [优学院统一登录](https://sso.unipus.cn)
 - [优学院测验页接口](https://uexercise.unipus.cn)
-- [SSmJaE/UnipusHelper（U 校园课程与作业列表实现参考）](https://github.com/SSmJaE/UnipusHelper)
+- [SSmJaE/UnipusHelper](https://github.com/SSmJaE/UnipusHelper) — U 校园课程与作业列表实现参考
 
 感谢原作者的公开工作。
 
