@@ -89,13 +89,19 @@ U 校园助手在上游 UnipusAI-Helper 的基础上重写算法层：把散在�
 
 ## 直接下载
 
-成品挂在 GitHub Release（不进 Git 历史）：[UnipusAI-Helper-3.9.18-algo-win64.zip](https://github.com/XxxGBRCxxX/unipus-helper/releases/tag/v3.9.18)（103,289,561 字节 / 98.5 MB，解压 240 MB，免安装）
+本仓库自带可运行成品：
+
+```
+https://github.com/XxxGBRCxxX/unipus-helper/raw/main/dist/UnipusAI-Helper-3.9.18-algo-win64.zip
+```
+
+[点此直接下载](https://github.com/XxxGBRCxxX/unipus-helper/raw/main/dist/UnipusAI-Helper-3.9.18-algo-win64.zip)（103,289,561 字节 / 98.50 MB）—— 也可以到仓库 dist/ 目录自己取。
 
 ```
 SHA256  74dba007f73d62ea1c68b37edeb8c546947de8370c22c48800ab81a4ae599c4f
 ```
 
-解压后运行 `UnipusAI-Helper/UnipusAI-Helper.exe`。首次启动会自检 Python / Edge / FFmpeg；配置在 `config.json`（仓库里那份是空模板，账号与 API Key 自己填）。扎成 zip 的成品不进 Git 历史，只挂在 Releases。
+解压后双击 UnipusAI-Helper.exe；算法层与界面同包，首次运行按提示填模型 Key。
 
 ## 快速开始
 
