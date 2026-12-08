@@ -131,15 +131,15 @@ python run_tests.py
 
 ## 引用的资源与接口
 
-- [object Object]
-- [object Object]
-- [object Object]
-- [object Object]
-- [object Object]
-- [object Object]
-- [object Object]
-- [object Object]
-- [object Object]
+- [NealJun/unipus：解密管道与题型键映射的原始出处](https://github.com/NealJun/unipus)
+- [startwish/Uer：被动拦截与表单赋值思路](https://github.com/startwish/Uer)
+- [DMCSWCG/UnipusGetAnswer：自签令牌可行性旁证](https://github.com/DMCSWCG/UnipusGetAnswer)
+- [Duster-Cule/UnipusHelperPro：提交体与题型基类形态](https://github.com/Duster-Cule/UnipusHelperPro)
+- [Infinite-Unexpired-Love/Uschool-Brush-up-on-classes：参考文本与识别规则](https://github.com/Infinite-Unexpired-Love/Uschool-Brush-up-on-classes)
+- [CXRunfree/AutoUnipus：提交回读当判题器的思想](https://github.com/CXRunfree/AutoUnipus)
+- [z5882852/unipus-tool：解密实现旁证与登录接口形态](https://github.com/z5882852/unipus-tool)
+- [uxudjs/UnipusAIAutoPlayer：按总时长摊的想法（否决平均分）](https://github.com/uxudjs/UnipusAIAutoPlayer)
+- [dummerchen/Ucampus：考试页与练习页两类数据源](https://github.com/dummerchen/Ucampus)
 
 ## 关于 Vibe Coding
 
