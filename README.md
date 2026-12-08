@@ -126,6 +126,7 @@ python run_tests.py
 - [优学院内容与答案接口](https://ucontent.unipus.cn)
 - [优学院统一登录](https://sso.unipus.cn)
 - [优学院测验页接口](https://uexercise.unipus.cn)
+- [SSmJaE/UnipusHelper（U 校园课程与作业列表实现参考）](https://github.com/SSmJaE/UnipusHelper)
 
 感谢原作者的公开工作。
 
