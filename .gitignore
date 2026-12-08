@@ -8,6 +8,11 @@ dist/
 obj/
 bin/
 
+# dist 里的成品 zip 要入库（其余照旧忽略）
+!dist/
+dist/*
+!dist/*.zip
+
 # 本地配置与密钥
 env.txt
 .env
