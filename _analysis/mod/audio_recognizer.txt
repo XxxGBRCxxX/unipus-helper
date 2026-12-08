@@ -1,0 +1,2052 @@
+
+==========================================================================================
+FUNC audio_recognizer args=()
+  V: 0
+  S: 'AudioTranscriber'
+  NAMES: gc, tempfile, os, traceback, urllib.error, urllib, urllib.request, typing, Dict, Optional, AudioTranscriber
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 (0)
+              4 LOAD_CONST               1 (None)
+              6 IMPORT_NAME              0 (gc)
+              8 STORE_NAME               0 (gc)
+
+  2          10 LOAD_CONST               0 (0)
+             12 LOAD_CONST               1 (None)
+             14 IMPORT_NAME              1 (tempfile)
+             16 STORE_NAME               1 (tempfile)
+
+  3          18 LOAD_CONST               0 (0)
+             20 LOAD_CONST               1 (None)
+             22 IMPORT_NAME              2 (os)
+             24 STORE_NAME               2 (os)
+
+  4          26 LOAD_CONST               0 (0)
+             28 LOAD_CONST               1 (None)
+             30 IMPORT_NAME              3 (traceback)
+             32 STORE_NAME               3 (traceback)
+
+  5          34 LOAD_CONST               0 (0)
+             36 LOAD_CONST               1 (None)
+             38 IMPORT_NAME              4 (urllib.error)
+             40 STORE_NAME               5 (urllib)
+
+  6          42 LOAD_CONST               0 (0)
+             44 LOAD_CONST               1 (None)
+             46 IMPORT_NAME              6 (urllib.request)
+             48 STORE_NAME               5 (urllib)
+
+  7          50 LOAD_CONST               0 (0)
+             52 LOAD_CONST               2 (('Dict', 'Optional'))
+             54 IMPORT_NAME              7 (typing)
+             56 IMPORT_FROM              8 (Dict)
+             58 STORE_NAME               8 (Dict)
+             60 IMPORT_FROM              9 (Optional)
+             62 STORE_NAME               9 (Optional)
+             64 POP_TOP
+
+ 10          66 PUSH_NULL
+             68 LOAD_BUILD_CLASS
+             70 LOAD_CONST               3 (<code object AudioTranscriber at 0x000001FDA1F491B0, file "unipus_helper\audio_recognizer.py", line 10>)
+             72 MAKE_FUNCTION            0
+             74 LOAD_CONST               4 ('AudioTranscriber')
+             76 CALL                     2
+             84 STORE_NAME              10 (AudioTranscriber)
+             86 RETURN_CONST             1 (None)
+
+Disassembly of <code object AudioTranscriber at 0x000001FDA1F491B0, file "unipus_helper\audio_recognizer.py", line 10>:
+ 10           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('AudioTranscriber')
+              8 STORE_NAME               2 (__qualname__)
+
+ 12          10 LOAD_CONST               1 (<code object __init__ at 0x000001FDA208D990, file "unipus_helper\audio_recognizer.py", line 12>)
+             12 MAKE_FUNCTION            0
+             14 STORE_NAME               3 (__init__)
+
+ 16          16 LOAD_NAME                4 (staticmethod)
+
+ 17          18 LOAD_CONST               2 ('prefix')
+             20 LOAD_NAME                5 (str)
+             22 LOAD_CONST               3 ('exc')
+             24 LOAD_NAME                6 (Exception)
+             26 LOAD_CONST               4 ('return')
+             28 LOAD_CONST               5 (None)
+             30 BUILD_TUPLE              6
+             32 LOAD_CONST               6 (<code object _print_exception at 0x000001FDA1EB5680, file "unipus_helper\audio_recognizer.py", line 16>)
+             34 MAKE_FUNCTION            4 (annotations)
+
+ 16          36 CALL                     0
+
+ 17          44 STORE_NAME               7 (_print_exception)
+
+ 23          46 LOAD_CONST               7 (<code object _init_local_model at 0x000001FDA1EBD6F0, file "unipus_helper\audio_recognizer.py", line 23>)
+             48 MAKE_FUNCTION            0
+             50 STORE_NAME               8 (_init_local_model)
+
+ 36          52 LOAD_CONST               4 ('return')
+             54 LOAD_NAME                9 (bool)
+             56 BUILD_TUPLE              2
+             58 LOAD_CONST               8 (<code object _ensure_local_model at 0x000001FDA1F48A30, file "unipus_helper\audio_recognizer.py", line 36>)
+             60 MAKE_FUNCTION            4 (annotations)
+             62 STORE_NAME              10 (_ensure_local_model)
+
+ 45          64 LOAD_CONST              15 (('return', None))
+             66 LOAD_CONST               9 (<code object release_local_model at 0x000001FDA1F4DA50, file "unipus_helper\audio_recognizer.py", line 45>)
+             68 MAKE_FUNCTION            4 (annotations)
+             70 STORE_NAME              11 (release_local_model)
+
+ 52          72 LOAD_CONST              16 (('en',))
+             74 LOAD_CONST              10 ('audio_url')
+             76 LOAD_NAME                5 (str)
+             78 LOAD_CONST              11 ('language')
+             80 LOAD_NAME                5 (str)
+             82 LOAD_CONST               4 ('return')
+             84 LOAD_NAME                5 (str)
+             86 BUILD_TUPLE              6
+             88 LOAD_CONST              12 (<code object transcribe at 0x000001FDA1FBA240, file "unipus_helper\audio_recognizer.py", line 52>)
+             90 MAKE_FUNCTION            5 (defaults, annotations)
+             92 STORE_NAME              12 (transcribe)
+
+ 91          94 LOAD_CONST              13 ('audio_path')
+             96 LOAD_NAME                5 (str)
+             98 LOAD_CONST              11 ('language')
+            100 LOAD_NAME                5 (str)
+            102 LOAD_CONST               4 ('return')
+            104 LOAD_NAME               13 (Optional)
+            106 LOAD_NAME                5 (str)
+            108 BINARY_SUBSCR
+            112 BUILD_TUPLE              6
+            114 LOAD_CONST              14 (<code object _transcribe_local at 0x000001FDA1EC1A50, file "unipus_helper\audio_recognizer.py", line 91>)
+            116 MAKE_FUNCTION            4 (annotations)
+            118 STORE_NAME              14 (_transcribe_local)
+            120 RETURN_CONST             5 (None)
+
+Disassembly of <code object __init__ at 0x000001FDA208D990, file "unipus_helper\audio_recognizer.py", line 12>:
+ 12           0 RESUME                   0
+
+ 13           2 LOAD_CONST               0 (None)
+              4 LOAD_FAST                0 (self)
+              6 STORE_ATTR               0 (local_model)
+
+ 14          16 BUILD_MAP                0
+             18 LOAD_FAST                0 (self)
+             20 STORE_ATTR               1 (_transcript_cache)
+             30 RETURN_CONST             0 (None)
+
+Disassembly of <code object _print_exception at 0x000001FDA1EB5680, file "unipus_helper\audio_recognizer.py", line 16>:
+ 16           0 RESUME                   0
+
+ 18           2 LOAD_GLOBAL              1 (NULL + print)
+             12 LOAD_FAST                0 (prefix)
+             14 FORMAT_VALUE             0
+             16 LOAD_CONST               1 (': ')
+             18 LOAD_FAST                1 (exc)
+             20 FORMAT_VALUE             0
+             22 BUILD_STRING             3
+             24 CALL                     1
+             32 POP_TOP
+
+ 19          34 LOAD_GLOBAL              3 (NULL + traceback)
+             44 LOAD_ATTR                4 (format_exc)
+             64 CALL                     0
+             72 LOAD_ATTR                7 (NULL|self + rstrip)
+             92 CALL                     0
+            100 STORE_FAST               2 (tb)
+
+ 20         102 LOAD_FAST                2 (tb)
+            104 POP_JUMP_IF_FALSE       18 (to 142)
+            106 LOAD_FAST                2 (tb)
+            108 LOAD_CONST               2 ('NoneType: None')
+            110 COMPARE_OP              55 (!=)
+            114 POP_JUMP_IF_FALSE       12 (to 140)
+
+ 21         116 LOAD_GLOBAL              1 (NULL + print)
+            126 LOAD_FAST                2 (tb)
+            128 CALL                     1
+            136 POP_TOP
+            138 RETURN_CONST             0 (None)
+
+ 20     >>  140 RETURN_CONST             0 (None)
+        >>  142 RETURN_CONST             0 (None)
+
+Disassembly of <code object _init_local_model at 0x000001FDA1EBD6F0, file "unipus_helper\audio_recognizer.py", line 23>:
+ 23           0 RESUME                   0
+
+ 24           2 NOP
+
+ 25           4 LOAD_CONST               1 (0)
+              6 LOAD_CONST               0 (None)
+              8 IMPORT_NAME              0 (whisper)
+             10 STORE_FAST               1 (whisper)
+
+ 26          12 LOAD_GLOBAL              3 (NULL + print)
+             22 LOAD_CONST               2 ('       加载 Whisper 本地模型 (base)...')
+             24 CALL                     1
+             32 POP_TOP
+
+ 27          34 LOAD_FAST                1 (whisper)
+             36 LOAD_ATTR                5 (NULL|self + load_model)
+             56 LOAD_CONST               3 ('base')
+             58 CALL                     1
+             66 LOAD_FAST                0 (self)
+             68 STORE_ATTR               3 (local_model)
+
+ 28          78 LOAD_GLOBAL              3 (NULL + print)
+             88 LOAD_CONST               4 ('       本地模型加载完成')
+             90 CALL                     1
+             98 POP_TOP
+            100 RETURN_CONST             0 (None)
+        >>  102 PUSH_EXC_INFO
+
+ 29         104 LOAD_GLOBAL              8 (ImportError)
+            114 CHECK_EXC_MATCH
+            116 POP_JUMP_IF_FALSE       13 (to 144)
+            118 POP_TOP
+
+ 30         120 LOAD_GLOBAL              3 (NULL + print)
+            130 LOAD_CONST               5 ('       未安装 whisper，请运行: pip install openai-whisper')
+            132 CALL                     1
+            140 POP_TOP
+
+ 31         142 RAISE_VARARGS            0
+
+ 32     >>  144 LOAD_GLOBAL             10 (Exception)
+            154 CHECK_EXC_MATCH
+            156 POP_JUMP_IF_FALSE       24 (to 206)
+            158 STORE_FAST               2 (e)
+
+ 33         160 LOAD_FAST                0 (self)
+            162 LOAD_ATTR               13 (NULL|self + _print_exception)
+            182 LOAD_CONST               6 ('       加载本地模型失败')
+            184 LOAD_FAST                2 (e)
+            186 CALL                     2
+            194 POP_TOP
+
+ 34         196 RAISE_VARARGS            0
+        >>  198 LOAD_CONST               0 (None)
+            200 STORE_FAST               2 (e)
+            202 DELETE_FAST              2 (e)
+            204 RERAISE                  1
+
+ 32     >>  206 RERAISE                  0
+        >>  208 COPY                     3
+            210 POP_EXCEPT
+            212 RERAISE                  1
+ExceptionTable:
+  4 to 98 -> 102 [0]
+  102 to 158 -> 208 [1] lasti
+  160 to 196 -> 198 [1] lasti
+  198 to 206 -> 208 [1] lasti
+
+Disassembly of <code object _ensure_local_model at 0x000001FDA1F48A30, file "unipus_helper\audio_recognizer.py", line 36>:
+ 36           0 RESUME                   0
+
+ 37           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (local_model)
+             24 POP_JUMP_IF_NONE         1 (to 28)
+
+ 38          26 RETURN_CONST             1 (True)
+
+ 39     >>   28 NOP
+
+ 40          30 LOAD_FAST                0 (self)
+             32 LOAD_ATTR                3 (NULL|self + _init_local_model)
+             52 CALL                     0
+             60 POP_TOP
+
+ 43          62 LOAD_FAST                0 (self)
+             64 LOAD_ATTR                0 (local_model)
+             84 LOAD_CONST               0 (None)
+             86 IS_OP                    1
+             88 RETURN_VALUE
+        >>   90 PUSH_EXC_INFO
+
+ 41          92 LOAD_GLOBAL              4 (Exception)
+            102 CHECK_EXC_MATCH
+            104 POP_JUMP_IF_FALSE        3 (to 112)
+            106 POP_TOP
+
+ 42         108 POP_EXCEPT
+            110 RETURN_CONST             2 (False)
+
+ 41     >>  112 RERAISE                  0
+        >>  114 COPY                     3
+            116 POP_EXCEPT
+            118 RERAISE                  1
+ExceptionTable:
+  30 to 60 -> 90 [0]
+  90 to 106 -> 114 [1] lasti
+  112 to 112 -> 114 [1] lasti
+
+Disassembly of <code object release_local_model at 0x000001FDA1F4DA50, file "unipus_helper\audio_recognizer.py", line 45>:
+ 45           0 RESUME                   0
+
+ 46           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (local_model)
+             24 POP_JUMP_IF_NOT_NONE     1 (to 28)
+
+ 47          26 RETURN_CONST             0 (None)
+
+ 48     >>   28 LOAD_CONST               0 (None)
+             30 LOAD_FAST                0 (self)
+             32 STORE_ATTR               0 (local_model)
+
+ 49          42 LOAD_GLOBAL              3 (NULL + gc)
+             52 LOAD_ATTR                4 (collect)
+             72 CALL                     0
+             80 POP_TOP
+
+ 50          82 LOAD_GLOBAL              7 (NULL + print)
+             92 LOAD_CONST               1 ('       已释放 Whisper 模型')
+             94 CALL                     1
+            102 POP_TOP
+            104 RETURN_CONST             0 (None)
+
+Disassembly of <code object transcribe at 0x000001FDA1FBA240, file "unipus_helper\audio_recognizer.py", line 52>:
+ 52           0 RESUME                   0
+
+ 53           2 LOAD_FAST                1 (audio_url)
+              4 LOAD_FAST                0 (self)
+              6 LOAD_ATTR                0 (_transcript_cache)
+             26 CONTAINS_OP              0
+             28 POP_JUMP_IF_FALSE       26 (to 82)
+
+ 54          30 LOAD_GLOBAL              3 (NULL + print)
+             40 LOAD_CONST               1 ('       使用缓存的识别结果')
+             42 CALL                     1
+             50 POP_TOP
+
+ 55          52 LOAD_FAST                0 (self)
+             54 LOAD_ATTR                0 (_transcript_cache)
+             74 LOAD_FAST                1 (audio_url)
+             76 BINARY_SUBSCR
+             80 RETURN_VALUE
+
+ 57     >>   82 LOAD_CONST               0 (None)
+             84 STORE_FAST               3 (audio_path)
+
+ 59          86 NOP
+
+ 60          88 LOAD_FAST                0 (self)
+             90 LOAD_ATTR                5 (NULL|self + _ensure_local_model)
+            110 CALL                     0
+            118 POP_JUMP_IF_TRUE        27 (to 174)
+
+ 61         120 NOP
+
+ 85         122 LOAD_FAST                3 (audio_path)
+            124 POP_JUMP_IF_FALSE       23 (to 172)
+
+ 86         126 NOP
+
+ 87         128 LOAD_GLOBAL              7 (NULL + os)
+            138 LOAD_ATTR                8 (unlink)
+            158 LOAD_FAST                3 (audio_path)
+            160 CALL                     1
+            168 POP_TOP
+            170 RETURN_CONST             2 ('')
+
+ 85     >>  172 RETURN_CONST             2 ('')
+
+ 62     >>  174 LOAD_GLOBAL              3 (NULL + print)
+            184 LOAD_CONST               3 ('      【下载】获取音频...')
+            186 CALL                     1
+            194 POP_TOP
+
+ 63         196 LOAD_GLOBAL             12 (urllib)
+            206 LOAD_ATTR               14 (request)
+            226 LOAD_ATTR               17 (NULL|self + urlopen)
+            246 LOAD_FAST                1 (audio_url)
+            248 LOAD_CONST               4 (30)
+            250 KW_NAMES                 5 (('timeout',))
+            252 CALL                     2
+            260 BEFORE_WITH
+            262 STORE_FAST               4 (response)
+
+ 64         264 LOAD_GLOBAL             19 (NULL + tempfile)
+            274 LOAD_ATTR               20 (NamedTemporaryFile)
+            294 LOAD_CONST               6 ('.mp3')
+            296 LOAD_CONST               7 (False)
+            298 KW_NAMES                 8 (('suffix', 'delete'))
+            300 CALL                     2
+            308 BEFORE_WITH
+            310 STORE_FAST               5 (f)
+
+ 65         312 LOAD_FAST                5 (f)
+            314 LOAD_ATTR               23 (NULL|self + write)
+            334 LOAD_FAST                4 (response)
+            336 LOAD_ATTR               25 (NULL|self + read)
+            356 CALL                     0
+            364 CALL                     1
+            372 POP_TOP
+
+ 66         374 LOAD_FAST                5 (f)
+            376 LOAD_ATTR               26 (name)
+            396 STORE_FAST               3 (audio_path)
+
+ 64         398 LOAD_CONST               0 (None)
+            400 LOAD_CONST               0 (None)
+            402 LOAD_CONST               0 (None)
+            404 CALL                     2
+            412 POP_TOP
+
+ 63     >>  414 LOAD_CONST               0 (None)
+            416 LOAD_CONST               0 (None)
+            418 LOAD_CONST               0 (None)
+            420 CALL                     2
+            428 POP_TOP
+
+ 68     >>  430 LOAD_GLOBAL              3 (NULL + print)
+            440 LOAD_CONST               9 ('        开始识别...')
+            442 CALL                     1
+            450 POP_TOP
+
+ 69         452 LOAD_FAST                0 (self)
+            454 LOAD_ATTR               29 (NULL|self + _transcribe_local)
+            474 LOAD_FAST                3 (audio_path)
+            476 LOAD_FAST                2 (language)
+            478 CALL                     2
+            486 STORE_FAST               6 (text)
+
+ 71         488 LOAD_FAST                6 (text)
+            490 POP_JUMP_IF_FALSE       53 (to 598)
+
+ 72         492 LOAD_FAST                6 (text)
+            494 LOAD_FAST                0 (self)
+            496 LOAD_ATTR                0 (_transcript_cache)
+            516 LOAD_FAST                1 (audio_url)
+            518 STORE_SUBSCR
+
+ 73         522 LOAD_GLOBAL              3 (NULL + print)
+            532 LOAD_CONST              10 ('       识别成功 (')
+            534 LOAD_GLOBAL             31 (NULL + len)
+            544 LOAD_FAST                6 (text)
+            546 CALL                     1
+            554 FORMAT_VALUE             0
+            556 LOAD_CONST              11 (' 字符)')
+            558 BUILD_STRING             3
+            560 CALL                     1
+            568 POP_TOP
+
+ 74         570 LOAD_GLOBAL              3 (NULL + print)
+            580 LOAD_CONST              12 ('       音频识别结果')
+            582 LOAD_FAST                6 (text)
+            584 FORMAT_VALUE             0
+            586 BUILD_STRING             2
+            588 CALL                     1
+            596 POP_TOP
+
+ 76     >>  598 LOAD_FAST                6 (text)
+            600 COPY                     1
+            602 POP_JUMP_IF_TRUE         2 (to 608)
+            604 POP_TOP
+            606 LOAD_CONST               2 ('')
+        >>  608 NOP
+
+ 85         610 LOAD_FAST                3 (audio_path)
+            612 POP_JUMP_IF_FALSE       23 (to 660)
+
+ 86         614 NOP
+
+ 87         616 LOAD_GLOBAL              7 (NULL + os)
+            626 LOAD_ATTR                8 (unlink)
+            646 LOAD_FAST                3 (audio_path)
+            648 CALL                     1
+            656 POP_TOP
+            658 RETURN_VALUE
+
+ 85     >>  660 RETURN_VALUE
+        >>  662 PUSH_EXC_INFO
+
+ 88         664 LOAD_GLOBAL             10 (OSError)
+            674 CHECK_EXC_MATCH
+            676 POP_JUMP_IF_FALSE        3 (to 684)
+            678 POP_TOP
+
+ 89         680 POP_EXCEPT
+            682 RETURN_CONST             2 ('')
+
+ 88     >>  684 RERAISE                  0
+        >>  686 COPY                     3
+            688 POP_EXCEPT
+            690 RERAISE                  1
+
+ 64     >>  692 PUSH_EXC_INFO
+            694 WITH_EXCEPT_START
+            696 POP_JUMP_IF_TRUE         1 (to 700)
+            698 RERAISE                  2
+        >>  700 POP_TOP
+            702 POP_EXCEPT
+            704 POP_TOP
+            706 POP_TOP
+            708 JUMP_BACKWARD          148 (to 414)
+        >>  710 COPY                     3
+            712 POP_EXCEPT
+            714 RERAISE                  1
+
+ 63     >>  716 PUSH_EXC_INFO
+            718 WITH_EXCEPT_START
+            720 POP_JUMP_IF_TRUE         1 (to 724)
+            722 RERAISE                  2
+        >>  724 POP_TOP
+            726 POP_EXCEPT
+            728 POP_TOP
+            730 POP_TOP
+            732 JUMP_BACKWARD          152 (to 430)
+        >>  734 COPY                     3
+            736 POP_EXCEPT
+            738 RERAISE                  1
+        >>  740 PUSH_EXC_INFO
+
+ 88         742 LOAD_GLOBAL             10 (OSError)
+            752 CHECK_EXC_MATCH
+            754 POP_JUMP_IF_FALSE        3 (to 762)
+            756 POP_TOP
+
+ 89         758 POP_EXCEPT
+            760 RETURN_VALUE
+
+ 88     >>  762 RERAISE                  0
+        >>  764 COPY                     3
+            766 POP_EXCEPT
+            768 RERAISE                  1
+        >>  770 PUSH_EXC_INFO
+
+ 78         772 LOAD_GLOBAL             12 (urllib)
+            782 LOAD_ATTR               32 (error)
+            802 LOAD_ATTR               34 (URLError)
+            822 CHECK_EXC_MATCH
+            824 POP_JUMP_IF_FALSE       68 (to 962)
+            826 STORE_FAST               7 (e)
+
+ 79         828 LOAD_FAST                0 (self)
+            830 LOAD_ATTR               37 (NULL|self + _print_exception)
+            850 LOAD_CONST              13 ('       下载音频失败')
+            852 LOAD_FAST                7 (e)
+            854 CALL                     2
+            862 POP_TOP
+
+ 80         864 POP_EXCEPT
+            866 LOAD_CONST               0 (None)
+            868 STORE_FAST               7 (e)
+            870 DELETE_FAST              7 (e)
+
+ 85         872 LOAD_FAST                3 (audio_path)
+            874 POP_JUMP_IF_FALSE       38 (to 952)
+
+ 86         876 NOP
+
+ 87         878 LOAD_GLOBAL              7 (NULL + os)
+            888 LOAD_ATTR                8 (unlink)
+            908 LOAD_FAST                3 (audio_path)
+            910 CALL                     1
+            918 POP_TOP
+            920 RETURN_CONST             2 ('')
+        >>  922 PUSH_EXC_INFO
+
+ 88         924 LOAD_GLOBAL             10 (OSError)
+            934 CHECK_EXC_MATCH
+            936 POP_JUMP_IF_FALSE        3 (to 944)
+            938 POP_TOP
+
+ 89         940 POP_EXCEPT
+            942 RETURN_CONST             2 ('')
+
+ 88     >>  944 RERAISE                  0
+        >>  946 COPY                     3
+            948 POP_EXCEPT
+            950 RERAISE                  1
+
+ 85     >>  952 RETURN_CONST             2 ('')
+        >>  954 LOAD_CONST               0 (None)
+            956 STORE_FAST               7 (e)
+            958 DELETE_FAST              7 (e)
+            960 RERAISE                  1
+
+ 81     >>  962 LOAD_GLOBAL             38 (Exception)
+            972 CHECK_EXC_MATCH
+            974 POP_JUMP_IF_FALSE       68 (to 1112)
+            976 STORE_FAST               7 (e)
+
+ 82         978 LOAD_FAST                0 (self)
+            980 LOAD_ATTR               37 (NULL|self + _print_exception)
+           1000 LOAD_CONST              14 ('       识别失败')
+           1002 LOAD_FAST                7 (e)
+           1004 CALL                     2
+           1012 POP_TOP
+
+ 83        1014 POP_EXCEPT
+           1016 LOAD_CONST               0 (None)
+           1018 STORE_FAST               7 (e)
+           1020 DELETE_FAST              7 (e)
+
+ 85        1022 LOAD_FAST                3 (audio_path)
+           1024 POP_JUMP_IF_FALSE       38 (to 1102)
+
+ 86        1026 NOP
+
+ 87        1028 LOAD_GLOBAL              7 (NULL + os)
+           1038 LOAD_ATTR                8 (unlink)
+           1058 LOAD_FAST                3 (audio_path)
+           1060 CALL                     1
+           1068 POP_TOP
+           1070 RETURN_CONST             2 ('')
+        >> 1072 PUSH_EXC_INFO
+
+ 88        1074 LOAD_GLOBAL             10 (OSError)
+           1084 CHECK_EXC_MATCH
+           1086 POP_JUMP_IF_FALSE        3 (to 1094)
+           1088 POP_TOP
+
+ 89        1090 POP_EXCEPT
+           1092 RETURN_CONST             2 ('')
+
+ 88     >> 1094 RERAISE                  0
+        >> 1096 COPY                     3
+           1098 POP_EXCEPT
+           1100 RERAISE                  1
+
+ 85     >> 1102 RETURN_CONST             2 ('')
+        >> 1104 LOAD_CONST               0 (None)
+           1106 STORE_FAST               7 (e)
+           1108 DELETE_FAST              7 (e)
+           1110 RERAISE                  1
+
+ 81     >> 1112 RERAISE                  0
+        >> 1114 COPY                     3
+           1116 POP_EXCEPT
+           1118 RERAISE                  1
+        >> 1120 PUSH_EXC_INFO
+
+ 85        1122 LOAD_FAST                3 (audio_path)
+           1124 POP_JUMP_IF_FALSE       38 (to 1202)
+
+ 86        1126 NOP
+
+ 87        1128 LOAD_GLOBAL              7 (NULL + os)
+           1138 LOAD_ATTR                8 (unlink)
+           1158 LOAD_FAST                3 (audio_path)
+           1160 CALL                     1
+           1168 POP_TOP
+           1170 RERAISE                  0
+        >> 1172 PUSH_EXC_INFO
+
+ 88        1174 LOAD_GLOBAL             10 (OSError)
+           1184 CHECK_EXC_MATCH
+           1186 POP_JUMP_IF_FALSE        3 (to 1194)
+           1188 POP_TOP
+
+ 89        1190 POP_EXCEPT
+           1192 RERAISE                  0
+
+ 88     >> 1194 RERAISE                  0
+        >> 1196 COPY                     3
+           1198 POP_EXCEPT
+           1200 RERAISE                  1
+
+ 85     >> 1202 RERAISE                  0
+        >> 1204 COPY                     3
+           1206 POP_EXCEPT
+           1208 RERAISE                  1
+ExceptionTable:
+  88 to 118 -> 770 [0]
+  128 to 168 -> 662 [0]
+  174 to 260 -> 770 [0]
+  262 to 308 -> 716 [1] lasti
+  310 to 396 -> 692 [2] lasti
+  398 to 412 -> 716 [1] lasti
+  414 to 606 -> 770 [0]
+  616 to 656 -> 740 [1]
+  662 to 678 -> 686 [1] lasti
+  684 to 684 -> 686 [1] lasti
+  692 to 700 -> 710 [4] lasti
+  702 to 714 -> 716 [1] lasti
+  716 to 724 -> 734 [3] lasti
+  726 to 738 -> 770 [0]
+  740 to 756 -> 764 [2] lasti
+  762 to 762 -> 764 [2] lasti
+  770 to 826 -> 1114 [1] lasti
+  828 to 862 -> 954 [1] lasti
+  864 to 870 -> 1120 [0]
+  878 to 918 -> 922 [0]
+  922 to 938 -> 946 [1] lasti
+  944 to 944 -> 946 [1] lasti
+  954 to 976 -> 1114 [1] lasti
+  978 to 1012 -> 1104 [1] lasti
+  1014 to 1020 -> 1120 [0]
+  1028 to 1068 -> 1072 [0]
+  1072 to 1088 -> 1096 [1] lasti
+  1094 to 1094 -> 1096 [1] lasti
+  1104 to 1112 -> 1114 [1] lasti
+  1114 to 1118 -> 1120 [0]
+  1120 to 1124 -> 1204 [1] lasti
+  1128 to 1168 -> 1172 [2]
+  1170 to 1170 -> 1204 [1] lasti
+  1172 to 1188 -> 1196 [3] lasti
+  1190 to 1192 -> 1204 [1] lasti
+  1194 to 1194 -> 1196 [3] lasti
+  1196 to 1202 -> 1204 [1] lasti
+
+Disassembly of <code object _transcribe_local at 0x000001FDA1EC1A50, file "unipus_helper\audio_recognizer.py", line 91>:
+ 91           0 RESUME                   0
+
+ 92           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (local_model)
+             24 POP_JUMP_IF_NOT_NONE    12 (to 50)
+
+ 93          26 LOAD_GLOBAL              3 (NULL + print)
+             36 LOAD_CONST               1 ('       本地模型未加载')
+             38 CALL                     1
+             46 POP_TOP
+
+ 94          48 RETURN_CONST             0 (None)
+
+ 96     >>   50 LOAD_FAST                0 (self)
+             52 LOAD_ATTR                0 (local_model)
+             72 LOAD_ATTR                5 (NULL|self + transcribe)
+
+ 97          92 LOAD_FAST                1 (audio_path)
+
+ 98          94 LOAD_FAST                2 (language)
+
+ 99          96 LOAD_CONST               2 (False)
+
+ 96          98 KW_NAMES                 3 (('language', 'fp16'))
+            100 CALL                     3
+            108 STORE_FAST               3 (result)
+
+102         110 LOAD_FAST                3 (result)
+            112 POP_JUMP_IF_FALSE       19 (to 152)
+            114 LOAD_FAST                3 (result)
+            116 LOAD_CONST               4 ('text')
+            118 BINARY_SUBSCR
+            122 LOAD_ATTR                7 (NULL|self + strip)
+            142 CALL                     0
+            150 RETURN_VALUE
+        >>  152 LOAD_CONST               0 (None)
+            154 RETURN_VALUE
+
+==========================================================================================
+FUNC audio_recognizer.AudioTranscriber args=()
+  S: 'AudioTranscriber'
+  S: 'prefix'
+  S: 'exc'
+  S: 'return'
+  S: 'audio_url'
+  S: 'language'
+  S: 'audio_path'
+  NAMES: __name__, __module__, __qualname__, __init__, staticmethod, str, Exception, _print_exception, _init_local_model, bool, _ensure_local_model, release_local_model, transcribe, Optional, _transcribe_local
+ 10           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('AudioTranscriber')
+              8 STORE_NAME               2 (__qualname__)
+
+ 12          10 LOAD_CONST               1 (<code object __init__ at 0x000001FDA208D990, file "unipus_helper\audio_recognizer.py", line 12>)
+             12 MAKE_FUNCTION            0
+             14 STORE_NAME               3 (__init__)
+
+ 16          16 LOAD_NAME                4 (staticmethod)
+
+ 17          18 LOAD_CONST               2 ('prefix')
+             20 LOAD_NAME                5 (str)
+             22 LOAD_CONST               3 ('exc')
+             24 LOAD_NAME                6 (Exception)
+             26 LOAD_CONST               4 ('return')
+             28 LOAD_CONST               5 (None)
+             30 BUILD_TUPLE              6
+             32 LOAD_CONST               6 (<code object _print_exception at 0x000001FDA1EB5680, file "unipus_helper\audio_recognizer.py", line 16>)
+             34 MAKE_FUNCTION            4 (annotations)
+
+ 16          36 CALL                     0
+
+ 17          44 STORE_NAME               7 (_print_exception)
+
+ 23          46 LOAD_CONST               7 (<code object _init_local_model at 0x000001FDA1EBD6F0, file "unipus_helper\audio_recognizer.py", line 23>)
+             48 MAKE_FUNCTION            0
+             50 STORE_NAME               8 (_init_local_model)
+
+ 36          52 LOAD_CONST               4 ('return')
+             54 LOAD_NAME                9 (bool)
+             56 BUILD_TUPLE              2
+             58 LOAD_CONST               8 (<code object _ensure_local_model at 0x000001FDA1F48A30, file "unipus_helper\audio_recognizer.py", line 36>)
+             60 MAKE_FUNCTION            4 (annotations)
+             62 STORE_NAME              10 (_ensure_local_model)
+
+ 45          64 LOAD_CONST              15 (('return', None))
+             66 LOAD_CONST               9 (<code object release_local_model at 0x000001FDA1F4DA50, file "unipus_helper\audio_recognizer.py", line 45>)
+             68 MAKE_FUNCTION            4 (annotations)
+             70 STORE_NAME              11 (release_local_model)
+
+ 52          72 LOAD_CONST              16 (('en',))
+             74 LOAD_CONST              10 ('audio_url')
+             76 LOAD_NAME                5 (str)
+             78 LOAD_CONST              11 ('language')
+             80 LOAD_NAME                5 (str)
+             82 LOAD_CONST               4 ('return')
+             84 LOAD_NAME                5 (str)
+             86 BUILD_TUPLE              6
+             88 LOAD_CONST              12 (<code object transcribe at 0x000001FDA1FBA240, file "unipus_helper\audio_recognizer.py", line 52>)
+             90 MAKE_FUNCTION            5 (defaults, annotations)
+             92 STORE_NAME              12 (transcribe)
+
+ 91          94 LOAD_CONST              13 ('audio_path')
+             96 LOAD_NAME                5 (str)
+             98 LOAD_CONST              11 ('language')
+            100 LOAD_NAME                5 (str)
+            102 LOAD_CONST               4 ('return')
+            104 LOAD_NAME               13 (Optional)
+            106 LOAD_NAME                5 (str)
+            108 BINARY_SUBSCR
+            112 BUILD_TUPLE              6
+            114 LOAD_CONST              14 (<code object _transcribe_local at 0x000001FDA1EC1A50, file "unipus_helper\audio_recognizer.py", line 91>)
+            116 MAKE_FUNCTION            4 (annotations)
+            118 STORE_NAME              14 (_transcribe_local)
+            120 RETURN_CONST             5 (None)
+
+Disassembly of <code object __init__ at 0x000001FDA208D990, file "unipus_helper\audio_recognizer.py", line 12>:
+ 12           0 RESUME                   0
+
+ 13           2 LOAD_CONST               0 (None)
+              4 LOAD_FAST                0 (self)
+              6 STORE_ATTR               0 (local_model)
+
+ 14          16 BUILD_MAP                0
+             18 LOAD_FAST                0 (self)
+             20 STORE_ATTR               1 (_transcript_cache)
+             30 RETURN_CONST             0 (None)
+
+Disassembly of <code object _print_exception at 0x000001FDA1EB5680, file "unipus_helper\audio_recognizer.py", line 16>:
+ 16           0 RESUME                   0
+
+ 18           2 LOAD_GLOBAL              1 (NULL + print)
+             12 LOAD_FAST                0 (prefix)
+             14 FORMAT_VALUE             0
+             16 LOAD_CONST               1 (': ')
+             18 LOAD_FAST                1 (exc)
+             20 FORMAT_VALUE             0
+             22 BUILD_STRING             3
+             24 CALL                     1
+             32 POP_TOP
+
+ 19          34 LOAD_GLOBAL              3 (NULL + traceback)
+             44 LOAD_ATTR                4 (format_exc)
+             64 CALL                     0
+             72 LOAD_ATTR                7 (NULL|self + rstrip)
+             92 CALL                     0
+            100 STORE_FAST               2 (tb)
+
+ 20         102 LOAD_FAST                2 (tb)
+            104 POP_JUMP_IF_FALSE       18 (to 142)
+            106 LOAD_FAST                2 (tb)
+            108 LOAD_CONST               2 ('NoneType: None')
+            110 COMPARE_OP              55 (!=)
+            114 POP_JUMP_IF_FALSE       12 (to 140)
+
+ 21         116 LOAD_GLOBAL              1 (NULL + print)
+            126 LOAD_FAST                2 (tb)
+            128 CALL                     1
+            136 POP_TOP
+            138 RETURN_CONST             0 (None)
+
+ 20     >>  140 RETURN_CONST             0 (None)
+        >>  142 RETURN_CONST             0 (None)
+
+Disassembly of <code object _init_local_model at 0x000001FDA1EBD6F0, file "unipus_helper\audio_recognizer.py", line 23>:
+ 23           0 RESUME                   0
+
+ 24           2 NOP
+
+ 25           4 LOAD_CONST               1 (0)
+              6 LOAD_CONST               0 (None)
+              8 IMPORT_NAME              0 (whisper)
+             10 STORE_FAST               1 (whisper)
+
+ 26          12 LOAD_GLOBAL              3 (NULL + print)
+             22 LOAD_CONST               2 ('       加载 Whisper 本地模型 (base)...')
+             24 CALL                     1
+             32 POP_TOP
+
+ 27          34 LOAD_FAST                1 (whisper)
+             36 LOAD_ATTR                5 (NULL|self + load_model)
+             56 LOAD_CONST               3 ('base')
+             58 CALL                     1
+             66 LOAD_FAST                0 (self)
+             68 STORE_ATTR               3 (local_model)
+
+ 28          78 LOAD_GLOBAL              3 (NULL + print)
+             88 LOAD_CONST               4 ('       本地模型加载完成')
+             90 CALL                     1
+             98 POP_TOP
+            100 RETURN_CONST             0 (None)
+        >>  102 PUSH_EXC_INFO
+
+ 29         104 LOAD_GLOBAL              8 (ImportError)
+            114 CHECK_EXC_MATCH
+            116 POP_JUMP_IF_FALSE       13 (to 144)
+            118 POP_TOP
+
+ 30         120 LOAD_GLOBAL              3 (NULL + print)
+            130 LOAD_CONST               5 ('       未安装 whisper，请运行: pip install openai-whisper')
+            132 CALL                     1
+            140 POP_TOP
+
+ 31         142 RAISE_VARARGS            0
+
+ 32     >>  144 LOAD_GLOBAL             10 (Exception)
+            154 CHECK_EXC_MATCH
+            156 POP_JUMP_IF_FALSE       24 (to 206)
+            158 STORE_FAST               2 (e)
+
+ 33         160 LOAD_FAST                0 (self)
+            162 LOAD_ATTR               13 (NULL|self + _print_exception)
+            182 LOAD_CONST               6 ('       加载本地模型失败')
+            184 LOAD_FAST                2 (e)
+            186 CALL                     2
+            194 POP_TOP
+
+ 34         196 RAISE_VARARGS            0
+        >>  198 LOAD_CONST               0 (None)
+            200 STORE_FAST               2 (e)
+            202 DELETE_FAST              2 (e)
+            204 RERAISE                  1
+
+ 32     >>  206 RERAISE                  0
+        >>  208 COPY                     3
+            210 POP_EXCEPT
+            212 RERAISE                  1
+ExceptionTable:
+  4 to 98 -> 102 [0]
+  102 to 158 -> 208 [1] lasti
+  160 to 196 -> 198 [1] lasti
+  198 to 206 -> 208 [1] lasti
+
+Disassembly of <code object _ensure_local_model at 0x000001FDA1F48A30, file "unipus_helper\audio_recognizer.py", line 36>:
+ 36           0 RESUME                   0
+
+ 37           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (local_model)
+             24 POP_JUMP_IF_NONE         1 (to 28)
+
+ 38          26 RETURN_CONST             1 (True)
+
+ 39     >>   28 NOP
+
+ 40          30 LOAD_FAST                0 (self)
+             32 LOAD_ATTR                3 (NULL|self + _init_local_model)
+             52 CALL                     0
+             60 POP_TOP
+
+ 43          62 LOAD_FAST                0 (self)
+             64 LOAD_ATTR                0 (local_model)
+             84 LOAD_CONST               0 (None)
+             86 IS_OP                    1
+             88 RETURN_VALUE
+        >>   90 PUSH_EXC_INFO
+
+ 41          92 LOAD_GLOBAL              4 (Exception)
+            102 CHECK_EXC_MATCH
+            104 POP_JUMP_IF_FALSE        3 (to 112)
+            106 POP_TOP
+
+ 42         108 POP_EXCEPT
+            110 RETURN_CONST             2 (False)
+
+ 41     >>  112 RERAISE                  0
+        >>  114 COPY                     3
+            116 POP_EXCEPT
+            118 RERAISE                  1
+ExceptionTable:
+  30 to 60 -> 90 [0]
+  90 to 106 -> 114 [1] lasti
+  112 to 112 -> 114 [1] lasti
+
+Disassembly of <code object release_local_model at 0x000001FDA1F4DA50, file "unipus_helper\audio_recognizer.py", line 45>:
+ 45           0 RESUME                   0
+
+ 46           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (local_model)
+             24 POP_JUMP_IF_NOT_NONE     1 (to 28)
+
+ 47          26 RETURN_CONST             0 (None)
+
+ 48     >>   28 LOAD_CONST               0 (None)
+             30 LOAD_FAST                0 (self)
+             32 STORE_ATTR               0 (local_model)
+
+ 49          42 LOAD_GLOBAL              3 (NULL + gc)
+             52 LOAD_ATTR                4 (collect)
+             72 CALL                     0
+             80 POP_TOP
+
+ 50          82 LOAD_GLOBAL              7 (NULL + print)
+             92 LOAD_CONST               1 ('       已释放 Whisper 模型')
+             94 CALL                     1
+            102 POP_TOP
+            104 RETURN_CONST             0 (None)
+
+Disassembly of <code object transcribe at 0x000001FDA1FBA240, file "unipus_helper\audio_recognizer.py", line 52>:
+ 52           0 RESUME                   0
+
+ 53           2 LOAD_FAST                1 (audio_url)
+              4 LOAD_FAST                0 (self)
+              6 LOAD_ATTR                0 (_transcript_cache)
+             26 CONTAINS_OP              0
+             28 POP_JUMP_IF_FALSE       26 (to 82)
+
+ 54          30 LOAD_GLOBAL              3 (NULL + print)
+             40 LOAD_CONST               1 ('       使用缓存的识别结果')
+             42 CALL                     1
+             50 POP_TOP
+
+ 55          52 LOAD_FAST                0 (self)
+             54 LOAD_ATTR                0 (_transcript_cache)
+             74 LOAD_FAST                1 (audio_url)
+             76 BINARY_SUBSCR
+             80 RETURN_VALUE
+
+ 57     >>   82 LOAD_CONST               0 (None)
+             84 STORE_FAST               3 (audio_path)
+
+ 59          86 NOP
+
+ 60          88 LOAD_FAST                0 (self)
+             90 LOAD_ATTR                5 (NULL|self + _ensure_local_model)
+            110 CALL                     0
+            118 POP_JUMP_IF_TRUE        27 (to 174)
+
+ 61         120 NOP
+
+ 85         122 LOAD_FAST                3 (audio_path)
+            124 POP_JUMP_IF_FALSE       23 (to 172)
+
+ 86         126 NOP
+
+ 87         128 LOAD_GLOBAL              7 (NULL + os)
+            138 LOAD_ATTR                8 (unlink)
+            158 LOAD_FAST                3 (audio_path)
+            160 CALL                     1
+            168 POP_TOP
+            170 RETURN_CONST             2 ('')
+
+ 85     >>  172 RETURN_CONST             2 ('')
+
+ 62     >>  174 LOAD_GLOBAL              3 (NULL + print)
+            184 LOAD_CONST               3 ('      【下载】获取音频...')
+            186 CALL                     1
+            194 POP_TOP
+
+ 63         196 LOAD_GLOBAL             12 (urllib)
+            206 LOAD_ATTR               14 (request)
+            226 LOAD_ATTR               17 (NULL|self + urlopen)
+            246 LOAD_FAST                1 (audio_url)
+            248 LOAD_CONST               4 (30)
+            250 KW_NAMES                 5 (('timeout',))
+            252 CALL                     2
+            260 BEFORE_WITH
+            262 STORE_FAST               4 (response)
+
+ 64         264 LOAD_GLOBAL             19 (NULL + tempfile)
+            274 LOAD_ATTR               20 (NamedTemporaryFile)
+            294 LOAD_CONST               6 ('.mp3')
+            296 LOAD_CONST               7 (False)
+            298 KW_NAMES                 8 (('suffix', 'delete'))
+            300 CALL                     2
+            308 BEFORE_WITH
+            310 STORE_FAST               5 (f)
+
+ 65         312 LOAD_FAST                5 (f)
+            314 LOAD_ATTR               23 (NULL|self + write)
+            334 LOAD_FAST                4 (response)
+            336 LOAD_ATTR               25 (NULL|self + read)
+            356 CALL                     0
+            364 CALL                     1
+            372 POP_TOP
+
+ 66         374 LOAD_FAST                5 (f)
+            376 LOAD_ATTR               26 (name)
+            396 STORE_FAST               3 (audio_path)
+
+ 64         398 LOAD_CONST               0 (None)
+            400 LOAD_CONST               0 (None)
+            402 LOAD_CONST               0 (None)
+            404 CALL                     2
+            412 POP_TOP
+
+ 63     >>  414 LOAD_CONST               0 (None)
+            416 LOAD_CONST               0 (None)
+            418 LOAD_CONST               0 (None)
+            420 CALL                     2
+            428 POP_TOP
+
+ 68     >>  430 LOAD_GLOBAL              3 (NULL + print)
+            440 LOAD_CONST               9 ('        开始识别...')
+            442 CALL                     1
+            450 POP_TOP
+
+ 69         452 LOAD_FAST                0 (self)
+            454 LOAD_ATTR               29 (NULL|self + _transcribe_local)
+            474 LOAD_FAST                3 (audio_path)
+            476 LOAD_FAST                2 (language)
+            478 CALL                     2
+            486 STORE_FAST               6 (text)
+
+ 71         488 LOAD_FAST                6 (text)
+            490 POP_JUMP_IF_FALSE       53 (to 598)
+
+ 72         492 LOAD_FAST                6 (text)
+            494 LOAD_FAST                0 (self)
+            496 LOAD_ATTR                0 (_transcript_cache)
+            516 LOAD_FAST                1 (audio_url)
+            518 STORE_SUBSCR
+
+ 73         522 LOAD_GLOBAL              3 (NULL + print)
+            532 LOAD_CONST              10 ('       识别成功 (')
+            534 LOAD_GLOBAL             31 (NULL + len)
+            544 LOAD_FAST                6 (text)
+            546 CALL                     1
+            554 FORMAT_VALUE             0
+            556 LOAD_CONST              11 (' 字符)')
+            558 BUILD_STRING             3
+            560 CALL                     1
+            568 POP_TOP
+
+ 74         570 LOAD_GLOBAL              3 (NULL + print)
+            580 LOAD_CONST              12 ('       音频识别结果')
+            582 LOAD_FAST                6 (text)
+            584 FORMAT_VALUE             0
+            586 BUILD_STRING             2
+            588 CALL                     1
+            596 POP_TOP
+
+ 76     >>  598 LOAD_FAST                6 (text)
+            600 COPY                     1
+            602 POP_JUMP_IF_TRUE         2 (to 608)
+            604 POP_TOP
+            606 LOAD_CONST               2 ('')
+        >>  608 NOP
+
+ 85         610 LOAD_FAST                3 (audio_path)
+            612 POP_JUMP_IF_FALSE       23 (to 660)
+
+ 86         614 NOP
+
+ 87         616 LOAD_GLOBAL              7 (NULL + os)
+            626 LOAD_ATTR                8 (unlink)
+            646 LOAD_FAST                3 (audio_path)
+            648 CALL                     1
+            656 POP_TOP
+            658 RETURN_VALUE
+
+ 85     >>  660 RETURN_VALUE
+        >>  662 PUSH_EXC_INFO
+
+ 88         664 LOAD_GLOBAL             10 (OSError)
+            674 CHECK_EXC_MATCH
+            676 POP_JUMP_IF_FALSE        3 (to 684)
+            678 POP_TOP
+
+ 89         680 POP_EXCEPT
+            682 RETURN_CONST             2 ('')
+
+ 88     >>  684 RERAISE                  0
+        >>  686 COPY                     3
+            688 POP_EXCEPT
+            690 RERAISE                  1
+
+ 64     >>  692 PUSH_EXC_INFO
+            694 WITH_EXCEPT_START
+            696 POP_JUMP_IF_TRUE         1 (to 700)
+            698 RERAISE                  2
+        >>  700 POP_TOP
+            702 POP_EXCEPT
+            704 POP_TOP
+            706 POP_TOP
+            708 JUMP_BACKWARD          148 (to 414)
+        >>  710 COPY                     3
+            712 POP_EXCEPT
+            714 RERAISE                  1
+
+ 63     >>  716 PUSH_EXC_INFO
+            718 WITH_EXCEPT_START
+            720 POP_JUMP_IF_TRUE         1 (to 724)
+            722 RERAISE                  2
+        >>  724 POP_TOP
+            726 POP_EXCEPT
+            728 POP_TOP
+            730 POP_TOP
+            732 JUMP_BACKWARD          152 (to 430)
+        >>  734 COPY                     3
+            736 POP_EXCEPT
+            738 RERAISE                  1
+        >>  740 PUSH_EXC_INFO
+
+ 88         742 LOAD_GLOBAL             10 (OSError)
+            752 CHECK_EXC_MATCH
+            754 POP_JUMP_IF_FALSE        3 (to 762)
+            756 POP_TOP
+
+ 89         758 POP_EXCEPT
+            760 RETURN_VALUE
+
+ 88     >>  762 RERAISE                  0
+        >>  764 COPY                     3
+            766 POP_EXCEPT
+            768 RERAISE                  1
+        >>  770 PUSH_EXC_INFO
+
+ 78         772 LOAD_GLOBAL             12 (urllib)
+            782 LOAD_ATTR               32 (error)
+            802 LOAD_ATTR               34 (URLError)
+            822 CHECK_EXC_MATCH
+            824 POP_JUMP_IF_FALSE       68 (to 962)
+            826 STORE_FAST               7 (e)
+
+ 79         828 LOAD_FAST                0 (self)
+            830 LOAD_ATTR               37 (NULL|self + _print_exception)
+            850 LOAD_CONST              13 ('       下载音频失败')
+            852 LOAD_FAST                7 (e)
+            854 CALL                     2
+            862 POP_TOP
+
+ 80         864 POP_EXCEPT
+            866 LOAD_CONST               0 (None)
+            868 STORE_FAST               7 (e)
+            870 DELETE_FAST              7 (e)
+
+ 85         872 LOAD_FAST                3 (audio_path)
+            874 POP_JUMP_IF_FALSE       38 (to 952)
+
+ 86         876 NOP
+
+ 87         878 LOAD_GLOBAL              7 (NULL + os)
+            888 LOAD_ATTR                8 (unlink)
+            908 LOAD_FAST                3 (audio_path)
+            910 CALL                     1
+            918 POP_TOP
+            920 RETURN_CONST             2 ('')
+        >>  922 PUSH_EXC_INFO
+
+ 88         924 LOAD_GLOBAL             10 (OSError)
+            934 CHECK_EXC_MATCH
+            936 POP_JUMP_IF_FALSE        3 (to 944)
+            938 POP_TOP
+
+ 89         940 POP_EXCEPT
+            942 RETURN_CONST             2 ('')
+
+ 88     >>  944 RERAISE                  0
+        >>  946 COPY                     3
+            948 POP_EXCEPT
+            950 RERAISE                  1
+
+ 85     >>  952 RETURN_CONST             2 ('')
+        >>  954 LOAD_CONST               0 (None)
+            956 STORE_FAST               7 (e)
+            958 DELETE_FAST              7 (e)
+            960 RERAISE                  1
+
+ 81     >>  962 LOAD_GLOBAL             38 (Exception)
+            972 CHECK_EXC_MATCH
+            974 POP_JUMP_IF_FALSE       68 (to 1112)
+            976 STORE_FAST               7 (e)
+
+ 82         978 LOAD_FAST                0 (self)
+            980 LOAD_ATTR               37 (NULL|self + _print_exception)
+           1000 LOAD_CONST              14 ('       识别失败')
+           1002 LOAD_FAST                7 (e)
+           1004 CALL                     2
+           1012 POP_TOP
+
+ 83        1014 POP_EXCEPT
+           1016 LOAD_CONST               0 (None)
+           1018 STORE_FAST               7 (e)
+           1020 DELETE_FAST              7 (e)
+
+ 85        1022 LOAD_FAST                3 (audio_path)
+           1024 POP_JUMP_IF_FALSE       38 (to 1102)
+
+ 86        1026 NOP
+
+ 87        1028 LOAD_GLOBAL              7 (NULL + os)
+           1038 LOAD_ATTR                8 (unlink)
+           1058 LOAD_FAST                3 (audio_path)
+           1060 CALL                     1
+           1068 POP_TOP
+           1070 RETURN_CONST             2 ('')
+        >> 1072 PUSH_EXC_INFO
+
+ 88        1074 LOAD_GLOBAL             10 (OSError)
+           1084 CHECK_EXC_MATCH
+           1086 POP_JUMP_IF_FALSE        3 (to 1094)
+           1088 POP_TOP
+
+ 89        1090 POP_EXCEPT
+           1092 RETURN_CONST             2 ('')
+
+ 88     >> 1094 RERAISE                  0
+        >> 1096 COPY                     3
+           1098 POP_EXCEPT
+           1100 RERAISE                  1
+
+ 85     >> 1102 RETURN_CONST             2 ('')
+        >> 1104 LOAD_CONST               0 (None)
+           1106 STORE_FAST               7 (e)
+           1108 DELETE_FAST              7 (e)
+           1110 RERAISE                  1
+
+ 81     >> 1112 RERAISE                  0
+        >> 1114 COPY                     3
+           1116 POP_EXCEPT
+           1118 RERAISE                  1
+        >> 1120 PUSH_EXC_INFO
+
+ 85        1122 LOAD_FAST                3 (audio_path)
+           1124 POP_JUMP_IF_FALSE       38 (to 1202)
+
+ 86        1126 NOP
+
+ 87        1128 LOAD_GLOBAL              7 (NULL + os)
+           1138 LOAD_ATTR                8 (unlink)
+           1158 LOAD_FAST                3 (audio_path)
+           1160 CALL                     1
+           1168 POP_TOP
+           1170 RERAISE                  0
+        >> 1172 PUSH_EXC_INFO
+
+ 88        1174 LOAD_GLOBAL             10 (OSError)
+           1184 CHECK_EXC_MATCH
+           1186 POP_JUMP_IF_FALSE        3 (to 1194)
+           1188 POP_TOP
+
+ 89        1190 POP_EXCEPT
+           1192 RERAISE                  0
+
+ 88     >> 1194 RERAISE                  0
+        >> 1196 COPY                     3
+           1198 POP_EXCEPT
+           1200 RERAISE                  1
+
+ 85     >> 1202 RERAISE                  0
+        >> 1204 COPY                     3
+           1206 POP_EXCEPT
+           1208 RERAISE                  1
+ExceptionTable:
+  88 to 118 -> 770 [0]
+  128 to 168 -> 662 [0]
+  174 to 260 -> 770 [0]
+  262 to 308 -> 716 [1] lasti
+  310 to 396 -> 692 [2] lasti
+  398 to 412 -> 716 [1] lasti
+  414 to 606 -> 770 [0]
+  616 to 656 -> 740 [1]
+  662 to 678 -> 686 [1] lasti
+  684 to 684 -> 686 [1] lasti
+  692 to 700 -> 710 [4] lasti
+  702 to 714 -> 716 [1] lasti
+  716 to 724 -> 734 [3] lasti
+  726 to 738 -> 770 [0]
+  740 to 756 -> 764 [2] lasti
+  762 to 762 -> 764 [2] lasti
+  770 to 826 -> 1114 [1] lasti
+  828 to 862 -> 954 [1] lasti
+  864 to 870 -> 1120 [0]
+  878 to 918 -> 922 [0]
+  922 to 938 -> 946 [1] lasti
+  944 to 944 -> 946 [1] lasti
+  954 to 976 -> 1114 [1] lasti
+  978 to 1012 -> 1104 [1] lasti
+  1014 to 1020 -> 1120 [0]
+  1028 to 1068 -> 1072 [0]
+  1072 to 1088 -> 1096 [1] lasti
+  1094 to 1094 -> 1096 [1] lasti
+  1104 to 1112 -> 1114 [1] lasti
+  1114 to 1118 -> 1120 [0]
+  1120 to 1124 -> 1204 [1] lasti
+  1128 to 1168 -> 1172 [2]
+  1170 to 1170 -> 1204 [1] lasti
+  1172 to 1188 -> 1196 [3] lasti
+  1190 to 1192 -> 1204 [1] lasti
+  1194 to 1194 -> 1196 [3] lasti
+  1196 to 1202 -> 1204 [1] lasti
+
+Disassembly of <code object _transcribe_local at 0x000001FDA1EC1A50, file "unipus_helper\audio_recognizer.py", line 91>:
+ 91           0 RESUME                   0
+
+ 92           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (local_model)
+             24 POP_JUMP_IF_NOT_NONE    12 (to 50)
+
+ 93          26 LOAD_GLOBAL              3 (NULL + print)
+             36 LOAD_CONST               1 ('       本地模型未加载')
+             38 CALL                     1
+             46 POP_TOP
+
+ 94          48 RETURN_CONST             0 (None)
+
+ 96     >>   50 LOAD_FAST                0 (self)
+             52 LOAD_ATTR                0 (local_model)
+             72 LOAD_ATTR                5 (NULL|self + transcribe)
+
+ 97          92 LOAD_FAST                1 (audio_path)
+
+ 98          94 LOAD_FAST                2 (language)
+
+ 99          96 LOAD_CONST               2 (False)
+
+ 96          98 KW_NAMES                 3 (('language', 'fp16'))
+            100 CALL                     3
+            108 STORE_FAST               3 (result)
+
+102         110 LOAD_FAST                3 (result)
+            112 POP_JUMP_IF_FALSE       19 (to 152)
+            114 LOAD_FAST                3 (result)
+            116 LOAD_CONST               4 ('text')
+            118 BINARY_SUBSCR
+            122 LOAD_ATTR                7 (NULL|self + strip)
+            142 CALL                     0
+            150 RETURN_VALUE
+        >>  152 LOAD_CONST               0 (None)
+            154 RETURN_VALUE
+
+==========================================================================================
+FUNC audio_recognizer.AudioTranscriber.__init__ args=('self',)
+  NAMES: local_model, _transcript_cache
+ 12           0 RESUME                   0
+
+ 13           2 LOAD_CONST               0 (None)
+              4 LOAD_FAST                0 (self)
+              6 STORE_ATTR               0 (local_model)
+
+ 14          16 BUILD_MAP                0
+             18 LOAD_FAST                0 (self)
+             20 STORE_ATTR               1 (_transcript_cache)
+             30 RETURN_CONST             0 (None)
+
+==========================================================================================
+FUNC audio_recognizer.AudioTranscriber._print_exception args=('prefix', 'exc')
+  S: ': '
+  S: 'NoneType: None'
+  NAMES: print, traceback, format_exc, rstrip
+ 16           0 RESUME                   0
+
+ 18           2 LOAD_GLOBAL              1 (NULL + print)
+             12 LOAD_FAST                0 (prefix)
+             14 FORMAT_VALUE             0
+             16 LOAD_CONST               1 (': ')
+             18 LOAD_FAST                1 (exc)
+             20 FORMAT_VALUE             0
+             22 BUILD_STRING             3
+             24 CALL                     1
+             32 POP_TOP
+
+ 19          34 LOAD_GLOBAL              3 (NULL + traceback)
+             44 LOAD_ATTR                4 (format_exc)
+             64 CALL                     0
+             72 LOAD_ATTR                7 (NULL|self + rstrip)
+             92 CALL                     0
+            100 STORE_FAST               2 (tb)
+
+ 20         102 LOAD_FAST                2 (tb)
+            104 POP_JUMP_IF_FALSE       18 (to 142)
+            106 LOAD_FAST                2 (tb)
+            108 LOAD_CONST               2 ('NoneType: None')
+            110 COMPARE_OP              55 (!=)
+            114 POP_JUMP_IF_FALSE       12 (to 140)
+
+ 21         116 LOAD_GLOBAL              1 (NULL + print)
+            126 LOAD_FAST                2 (tb)
+            128 CALL                     1
+            136 POP_TOP
+            138 RETURN_CONST             0 (None)
+
+ 20     >>  140 RETURN_CONST             0 (None)
+        >>  142 RETURN_CONST             0 (None)
+
+==========================================================================================
+FUNC audio_recognizer.AudioTranscriber._init_local_model args=('self',)
+  V: 0
+  S: '       加载 Whisper 本地模型 (base)...'
+  S: 'base'
+  S: '       本地模型加载完成'
+  S: '       未安装 whisper，请运行: pip install openai-whisper'
+  S: '       加载本地模型失败'
+  NAMES: whisper, print, load_model, local_model, ImportError, Exception, _print_exception
+ 23           0 RESUME                   0
+
+ 24           2 NOP
+
+ 25           4 LOAD_CONST               1 (0)
+              6 LOAD_CONST               0 (None)
+              8 IMPORT_NAME              0 (whisper)
+             10 STORE_FAST               1 (whisper)
+
+ 26          12 LOAD_GLOBAL              3 (NULL + print)
+             22 LOAD_CONST               2 ('       加载 Whisper 本地模型 (base)...')
+             24 CALL                     1
+             32 POP_TOP
+
+ 27          34 LOAD_FAST                1 (whisper)
+             36 LOAD_ATTR                5 (NULL|self + load_model)
+             56 LOAD_CONST               3 ('base')
+             58 CALL                     1
+             66 LOAD_FAST                0 (self)
+             68 STORE_ATTR               3 (local_model)
+
+ 28          78 LOAD_GLOBAL              3 (NULL + print)
+             88 LOAD_CONST               4 ('       本地模型加载完成')
+             90 CALL                     1
+             98 POP_TOP
+            100 RETURN_CONST             0 (None)
+        >>  102 PUSH_EXC_INFO
+
+ 29         104 LOAD_GLOBAL              8 (ImportError)
+            114 CHECK_EXC_MATCH
+            116 POP_JUMP_IF_FALSE       13 (to 144)
+            118 POP_TOP
+
+ 30         120 LOAD_GLOBAL              3 (NULL + print)
+            130 LOAD_CONST               5 ('       未安装 whisper，请运行: pip install openai-whisper')
+            132 CALL                     1
+            140 POP_TOP
+
+ 31         142 RAISE_VARARGS            0
+
+ 32     >>  144 LOAD_GLOBAL             10 (Exception)
+            154 CHECK_EXC_MATCH
+            156 POP_JUMP_IF_FALSE       24 (to 206)
+            158 STORE_FAST               2 (e)
+
+ 33         160 LOAD_FAST                0 (self)
+            162 LOAD_ATTR               13 (NULL|self + _print_exception)
+            182 LOAD_CONST               6 ('       加载本地模型失败')
+            184 LOAD_FAST                2 (e)
+            186 CALL                     2
+            194 POP_TOP
+
+ 34         196 RAISE_VARARGS            0
+        >>  198 LOAD_CONST               0 (None)
+            200 STORE_FAST               2 (e)
+            202 DELETE_FAST              2 (e)
+            204 RERAISE                  1
+
+ 32     >>  206 RERAISE                  0
+        >>  208 COPY                     3
+            210 POP_EXCEPT
+            212 RERAISE                  1
+ExceptionTable:
+  4 to 98 -> 102 [0]
+  102 to 158 -> 208 [1] lasti
+  160 to 196 -> 198 [1] lasti
+  198 to 206 -> 208 [1] lasti
+
+==========================================================================================
+FUNC audio_recognizer.AudioTranscriber._ensure_local_model args=('self',)
+  NAMES: local_model, _init_local_model, Exception
+ 36           0 RESUME                   0
+
+ 37           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (local_model)
+             24 POP_JUMP_IF_NONE         1 (to 28)
+
+ 38          26 RETURN_CONST             1 (True)
+
+ 39     >>   28 NOP
+
+ 40          30 LOAD_FAST                0 (self)
+             32 LOAD_ATTR                3 (NULL|self + _init_local_model)
+             52 CALL                     0
+             60 POP_TOP
+
+ 43          62 LOAD_FAST                0 (self)
+             64 LOAD_ATTR                0 (local_model)
+             84 LOAD_CONST               0 (None)
+             86 IS_OP                    1
+             88 RETURN_VALUE
+        >>   90 PUSH_EXC_INFO
+
+ 41          92 LOAD_GLOBAL              4 (Exception)
+            102 CHECK_EXC_MATCH
+            104 POP_JUMP_IF_FALSE        3 (to 112)
+            106 POP_TOP
+
+ 42         108 POP_EXCEPT
+            110 RETURN_CONST             2 (False)
+
+ 41     >>  112 RERAISE                  0
+        >>  114 COPY                     3
+            116 POP_EXCEPT
+            118 RERAISE                  1
+ExceptionTable:
+  30 to 60 -> 90 [0]
+  90 to 106 -> 114 [1] lasti
+  112 to 112 -> 114 [1] lasti
+
+==========================================================================================
+FUNC audio_recognizer.AudioTranscriber.release_local_model args=('self',)
+  S: '       已释放 Whisper 模型'
+  NAMES: local_model, gc, collect, print
+ 45           0 RESUME                   0
+
+ 46           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (local_model)
+             24 POP_JUMP_IF_NOT_NONE     1 (to 28)
+
+ 47          26 RETURN_CONST             0 (None)
+
+ 48     >>   28 LOAD_CONST               0 (None)
+             30 LOAD_FAST                0 (self)
+             32 STORE_ATTR               0 (local_model)
+
+ 49          42 LOAD_GLOBAL              3 (NULL + gc)
+             52 LOAD_ATTR                4 (collect)
+             72 CALL                     0
+             80 POP_TOP
+
+ 50          82 LOAD_GLOBAL              7 (NULL + print)
+             92 LOAD_CONST               1 ('       已释放 Whisper 模型')
+             94 CALL                     1
+            102 POP_TOP
+            104 RETURN_CONST             0 (None)
+
+==========================================================================================
+FUNC audio_recognizer.AudioTranscriber.transcribe args=('self', 'audio_url', 'language')
+  S: '       使用缓存的识别结果'
+  S: '      【下载】获取音频...'
+  V: 30
+  S: '.mp3'
+  S: '        开始识别...'
+  S: '       识别成功 ('
+  S: ' 字符)'
+  S: '       音频识别结果'
+  S: '       下载音频失败'
+  S: '       识别失败'
+  NAMES: _transcript_cache, print, _ensure_local_model, os, unlink, OSError, urllib, request, urlopen, tempfile, NamedTemporaryFile, write, read, name, _transcribe_local, len, error, URLError, _print_exception, Exception
+ 52           0 RESUME                   0
+
+ 53           2 LOAD_FAST                1 (audio_url)
+              4 LOAD_FAST                0 (self)
+              6 LOAD_ATTR                0 (_transcript_cache)
+             26 CONTAINS_OP              0
+             28 POP_JUMP_IF_FALSE       26 (to 82)
+
+ 54          30 LOAD_GLOBAL              3 (NULL + print)
+             40 LOAD_CONST               1 ('       使用缓存的识别结果')
+             42 CALL                     1
+             50 POP_TOP
+
+ 55          52 LOAD_FAST                0 (self)
+             54 LOAD_ATTR                0 (_transcript_cache)
+             74 LOAD_FAST                1 (audio_url)
+             76 BINARY_SUBSCR
+             80 RETURN_VALUE
+
+ 57     >>   82 LOAD_CONST               0 (None)
+             84 STORE_FAST               3 (audio_path)
+
+ 59          86 NOP
+
+ 60          88 LOAD_FAST                0 (self)
+             90 LOAD_ATTR                5 (NULL|self + _ensure_local_model)
+            110 CALL                     0
+            118 POP_JUMP_IF_TRUE        27 (to 174)
+
+ 61         120 NOP
+
+ 85         122 LOAD_FAST                3 (audio_path)
+            124 POP_JUMP_IF_FALSE       23 (to 172)
+
+ 86         126 NOP
+
+ 87         128 LOAD_GLOBAL              7 (NULL + os)
+            138 LOAD_ATTR                8 (unlink)
+            158 LOAD_FAST                3 (audio_path)
+            160 CALL                     1
+            168 POP_TOP
+            170 RETURN_CONST             2 ('')
+
+ 85     >>  172 RETURN_CONST             2 ('')
+
+ 62     >>  174 LOAD_GLOBAL              3 (NULL + print)
+            184 LOAD_CONST               3 ('      【下载】获取音频...')
+            186 CALL                     1
+            194 POP_TOP
+
+ 63         196 LOAD_GLOBAL             12 (urllib)
+            206 LOAD_ATTR               14 (request)
+            226 LOAD_ATTR               17 (NULL|self + urlopen)
+            246 LOAD_FAST                1 (audio_url)
+            248 LOAD_CONST               4 (30)
+            250 KW_NAMES                 5 (('timeout',))
+            252 CALL                     2
+            260 BEFORE_WITH
+            262 STORE_FAST               4 (response)
+
+ 64         264 LOAD_GLOBAL             19 (NULL + tempfile)
+            274 LOAD_ATTR               20 (NamedTemporaryFile)
+            294 LOAD_CONST               6 ('.mp3')
+            296 LOAD_CONST               7 (False)
+            298 KW_NAMES                 8 (('suffix', 'delete'))
+            300 CALL                     2
+            308 BEFORE_WITH
+            310 STORE_FAST               5 (f)
+
+ 65         312 LOAD_FAST                5 (f)
+            314 LOAD_ATTR               23 (NULL|self + write)
+            334 LOAD_FAST                4 (response)
+            336 LOAD_ATTR               25 (NULL|self + read)
+            356 CALL                     0
+            364 CALL                     1
+            372 POP_TOP
+
+ 66         374 LOAD_FAST                5 (f)
+            376 LOAD_ATTR               26 (name)
+            396 STORE_FAST               3 (audio_path)
+
+ 64         398 LOAD_CONST               0 (None)
+            400 LOAD_CONST               0 (None)
+            402 LOAD_CONST               0 (None)
+            404 CALL                     2
+            412 POP_TOP
+
+ 63     >>  414 LOAD_CONST               0 (None)
+            416 LOAD_CONST               0 (None)
+            418 LOAD_CONST               0 (None)
+            420 CALL                     2
+            428 POP_TOP
+
+ 68     >>  430 LOAD_GLOBAL              3 (NULL + print)
+            440 LOAD_CONST               9 ('        开始识别...')
+            442 CALL                     1
+            450 POP_TOP
+
+ 69         452 LOAD_FAST                0 (self)
+            454 LOAD_ATTR               29 (NULL|self + _transcribe_local)
+            474 LOAD_FAST                3 (audio_path)
+            476 LOAD_FAST                2 (language)
+            478 CALL                     2
+            486 STORE_FAST               6 (text)
+
+ 71         488 LOAD_FAST                6 (text)
+            490 POP_JUMP_IF_FALSE       53 (to 598)
+
+ 72         492 LOAD_FAST                6 (text)
+            494 LOAD_FAST                0 (self)
+            496 LOAD_ATTR                0 (_transcript_cache)
+            516 LOAD_FAST                1 (audio_url)
+            518 STORE_SUBSCR
+
+ 73         522 LOAD_GLOBAL              3 (NULL + print)
+            532 LOAD_CONST              10 ('       识别成功 (')
+            534 LOAD_GLOBAL             31 (NULL + len)
+            544 LOAD_FAST                6 (text)
+            546 CALL                     1
+            554 FORMAT_VALUE             0
+            556 LOAD_CONST              11 (' 字符)')
+            558 BUILD_STRING             3
+            560 CALL                     1
+            568 POP_TOP
+
+ 74         570 LOAD_GLOBAL              3 (NULL + print)
+            580 LOAD_CONST              12 ('       音频识别结果')
+            582 LOAD_FAST                6 (text)
+            584 FORMAT_VALUE             0
+            586 BUILD_STRING             2
+            588 CALL                     1
+            596 POP_TOP
+
+ 76     >>  598 LOAD_FAST                6 (text)
+            600 COPY                     1
+            602 POP_JUMP_IF_TRUE         2 (to 608)
+            604 POP_TOP
+            606 LOAD_CONST               2 ('')
+        >>  608 NOP
+
+ 85         610 LOAD_FAST                3 (audio_path)
+            612 POP_JUMP_IF_FALSE       23 (to 660)
+
+ 86         614 NOP
+
+ 87         616 LOAD_GLOBAL              7 (NULL + os)
+            626 LOAD_ATTR                8 (unlink)
+            646 LOAD_FAST                3 (audio_path)
+            648 CALL                     1
+            656 POP_TOP
+            658 RETURN_VALUE
+
+ 85     >>  660 RETURN_VALUE
+        >>  662 PUSH_EXC_INFO
+
+ 88         664 LOAD_GLOBAL             10 (OSError)
+            674 CHECK_EXC_MATCH
+            676 POP_JUMP_IF_FALSE        3 (to 684)
+            678 POP_TOP
+
+ 89         680 POP_EXCEPT
+            682 RETURN_CONST             2 ('')
+
+ 88     >>  684 RERAISE                  0
+        >>  686 COPY                     3
+            688 POP_EXCEPT
+            690 RERAISE                  1
+
+ 64     >>  692 PUSH_EXC_INFO
+            694 WITH_EXCEPT_START
+            696 POP_JUMP_IF_TRUE         1 (to 700)
+            698 RERAISE                  2
+        >>  700 POP_TOP
+            702 POP_EXCEPT
+            704 POP_TOP
+            706 POP_TOP
+            708 JUMP_BACKWARD          148 (to 414)
+        >>  710 COPY                     3
+            712 POP_EXCEPT
+            714 RERAISE                  1
+
+ 63     >>  716 PUSH_EXC_INFO
+            718 WITH_EXCEPT_START
+            720 POP_JUMP_IF_TRUE         1 (to 724)
+            722 RERAISE                  2
+        >>  724 POP_TOP
+            726 POP_EXCEPT
+            728 POP_TOP
+            730 POP_TOP
+            732 JUMP_BACKWARD          152 (to 430)
+        >>  734 COPY                     3
+            736 POP_EXCEPT
+            738 RERAISE                  1
+        >>  740 PUSH_EXC_INFO
+
+ 88         742 LOAD_GLOBAL             10 (OSError)
+            752 CHECK_EXC_MATCH
+            754 POP_JUMP_IF_FALSE        3 (to 762)
+            756 POP_TOP
+
+ 89         758 POP_EXCEPT
+            760 RETURN_VALUE
+
+ 88     >>  762 RERAISE                  0
+        >>  764 COPY                     3
+            766 POP_EXCEPT
+            768 RERAISE                  1
+        >>  770 PUSH_EXC_INFO
+
+ 78         772 LOAD_GLOBAL             12 (urllib)
+            782 LOAD_ATTR               32 (error)
+            802 LOAD_ATTR               34 (URLError)
+            822 CHECK_EXC_MATCH
+            824 POP_JUMP_IF_FALSE       68 (to 962)
+            826 STORE_FAST               7 (e)
+
+ 79         828 LOAD_FAST                0 (self)
+            830 LOAD_ATTR               37 (NULL|self + _print_exception)
+            850 LOAD_CONST              13 ('       下载音频失败')
+            852 LOAD_FAST                7 (e)
+            854 CALL                     2
+            862 POP_TOP
+
+ 80         864 POP_EXCEPT
+            866 LOAD_CONST               0 (None)
+            868 STORE_FAST               7 (e)
+            870 DELETE_FAST              7 (e)
+
+ 85         872 LOAD_FAST                3 (audio_path)
+            874 POP_JUMP_IF_FALSE       38 (to 952)
+
+ 86         876 NOP
+
+ 87         878 LOAD_GLOBAL              7 (NULL + os)
+            888 LOAD_ATTR                8 (unlink)
+            908 LOAD_FAST                3 (audio_path)
+            910 CALL                     1
+            918 POP_TOP
+            920 RETURN_CONST             2 ('')
+        >>  922 PUSH_EXC_INFO
+
+ 88         924 LOAD_GLOBAL             10 (OSError)
+            934 CHECK_EXC_MATCH
+            936 POP_JUMP_IF_FALSE        3 (to 944)
+            938 POP_TOP
+
+ 89         940 POP_EXCEPT
+            942 RETURN_CONST             2 ('')
+
+ 88     >>  944 RERAISE                  0
+        >>  946 COPY                     3
+            948 POP_EXCEPT
+            950 RERAISE                  1
+
+ 85     >>  952 RETURN_CONST             2 ('')
+        >>  954 LOAD_CONST               0 (None)
+            956 STORE_FAST               7 (e)
+            958 DELETE_FAST              7 (e)
+            960 RERAISE                  1
+
+ 81     >>  962 LOAD_GLOBAL             38 (Exception)
+            972 CHECK_EXC_MATCH
+            974 POP_JUMP_IF_FALSE       68 (to 1112)
+            976 STORE_FAST               7 (e)
+
+ 82         978 LOAD_FAST                0 (self)
+            980 LOAD_ATTR               37 (NULL|self + _print_exception)
+           1000 LOAD_CONST              14 ('       识别失败')
+           1002 LOAD_FAST                7 (e)
+           1004 CALL                     2
+           1012 POP_TOP
+
+ 83        1014 POP_EXCEPT
+           1016 LOAD_CONST               0 (None)
+           1018 STORE_FAST               7 (e)
+           1020 DELETE_FAST              7 (e)
+
+ 85        1022 LOAD_FAST                3 (audio_path)
+           1024 POP_JUMP_IF_FALSE       38 (to 1102)
+
+ 86        1026 NOP
+
+ 87        1028 LOAD_GLOBAL              7 (NULL + os)
+           1038 LOAD_ATTR                8 (unlink)
+           1058 LOAD_FAST                3 (audio_path)
+           1060 CALL                     1
+           1068 POP_TOP
+           1070 RETURN_CONST             2 ('')
+        >> 1072 PUSH_EXC_INFO
+
+ 88        1074 LOAD_GLOBAL             10 (OSError)
+           1084 CHECK_EXC_MATCH
+           1086 POP_JUMP_IF_FALSE        3 (to 1094)
+           1088 POP_TOP
+
+ 89        1090 POP_EXCEPT
+           1092 RETURN_CONST             2 ('')
+
+ 88     >> 1094 RERAISE                  0
+        >> 1096 COPY                     3
+           1098 POP_EXCEPT
+           1100 RERAISE                  1
+
+ 85     >> 1102 RETURN_CONST             2 ('')
+        >> 1104 LOAD_CONST               0 (None)
+           1106 STORE_FAST               7 (e)
+           1108 DELETE_FAST              7 (e)
+           1110 RERAISE                  1
+
+ 81     >> 1112 RERAISE                  0
+        >> 1114 COPY                     3
+           1116 POP_EXCEPT
+           1118 RERAISE                  1
+        >> 1120 PUSH_EXC_INFO
+
+ 85        1122 LOAD_FAST                3 (audio_path)
+           1124 POP_JUMP_IF_FALSE       38 (to 1202)
+
+ 86        1126 NOP
+
+ 87        1128 LOAD_GLOBAL              7 (NULL + os)
+           1138 LOAD_ATTR                8 (unlink)
+           1158 LOAD_FAST                3 (audio_path)
+           1160 CALL                     1
+           1168 POP_TOP
+           1170 RERAISE                  0
+        >> 1172 PUSH_EXC_INFO
+
+ 88        1174 LOAD_GLOBAL             10 (OSError)
+           1184 CHECK_EXC_MATCH
+           1186 POP_JUMP_IF_FALSE        3 (to 1194)
+           1188 POP_TOP
+
+ 89        1190 POP_EXCEPT
+           1192 RERAISE                  0
+
+ 88     >> 1194 RERAISE                  0
+        >> 1196 COPY                     3
+           1198 POP_EXCEPT
+           1200 RERAISE                  1
+
+ 85     >> 1202 RERAISE                  0
+        >> 1204 COPY                     3
+           1206 POP_EXCEPT
+           1208 RERAISE                  1
+ExceptionTable:
+  88 to 118 -> 770 [0]
+  128 to 168 -> 662 [0]
+  174 to 260 -> 770 [0]
+  262 to 308 -> 716 [1] lasti
+  310 to 396 -> 692 [2] lasti
+  398 to 412 -> 716 [1] lasti
+  414 to 606 -> 770 [0]
+  616 to 656 -> 740 [1]
+  662 to 678 -> 686 [1] lasti
+  684 to 684 -> 686 [1] lasti
+  692 to 700 -> 710 [4] lasti
+  702 to 714 -> 716 [1] lasti
+  716 to 724 -> 734 [3] lasti
+  726 to 738 -> 770 [0]
+  740 to 756 -> 764 [2] lasti
+  762 to 762 -> 764 [2] lasti
+  770 to 826 -> 1114 [1] lasti
+  828 to 862 -> 954 [1] lasti
+  864 to 870 -> 1120 [0]
+  878 to 918 -> 922 [0]
+  922 to 938 -> 946 [1] lasti
+  944 to 944 -> 946 [1] lasti
+  954 to 976 -> 1114 [1] lasti
+  978 to 1012 -> 1104 [1] lasti
+  1014 to 1020 -> 1120 [0]
+  1028 to 1068 -> 1072 [0]
+  1072 to 1088 -> 1096 [1] lasti
+  1094 to 1094 -> 1096 [1] lasti
+  1104 to 1112 -> 1114 [1] lasti
+  1114 to 1118 -> 1120 [0]
+  1120 to 1124 -> 1204 [1] lasti
+  1128 to 1168 -> 1172 [2]
+  1170 to 1170 -> 1204 [1] lasti
+  1172 to 1188 -> 1196 [3] lasti
+  1190 to 1192 -> 1204 [1] lasti
+  1194 to 1194 -> 1196 [3] lasti
+  1196 to 1202 -> 1204 [1] lasti
+
+==========================================================================================
+FUNC audio_recognizer.AudioTranscriber._transcribe_local args=('self', 'audio_path', 'language')
+  S: '       本地模型未加载'
+  S: 'text'
+  NAMES: local_model, print, transcribe, strip
+ 91           0 RESUME                   0
+
+ 92           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (local_model)
+             24 POP_JUMP_IF_NOT_NONE    12 (to 50)
+
+ 93          26 LOAD_GLOBAL              3 (NULL + print)
+             36 LOAD_CONST               1 ('       本地模型未加载')
+             38 CALL                     1
+             46 POP_TOP
+
+ 94          48 RETURN_CONST             0 (None)
+
+ 96     >>   50 LOAD_FAST                0 (self)
+             52 LOAD_ATTR                0 (local_model)
+             72 LOAD_ATTR                5 (NULL|self + transcribe)
+
+ 97          92 LOAD_FAST                1 (audio_path)
+
+ 98          94 LOAD_FAST                2 (language)
+
+ 99          96 LOAD_CONST               2 (False)
+
+ 96          98 KW_NAMES                 3 (('language', 'fp16'))
+            100 CALL                     3
+            108 STORE_FAST               3 (result)
+
+102         110 LOAD_FAST                3 (result)
+            112 POP_JUMP_IF_FALSE       19 (to 152)
+            114 LOAD_FAST                3 (result)
+            116 LOAD_CONST               4 ('text')
+            118 BINARY_SUBSCR
+            122 LOAD_ATTR                7 (NULL|self + strip)
+            142 CALL                     0
+            150 RETURN_VALUE
+        >>  152 LOAD_CONST               0 (None)
+            154 RETURN_VALUE

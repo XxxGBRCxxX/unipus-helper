@@ -1,0 +1,1873 @@
+
+==========================================================================================
+FUNC task_grading args=()
+  V: 0
+  S: "\n    const resource = arguments[0], units = arguments[1];\n    const done = arguments[arguments.length - 1];\n    if (location.origin !== 'https://ucloud.unipus.cn' || !/^\\d+$/.test(resource)) {\n        done({units: [], failed: units.length});\n        return;\n    }\n    const read = key => {\n        try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; }\n        catch (_) { return {}; }\n    };\n    const legacy = read('__token'), portal = read('PORTAL_STATE_PERSISTENT');\n    const jwt = legacy.jwt || portal.Authorization || (portal.tokenInfo || {}).jwt;\n    const headers = jwt ? {Authorization: jwt} : {};\n    const controller = new AbortController();\n    const timer = setTimeout(() => controller.abort(), 12000);\n    const get = async path => {\n        const response = await fetch(path, {\n            headers, credentials: 'same-origin', signal: controller.signal\n        });\n        if (!response.ok) throw new Error('records unavailable');\n        const body = await response.json();\n        if (body.code !== 1 || body.success === false || !body.value)\n            throw new Error('records unavailable');\n        return body.value;\n    };\n    (async () => {\n        try {\n            const {userInfo: user} = await get('/api/account/user/info');\n            if (!user || !user.appUserId || !user.ssoId) throw new Error('no user');\n            const results = await Promise.all(units.map(async unit => {\n                try {\n                    const query = new URLSearchParams({\n                        id: resource, nodeId: unit,\n                        appUserId: user.appUserId, ssoId: user.ssoId\n                    });\n                    const value = await get(\n                        '/api/tla/learningDetail/studyRecord/unitTaskSituation?' + query);\n                    if (!Array.isArray(value.list)) throw new Error('no tree');\n                    return {unit_id: unit, tree: value.list};\n                } catch (_) { return null; }\n            }));\n            done({units: results.filter(Boolean), failed: results.filter(x => !x).length});\n        } catch (_) {\n            done({units: [], failed: units.length});\n        } finally { clearTimeout(timer); }\n    })();\n"
+  NAMES: re, collections, Counter, defaultdict, READ_GRADING_JS, _clean, _path, build_record_index, build_grading_index, score_text, task_scoring, _task_keys, assign_task_scoring, assign_task_records, grading_text, selectable_task
+  0           0 RESUME                   0
+
+  2           2 LOAD_CONST               0 (0)
+              4 LOAD_CONST               1 (None)
+              6 IMPORT_NAME              0 (re)
+              8 STORE_NAME               0 (re)
+
+  3          10 LOAD_CONST               0 (0)
+             12 LOAD_CONST               2 (('Counter', 'defaultdict'))
+             14 IMPORT_NAME              1 (collections)
+             16 IMPORT_FROM              2 (Counter)
+             18 STORE_NAME               2 (Counter)
+             20 IMPORT_FROM              3 (defaultdict)
+             22 STORE_NAME               3 (defaultdict)
+             24 POP_TOP
+
+  6          26 LOAD_CONST               3 ("\n    const resource = arguments[0], units = arguments[1];\n    const done = arguments[arguments.length - 1];\n    if (location.origin !== 'https://ucloud.unipus.cn' || !/^\\d+$/.test(resource)) {\n        done({units: [], failed: units.length});\n        return;\n    }\n    const read = key => {\n        try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; }\n        catch (_) { return {}; }\n    };\n    const legacy = read('__token'), portal = read('PORTAL_STATE_PERSISTENT');\n    const jwt = legacy.jwt || portal.Authorization || (portal.tokenInfo || {}).jwt;\n    const headers = jwt ? {Authorization: jwt} : {};\n    const controller = new AbortController();\n    const timer = setTimeout(() => controller.abort(), 12000);\n    const get = async path => {\n        const response = await fetch(path, {\n            headers, credentials: 'same-origin', signal: controller.signal\n        });\n        if (!response.ok) throw new Error('records unavailable');\n        const body = await response.json();\n        if (body.code !== 1 || body.success === false || !body.value)\n            throw new Error('records unavailable');\n        return body.value;\n    };\n    (async () => {\n        try {\n            const {userInfo: user} = await get('/api/account/user/info');\n            if (!user || !user.appUserId || !user.ssoId) throw new Error('no user');\n            const results = await Promise.all(units.map(async unit => {\n                try {\n                    const query = new URLSearchParams({\n                        id: resource, nodeId: unit,\n                        appUserId: user.appUserId, ssoId: user.ssoId\n                    });\n                    const value = await get(\n                        '/api/tla/learningDetail/studyRecord/unitTaskSituation?' + query);\n                    if (!Array.isArray(value.list)) throw new Error('no tree');\n                    return {unit_id: unit, tree: value.list};\n                } catch (_) { return null; }\n            }));\n            done({units: results.filter(Boolean), failed: results.filter(x => !x).length});\n        } catch (_) {\n            done({units: [], failed: units.length});\n        } finally { clearTimeout(timer); }\n    })();\n")
+             28 STORE_NAME               4 (READ_GRADING_JS)
+
+ 56          30 LOAD_CONST               4 (<code object _clean at 0x000001FDA1EB57D0, file "unipus_helper\task_grading.py", line 56>)
+             32 MAKE_FUNCTION            0
+             34 STORE_NAME               5 (_clean)
+
+ 60          36 LOAD_CONST               5 (<code object _path at 0x000001FDA1EF0F10, file "unipus_helper\task_grading.py", line 60>)
+             38 MAKE_FUNCTION            0
+             40 STORE_NAME               6 (_path)
+
+ 64          42 LOAD_CONST               6 (<code object build_record_index at 0x000001FDA1FE8830, file "unipus_helper\task_grading.py", line 64>)
+             44 MAKE_FUNCTION            0
+             46 STORE_NAME               7 (build_record_index)
+
+ 99          48 LOAD_CONST               7 (<code object build_grading_index at 0x000001FDA1F4D920, file "unipus_helper\task_grading.py", line 99>)
+             50 MAKE_FUNCTION            0
+             52 STORE_NAME               8 (build_grading_index)
+
+103          54 LOAD_CONST               8 (<code object score_text at 0x000001FDA20D1F30, file "unipus_helper\task_grading.py", line 103>)
+             56 MAKE_FUNCTION            0
+             58 STORE_NAME               9 (score_text)
+
+107          60 LOAD_CONST               9 (<code object task_scoring at 0x000001FDA1EF3000, file "unipus_helper\task_grading.py", line 107>)
+             62 MAKE_FUNCTION            0
+             64 STORE_NAME              10 (task_scoring)
+
+111          66 LOAD_CONST              10 (<code object _task_keys at 0x000001FDA20A2100, file "unipus_helper\task_grading.py", line 111>)
+             68 MAKE_FUNCTION            0
+             70 STORE_NAME              11 (_task_keys)
+
+117          72 LOAD_CONST              11 (<code object assign_task_scoring at 0x000001FDA1EB5A70, file "unipus_helper\task_grading.py", line 117>)
+             74 MAKE_FUNCTION            0
+             76 STORE_NAME              12 (assign_task_scoring)
+
+123          78 LOAD_CONST              12 (<code object assign_task_records at 0x000001FDA20A04E0, file "unipus_helper\task_grading.py", line 123>)
+             80 MAKE_FUNCTION            0
+             82 STORE_NAME              13 (assign_task_records)
+
+132          84 LOAD_CONST              13 (<code object grading_text at 0x000001FDA208DFB0, file "unipus_helper\task_grading.py", line 132>)
+             86 MAKE_FUNCTION            0
+             88 STORE_NAME              14 (grading_text)
+
+136          90 LOAD_CONST              15 ((False,))
+             92 LOAD_CONST              14 (<code object selectable_task at 0x000001FDA20D1630, file "unipus_helper\task_grading.py", line 136>)
+             94 MAKE_FUNCTION            1 (defaults)
+             96 STORE_NAME              15 (selectable_task)
+             98 RETURN_CONST             1 (None)
+
+Disassembly of <code object _clean at 0x000001FDA1EB57D0, file "unipus_helper\task_grading.py", line 56>:
+ 56           0 RESUME                   0
+
+ 57           2 LOAD_GLOBAL              1 (NULL + re)
+             12 LOAD_ATTR                2 (sub)
+             32 LOAD_CONST               1 ('\\s+')
+             34 LOAD_CONST               2 (' ')
+             36 LOAD_GLOBAL              5 (NULL + str)
+             46 LOAD_FAST                0 (text)
+             48 COPY                     1
+             50 POP_JUMP_IF_TRUE         2 (to 56)
+             52 POP_TOP
+             54 LOAD_CONST               3 ('')
+        >>   56 CALL                     1
+             64 CALL                     3
+             72 LOAD_ATTR                7 (NULL|self + strip)
+             92 CALL                     0
+            100 LOAD_ATTR                9 (NULL|self + casefold)
+            120 CALL                     0
+            128 RETURN_VALUE
+
+Disassembly of <code object _path at 0x000001FDA1EF0F10, file "unipus_helper\task_grading.py", line 60>:
+ 60           0 RESUME                   0
+
+ 61           2 LOAD_GLOBAL              1 (NULL + tuple)
+             12 LOAD_CONST               1 (<code object <genexpr> at 0x000001FDA1EF1BD0, file "unipus_helper\task_grading.py", line 61>)
+             14 MAKE_FUNCTION            0
+             16 LOAD_FAST                0 (section)
+             18 LOAD_ATTR                3 (NULL|self + split)
+             38 LOAD_CONST               2 ('/')
+             40 CALL                     1
+             48 GET_ITER
+             50 CALL                     0
+             58 CALL                     1
+             66 RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001FDA1EF1BD0, file "unipus_helper\task_grading.py", line 61>:
+ 61           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                27 (to 66)
+             12 STORE_FAST               1 (part)
+             14 LOAD_GLOBAL              1 (NULL + _clean)
+             24 LOAD_FAST                1 (part)
+             26 CALL                     1
+             34 POP_JUMP_IF_TRUE         1 (to 38)
+             36 JUMP_BACKWARD           15 (to 8)
+        >>   38 LOAD_GLOBAL              1 (NULL + _clean)
+             48 LOAD_FAST                1 (part)
+             50 CALL                     1
+             58 YIELD_VALUE              1
+             60 RESUME                   1
+             62 POP_TOP
+             64 JUMP_BACKWARD           29 (to 8)
+        >>   66 END_FOR
+             68 RETURN_CONST             0 (None)
+        >>   70 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             72 RERAISE                  1
+ExceptionTable:
+  4 to 34 -> 70 [0] lasti
+  38 to 68 -> 70 [0] lasti
+
+Disassembly of <code object build_record_index at 0x000001FDA1FE8830, file "unipus_helper\task_grading.py", line 64>:
+              0 MAKE_CELL                7 (candidates)
+              2 MAKE_CELL                8 (visit)
+
+ 64           4 RESUME                   0
+
+ 65           6 LOAD_GLOBAL              1 (NULL + defaultdict)
+             16 LOAD_GLOBAL              2 (list)
+             26 CALL                     1
+             34 STORE_DEREF              7 (candidates)
+
+ 67          36 LOAD_CLOSURE             7 (candidates)
+             38 LOAD_CLOSURE             8 (visit)
+             40 BUILD_TUPLE              2
+             42 LOAD_CONST               1 (<code object visit at 0x000001FDA1B3D020, file "unipus_helper\task_grading.py", line 67>)
+             44 MAKE_FUNCTION            8 (closure)
+             46 STORE_DEREF              8 (visit)
+
+ 87          48 LOAD_FAST                0 (units)
+             50 GET_ITER
+        >>   52 FOR_ITER               137 (to 330)
+             56 STORE_FAST               1 (unit)
+
+ 88          58 LOAD_FAST                1 (unit)
+             60 LOAD_ATTR                5 (NULL|self + get)
+             80 LOAD_CONST               2 ('unit_id')
+             82 CALL                     1
+             90 STORE_FAST               2 (unit_id)
+
+ 89          92 LOAD_FAST                2 (unit_id)
+             94 POP_JUMP_IF_TRUE         1 (to 98)
+
+ 90          96 JUMP_BACKWARD           23 (to 52)
+
+ 91     >>   98 LOAD_FAST                1 (unit)
+            100 LOAD_ATTR                5 (NULL|self + get)
+            120 LOAD_CONST               3 ('tree')
+            122 BUILD_LIST               0
+            124 CALL                     2
+            132 GET_ITER
+        >>  134 FOR_ITER                94 (to 326)
+            138 STORE_FAST               3 (root)
+
+ 92         140 LOAD_GLOBAL              7 (NULL + isinstance)
+            150 LOAD_FAST                3 (root)
+            152 LOAD_GLOBAL              8 (dict)
+            162 CALL                     2
+            170 POP_JUMP_IF_TRUE         1 (to 174)
+            172 JUMP_BACKWARD           20 (to 134)
+        >>  174 LOAD_FAST                3 (root)
+            176 LOAD_ATTR                5 (NULL|self + get)
+            196 LOAD_CONST               4 ('nodeId')
+            198 CALL                     1
+            206 LOAD_FAST                2 (unit_id)
+            208 COMPARE_OP              40 (==)
+            212 POP_JUMP_IF_TRUE         1 (to 216)
+            214 JUMP_BACKWARD           41 (to 134)
+        >>  216 LOAD_FAST                3 (root)
+            218 LOAD_ATTR                5 (NULL|self + get)
+            238 LOAD_CONST               5 ('role')
+            240 CALL                     1
+            248 LOAD_CONST               6 ('unit')
+            250 COMPARE_OP              40 (==)
+            254 POP_JUMP_IF_TRUE         1 (to 258)
+            256 JUMP_BACKWARD           62 (to 134)
+
+ 93     >>  258 LOAD_FAST                3 (root)
+            260 LOAD_ATTR                5 (NULL|self + get)
+            280 LOAD_CONST               7 ('children')
+            282 BUILD_LIST               0
+            284 CALL                     2
+            292 GET_ITER
+        >>  294 FOR_ITER                12 (to 322)
+            298 STORE_FAST               4 (child)
+
+ 94         300 PUSH_NULL
+            302 LOAD_DEREF               8 (visit)
+            304 LOAD_FAST                4 (child)
+            306 LOAD_FAST                2 (unit_id)
+            308 BUILD_LIST               0
+            310 CALL                     3
+            318 POP_TOP
+            320 JUMP_BACKWARD           14 (to 294)
+
+ 93     >>  322 END_FOR
+            324 JUMP_BACKWARD           96 (to 134)
+
+ 91     >>  326 END_FOR
+            328 JUMP_BACKWARD          139 (to 52)
+
+ 87     >>  330 END_FOR
+
+ 96         332 LOAD_DEREF               7 (candidates)
+            334 LOAD_ATTR               11 (NULL|self + items)
+            354 CALL                     0
+            362 GET_ITER
+
+ 95         364 LOAD_FAST_AND_CLEAR      5 (key)
+            366 LOAD_FAST_AND_CLEAR      6 (records)
+            368 SWAP                     3
+            370 BUILD_MAP                0
+            372 SWAP                     2
+
+ 96     >>  374 FOR_ITER                27 (to 432)
+            378 UNPACK_SEQUENCE          2
+            382 STORE_FAST               5 (key)
+            384 STORE_FAST               6 (records)
+
+ 95         386 LOAD_FAST                5 (key)
+            388 LOAD_GLOBAL             13 (NULL + len)
+            398 LOAD_FAST                6 (records)
+            400 CALL                     1
+            408 LOAD_CONST               8 (1)
+            410 COMPARE_OP              40 (==)
+            414 POP_JUMP_IF_FALSE        5 (to 426)
+            416 LOAD_FAST                6 (records)
+            418 LOAD_CONST               9 (0)
+            420 BINARY_SUBSCR
+            424 JUMP_FORWARD             1 (to 428)
+        >>  426 LOAD_CONST               0 (None)
+        >>  428 MAP_ADD                  2
+            430 JUMP_BACKWARD           29 (to 374)
+
+ 96     >>  432 END_FOR
+
+ 95         434 SWAP                     3
+            436 STORE_FAST               6 (records)
+            438 STORE_FAST               5 (key)
+            440 RETURN_VALUE
+        >>  442 SWAP                     2
+            444 POP_TOP
+            446 SWAP                     3
+            448 STORE_FAST               6 (records)
+            450 STORE_FAST               5 (key)
+            452 RERAISE                  0
+ExceptionTable:
+  370 to 432 -> 442 [3]
+
+Disassembly of <code object visit at 0x000001FDA1B3D020, file "unipus_helper\task_grading.py", line 67>:
+              0 COPY_FREE_VARS           2
+              2 MAKE_CELL                0 (node)
+
+ 67           4 RESUME                   0
+
+ 68           6 LOAD_GLOBAL              1 (NULL + isinstance)
+             16 LOAD_DEREF               0 (node)
+             18 LOAD_GLOBAL              2 (dict)
+             28 CALL                     2
+             36 POP_JUMP_IF_TRUE         1 (to 40)
+
+ 69          38 RETURN_CONST             0 (None)
+
+ 70     >>   40 LOAD_CONST               1 (' ')
+             42 LOAD_ATTR                5 (NULL|self + join)
+             62 LOAD_CLOSURE             0 (node)
+             64 BUILD_TUPLE              1
+             66 LOAD_CONST               2 (<code object <genexpr> at 0x000001FDA1F497F0, file "unipus_helper\task_grading.py", line 70>)
+             68 MAKE_FUNCTION            8 (closure)
+             70 LOAD_CONST               3 (('caption', 'name'))
+             72 GET_ITER
+             74 CALL                     0
+             82 CALL                     1
+             90 LOAD_ATTR                7 (NULL|self + strip)
+            110 CALL                     0
+            118 STORE_FAST               3 (name)
+
+ 71         120 LOAD_DEREF               0 (node)
+            122 LOAD_ATTR                9 (NULL|self + get)
+            142 LOAD_CONST               4 ('children')
+            144 CALL                     1
+            152 STORE_FAST               4 (children)
+
+ 72         154 LOAD_GLOBAL              1 (NULL + isinstance)
+            164 LOAD_FAST                4 (children)
+            166 LOAD_GLOBAL             10 (list)
+            176 CALL                     2
+            184 POP_JUMP_IF_FALSE       28 (to 242)
+            186 LOAD_FAST                4 (children)
+            188 POP_JUMP_IF_FALSE       26 (to 242)
+
+ 73         190 LOAD_FAST                4 (children)
+            192 GET_ITER
+        >>  194 FOR_ITER                20 (to 238)
+            198 STORE_FAST               5 (child)
+
+ 74         200 PUSH_NULL
+            202 LOAD_DEREF              11 (visit)
+            204 LOAD_FAST                5 (child)
+            206 LOAD_FAST                1 (unit_id)
+            208 LOAD_FAST                2 (parents)
+            210 LOAD_FAST                3 (name)
+            212 POP_JUMP_IF_FALSE        3 (to 220)
+            214 LOAD_FAST                3 (name)
+            216 BUILD_LIST               1
+            218 JUMP_FORWARD             1 (to 222)
+        >>  220 BUILD_LIST               0
+        >>  222 BINARY_OP                0 (+)
+            226 CALL                     3
+            234 POP_TOP
+            236 JUMP_BACKWARD           22 (to 194)
+
+ 73     >>  238 END_FOR
+            240 RETURN_CONST             0 (None)
+
+ 75     >>  242 LOAD_DEREF               0 (node)
+            244 LOAD_ATTR                9 (NULL|self + get)
+            264 LOAD_CONST               5 ('role')
+            266 CALL                     1
+            274 LOAD_CONST               6 (('unit', 'section', 'node'))
+            276 CONTAINS_OP              1
+            278 POP_JUMP_IF_FALSE      220 (to 720)
+            280 LOAD_FAST                3 (name)
+            282 POP_JUMP_IF_FALSE      217 (to 718)
+
+ 76         284 LOAD_DEREF               0 (node)
+            286 LOAD_ATTR                9 (NULL|self + get)
+            306 LOAD_CONST               7 ('scoreTaskFlag')
+            308 CALL                     1
+            316 STORE_FAST               6 (flag)
+
+ 77         318 LOAD_DEREF               0 (node)
+            320 LOAD_ATTR                9 (NULL|self + get)
+            340 LOAD_CONST               8 ('score')
+            342 CALL                     1
+            350 STORE_FAST               7 (score)
+
+ 78         352 LOAD_DEREF               0 (node)
+            354 LOAD_ATTR                9 (NULL|self + get)
+            374 LOAD_CONST               9 ('finishProgress')
+            376 CALL                     1
+            384 STORE_FAST               8 (progress)
+
+ 79         386 LOAD_FAST                1 (unit_id)
+            388 LOAD_GLOBAL             13 (NULL + tuple)
+            398 LOAD_CONST              10 (<code object <genexpr> at 0x000001FDA1EB2630, file "unipus_helper\task_grading.py", line 79>)
+            400 MAKE_FUNCTION            0
+            402 LOAD_FAST                2 (parents)
+            404 GET_ITER
+            406 CALL                     0
+            414 CALL                     1
+            422 LOAD_GLOBAL             15 (NULL + _clean)
+            432 LOAD_FAST                3 (name)
+            434 CALL                     1
+            442 BUILD_TUPLE              3
+            444 STORE_FAST               9 (key)
+
+ 80         446 LOAD_DEREF              10 (candidates)
+            448 LOAD_FAST                9 (key)
+            450 BINARY_SUBSCR
+            454 LOAD_ATTR               17 (NULL|self + append)
+
+ 81         474 LOAD_GLOBAL             19 (NULL + type)
+            484 LOAD_FAST                6 (flag)
+            486 CALL                     1
+            494 LOAD_GLOBAL             20 (bool)
+            504 IS_OP                    0
+            506 POP_JUMP_IF_FALSE        2 (to 512)
+            508 LOAD_FAST                6 (flag)
+            510 JUMP_FORWARD             1 (to 514)
+        >>  512 LOAD_CONST               0 (None)
+
+ 83     >>  514 LOAD_GLOBAL             19 (NULL + type)
+            524 LOAD_FAST                7 (score)
+            526 CALL                     1
+            534 LOAD_GLOBAL             22 (int)
+            544 LOAD_GLOBAL             24 (float)
+            554 BUILD_TUPLE              2
+            556 CONTAINS_OP              0
+            558 POP_JUMP_IF_FALSE       35 (to 630)
+            560 LOAD_CONST              11 (0)
+            562 LOAD_FAST                7 (score)
+            564 SWAP                     2
+            566 COPY                     2
+            568 COMPARE_OP              26 (<=)
+            572 POP_JUMP_IF_FALSE        5 (to 584)
+            574 LOAD_CONST              12 (100)
+            576 COMPARE_OP              26 (<=)
+            580 POP_JUMP_IF_FALSE       24 (to 630)
+            582 JUMP_FORWARD             2 (to 588)
+        >>  584 POP_TOP
+            586 JUMP_FORWARD            21 (to 630)
+
+ 82     >>  588 LOAD_GLOBAL             27 (NULL + round)
+            598 LOAD_GLOBAL             25 (NULL + float)
+            608 LOAD_FAST                7 (score)
+            610 CALL                     1
+            618 LOAD_CONST              13 (1)
+            620 CALL                     2
+            628 JUMP_FORWARD             1 (to 632)
+
+ 83     >>  630 LOAD_CONST               0 (None)
+
+ 84     >>  632 LOAD_GLOBAL             19 (NULL + type)
+            642 LOAD_FAST                8 (progress)
+            644 CALL                     1
+            652 LOAD_GLOBAL             22 (int)
+            662 LOAD_GLOBAL             24 (float)
+            672 BUILD_TUPLE              2
+            674 CONTAINS_OP              0
+            676 POP_JUMP_IF_FALSE       11 (to 700)
+            678 LOAD_GLOBAL             23 (NULL + int)
+            688 LOAD_FAST                8 (progress)
+            690 CALL                     1
+            698 JUMP_FORWARD             1 (to 702)
+        >>  700 LOAD_CONST               0 (None)
+
+ 80     >>  702 LOAD_CONST              14 (('scored', 'score', 'progress'))
+            704 BUILD_CONST_KEY_MAP      3
+            706 CALL                     1
+            714 POP_TOP
+            716 RETURN_CONST             0 (None)
+
+ 75     >>  718 RETURN_CONST             0 (None)
+        >>  720 RETURN_CONST             0 (None)
+
+Disassembly of <code object <genexpr> at 0x000001FDA1F497F0, file "unipus_helper\task_grading.py", line 70>:
+              0 COPY_FREE_VARS           1
+
+ 70           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                48 (to 110)
+             14 STORE_FAST               1 (k)
+             16 LOAD_GLOBAL              1 (NULL + str)
+             26 LOAD_DEREF               2 (node)
+             28 LOAD_ATTR                3 (NULL|self + get)
+             48 LOAD_FAST                1 (k)
+             50 CALL                     1
+             58 COPY                     1
+             60 POP_JUMP_IF_TRUE         2 (to 66)
+             62 POP_TOP
+             64 LOAD_CONST               0 ('')
+        >>   66 CALL                     1
+             74 LOAD_ATTR                5 (NULL|self + strip)
+             94 CALL                     0
+            102 YIELD_VALUE              1
+            104 RESUME                   1
+            106 POP_TOP
+            108 JUMP_BACKWARD           50 (to 10)
+        >>  110 END_FOR
+            112 RETURN_CONST             1 (None)
+        >>  114 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            116 RERAISE                  1
+ExceptionTable:
+  6 to 112 -> 114 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x000001FDA1EB2630, file "unipus_helper\task_grading.py", line 79>:
+ 79           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                15 (to 42)
+             12 STORE_FAST               1 (p)
+             14 LOAD_GLOBAL              1 (NULL + _clean)
+             24 LOAD_FAST                1 (p)
+             26 CALL                     1
+             34 YIELD_VALUE              1
+             36 RESUME                   1
+             38 POP_TOP
+             40 JUMP_BACKWARD           17 (to 8)
+        >>   42 END_FOR
+             44 RETURN_CONST             0 (None)
+        >>   46 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             48 RERAISE                  1
+ExceptionTable:
+  4 to 44 -> 46 [0] lasti
+
+Disassembly of <code object build_grading_index at 0x000001FDA1F4D920, file "unipus_helper\task_grading.py", line 99>:
+ 99           0 RESUME                   0
+
+100           2 LOAD_GLOBAL              1 (NULL + build_record_index)
+             12 LOAD_FAST                0 (units)
+             14 CALL                     1
+             22 LOAD_ATTR                3 (NULL|self + items)
+             42 CALL                     0
+             50 GET_ITER
+             52 LOAD_FAST_AND_CLEAR      1 (key)
+             54 LOAD_FAST_AND_CLEAR      2 (record)
+             56 SWAP                     3
+             58 BUILD_MAP                0
+             60 SWAP                     2
+        >>   62 FOR_ITER                11 (to 88)
+             66 UNPACK_SEQUENCE          2
+             70 STORE_FAST               1 (key)
+             72 STORE_FAST               2 (record)
+             74 LOAD_FAST                1 (key)
+             76 LOAD_FAST                2 (record)
+             78 LOAD_CONST               1 ('scored')
+             80 BINARY_SUBSCR
+             84 MAP_ADD                  2
+             86 JUMP_BACKWARD           13 (to 62)
+        >>   88 END_FOR
+             90 SWAP                     3
+             92 STORE_FAST               2 (record)
+             94 STORE_FAST               1 (key)
+             96 RETURN_VALUE
+        >>   98 SWAP                     2
+            100 POP_TOP
+            102 SWAP                     3
+            104 STORE_FAST               2 (record)
+            106 STORE_FAST               1 (key)
+            108 RERAISE                  0
+ExceptionTable:
+  58 to 88 -> 98 [3]
+
+Disassembly of <code object score_text at 0x000001FDA20D1F30, file "unipus_helper\task_grading.py", line 103>:
+103           0 RESUME                   0
+
+104           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (score)
+             14 LOAD_GLOBAL              2 (int)
+             24 LOAD_GLOBAL              4 (float)
+             34 BUILD_TUPLE              2
+             36 CALL                     2
+             44 POP_JUMP_IF_FALSE        4 (to 54)
+             46 LOAD_FAST                0 (score)
+             48 LOAD_CONST               1 ('g')
+             50 FORMAT_VALUE             4 (with format)
+             52 RETURN_VALUE
+        >>   54 LOAD_CONST               2 ('')
+             56 RETURN_VALUE
+
+Disassembly of <code object task_scoring at 0x000001FDA1EF3000, file "unipus_helper\task_grading.py", line 107>:
+107           0 RESUME                   0
+
+108           2 LOAD_FAST                0 (index)
+              4 LOAD_ATTR                1 (NULL|self + get)
+             24 LOAD_FAST                1 (unit_id)
+             26 LOAD_GLOBAL              3 (NULL + _path)
+             36 LOAD_FAST                2 (section)
+             38 CALL                     1
+             46 LOAD_GLOBAL              5 (NULL + _clean)
+             56 LOAD_FAST                3 (name)
+             58 CALL                     1
+             66 BUILD_TUPLE              3
+             68 CALL                     1
+             76 RETURN_VALUE
+
+Disassembly of <code object _task_keys at 0x000001FDA20A2100, file "unipus_helper\task_grading.py", line 111>:
+111           0 RESUME                   0
+
+113           2 LOAD_FAST                0 (tasks)
+              4 GET_ITER
+
+112           6 LOAD_FAST_AND_CLEAR      1 (t)
+              8 SWAP                     2
+             10 BUILD_LIST               0
+             12 SWAP                     2
+
+113     >>   14 FOR_ITER                74 (to 166)
+             18 STORE_FAST               1 (t)
+
+112          20 LOAD_FAST                1 (t)
+             22 LOAD_ATTR                1 (NULL|self + get)
+             42 LOAD_CONST               1 ('_unit_id')
+             44 CALL                     1
+             52 LOAD_GLOBAL              3 (NULL + _path)
+             62 LOAD_FAST                1 (t)
+             64 LOAD_ATTR                1 (NULL|self + get)
+             84 LOAD_CONST               2 ('section')
+             86 CALL                     1
+             94 COPY                     1
+             96 POP_JUMP_IF_TRUE         2 (to 102)
+             98 POP_TOP
+            100 LOAD_CONST               3 ('')
+        >>  102 CALL                     1
+            110 LOAD_GLOBAL              5 (NULL + _clean)
+            120 LOAD_FAST                1 (t)
+            122 LOAD_ATTR                1 (NULL|self + get)
+            142 LOAD_CONST               4 ('l1_title')
+            144 CALL                     1
+            152 CALL                     1
+            160 BUILD_TUPLE              3
+            162 LIST_APPEND              2
+            164 JUMP_BACKWARD           76 (to 14)
+
+113     >>  166 END_FOR
+
+112         168 STORE_FAST               2 (keys)
+            170 STORE_FAST               1 (t)
+
+114         172 LOAD_FAST                2 (keys)
+            174 LOAD_GLOBAL              7 (NULL + Counter)
+            184 LOAD_FAST                2 (keys)
+            186 CALL                     1
+            194 BUILD_TUPLE              2
+            196 RETURN_VALUE
+        >>  198 SWAP                     2
+            200 POP_TOP
+
+112         202 SWAP                     2
+            204 STORE_FAST               1 (t)
+            206 RERAISE                  0
+ExceptionTable:
+  10 to 166 -> 198 [2]
+
+Disassembly of <code object assign_task_scoring at 0x000001FDA1EB5A70, file "unipus_helper\task_grading.py", line 117>:
+117           0 RESUME                   0
+
+118           2 LOAD_GLOBAL              1 (NULL + _task_keys)
+             12 LOAD_FAST                0 (tasks)
+             14 CALL                     1
+             22 UNPACK_SEQUENCE          2
+             26 STORE_FAST               2 (keys)
+             28 STORE_FAST               3 (counts)
+
+119          30 LOAD_GLOBAL              3 (NULL + zip)
+             40 LOAD_FAST                0 (tasks)
+             42 LOAD_FAST                2 (keys)
+             44 CALL                     2
+             52 GET_ITER
+        >>   54 FOR_ITER                40 (to 138)
+             58 UNPACK_SEQUENCE          2
+             62 STORE_FAST               4 (task)
+             64 STORE_FAST               5 (key)
+
+120          66 LOAD_FAST                5 (key)
+             68 LOAD_CONST               1 (0)
+             70 BINARY_SUBSCR
+             74 POP_JUMP_IF_FALSE       25 (to 126)
+             76 LOAD_FAST                3 (counts)
+             78 LOAD_FAST                5 (key)
+             80 BINARY_SUBSCR
+             84 LOAD_CONST               2 (1)
+             86 COMPARE_OP              40 (==)
+             90 POP_JUMP_IF_FALSE       17 (to 126)
+             92 LOAD_FAST                1 (index)
+             94 LOAD_ATTR                5 (NULL|self + get)
+            114 LOAD_FAST                5 (key)
+            116 CALL                     1
+            124 JUMP_FORWARD             1 (to 128)
+        >>  126 LOAD_CONST               0 (None)
+        >>  128 LOAD_FAST                4 (task)
+            130 LOAD_CONST               3 ('is_scored')
+            132 STORE_SUBSCR
+            136 JUMP_BACKWARD           42 (to 54)
+
+119     >>  138 END_FOR
+            140 RETURN_CONST             0 (None)
+
+Disassembly of <code object assign_task_records at 0x000001FDA20A04E0, file "unipus_helper\task_grading.py", line 123>:
+123           0 RESUME                   0
+
+124           2 LOAD_GLOBAL              1 (NULL + _task_keys)
+             12 LOAD_FAST                0 (tasks)
+             14 CALL                     1
+             22 UNPACK_SEQUENCE          2
+             26 STORE_FAST               2 (keys)
+             28 STORE_FAST               3 (counts)
+
+125          30 LOAD_GLOBAL              3 (NULL + zip)
+             40 LOAD_FAST                0 (tasks)
+             42 LOAD_FAST                2 (keys)
+             44 CALL                     2
+             52 GET_ITER
+        >>   54 FOR_ITER                73 (to 204)
+             58 UNPACK_SEQUENCE          2
+             62 STORE_FAST               4 (task)
+             64 STORE_FAST               5 (key)
+
+126          66 LOAD_FAST                5 (key)
+             68 LOAD_CONST               1 (0)
+             70 BINARY_SUBSCR
+             74 POP_JUMP_IF_FALSE       25 (to 126)
+             76 LOAD_FAST                3 (counts)
+             78 LOAD_FAST                5 (key)
+             80 BINARY_SUBSCR
+             84 LOAD_CONST               2 (1)
+             86 COMPARE_OP              40 (==)
+             90 POP_JUMP_IF_FALSE       17 (to 126)
+             92 LOAD_FAST                1 (index)
+             94 LOAD_ATTR                5 (NULL|self + get)
+            114 LOAD_FAST                5 (key)
+            116 CALL                     1
+            124 JUMP_FORWARD             1 (to 128)
+        >>  126 LOAD_CONST               0 (None)
+        >>  128 STORE_FAST               6 (record)
+
+127         130 LOAD_FAST                6 (record)
+            132 POP_JUMP_IF_FALSE        5 (to 144)
+            134 LOAD_FAST                6 (record)
+            136 LOAD_CONST               3 ('scored')
+            138 BINARY_SUBSCR
+            142 JUMP_FORWARD             1 (to 146)
+        >>  144 LOAD_CONST               0 (None)
+        >>  146 LOAD_FAST                4 (task)
+            148 LOAD_CONST               4 ('is_scored')
+            150 STORE_SUBSCR
+
+128         154 LOAD_FAST                6 (record)
+            156 POP_JUMP_IF_FALSE        5 (to 168)
+            158 LOAD_FAST                6 (record)
+            160 LOAD_CONST               5 ('score')
+            162 BINARY_SUBSCR
+            166 JUMP_FORWARD             1 (to 170)
+        >>  168 LOAD_CONST               0 (None)
+        >>  170 LOAD_FAST                4 (task)
+            172 LOAD_CONST               5 ('score')
+            174 STORE_SUBSCR
+
+129         178 LOAD_FAST                6 (record)
+            180 POP_JUMP_IF_FALSE        5 (to 192)
+            182 LOAD_FAST                6 (record)
+            184 LOAD_CONST               6 ('progress')
+            186 BINARY_SUBSCR
+            190 JUMP_FORWARD             1 (to 194)
+        >>  192 LOAD_CONST               0 (None)
+        >>  194 LOAD_FAST                4 (task)
+            196 LOAD_CONST               6 ('progress')
+            198 STORE_SUBSCR
+            202 JUMP_BACKWARD           75 (to 54)
+
+125     >>  204 END_FOR
+            206 RETURN_CONST             0 (None)
+
+Disassembly of <code object grading_text at 0x000001FDA208DFB0, file "unipus_helper\task_grading.py", line 132>:
+132           0 RESUME                   0
+
+133           2 LOAD_FAST                0 (scored)
+              4 LOAD_CONST               1 (True)
+              6 IS_OP                    0
+              8 POP_JUMP_IF_FALSE        2 (to 14)
+             10 LOAD_CONST               2 ('计分')
+             12 RETURN_VALUE
+        >>   14 LOAD_FAST                0 (scored)
+             16 LOAD_CONST               3 (False)
+             18 IS_OP                    0
+             20 POP_JUMP_IF_FALSE        2 (to 26)
+             22 LOAD_CONST               4 ('不计分')
+             24 RETURN_VALUE
+        >>   26 LOAD_CONST               5 ('计分未知')
+             28 RETURN_VALUE
+
+Disassembly of <code object selectable_task at 0x000001FDA20D1630, file "unipus_helper\task_grading.py", line 136>:
+136           0 RESUME                   0
+
+137           2 LOAD_FAST                1 (exclude_ungraded)
+              4 COPY                     1
+              6 POP_JUMP_IF_FALSE       19 (to 46)
+              8 POP_TOP
+             10 LOAD_FAST                0 (task)
+             12 LOAD_ATTR                1 (NULL|self + get)
+             32 LOAD_CONST               1 ('is_scored')
+             34 CALL                     1
+             42 LOAD_CONST               2 (False)
+             44 IS_OP                    0
+        >>   46 UNARY_NOT
+             48 RETURN_VALUE
+
+==========================================================================================
+FUNC task_grading._clean args=('text',)
+  S: '\\s+'
+  S: ' '
+  NAMES: re, sub, str, strip, casefold
+ 56           0 RESUME                   0
+
+ 57           2 LOAD_GLOBAL              1 (NULL + re)
+             12 LOAD_ATTR                2 (sub)
+             32 LOAD_CONST               1 ('\\s+')
+             34 LOAD_CONST               2 (' ')
+             36 LOAD_GLOBAL              5 (NULL + str)
+             46 LOAD_FAST                0 (text)
+             48 COPY                     1
+             50 POP_JUMP_IF_TRUE         2 (to 56)
+             52 POP_TOP
+             54 LOAD_CONST               3 ('')
+        >>   56 CALL                     1
+             64 CALL                     3
+             72 LOAD_ATTR                7 (NULL|self + strip)
+             92 CALL                     0
+            100 LOAD_ATTR                9 (NULL|self + casefold)
+            120 CALL                     0
+            128 RETURN_VALUE
+
+==========================================================================================
+FUNC task_grading._path args=('section',)
+  S: '/'
+  NAMES: tuple, split
+ 60           0 RESUME                   0
+
+ 61           2 LOAD_GLOBAL              1 (NULL + tuple)
+             12 LOAD_CONST               1 (<code object <genexpr> at 0x000001FDA1EF1BD0, file "unipus_helper\task_grading.py", line 61>)
+             14 MAKE_FUNCTION            0
+             16 LOAD_FAST                0 (section)
+             18 LOAD_ATTR                3 (NULL|self + split)
+             38 LOAD_CONST               2 ('/')
+             40 CALL                     1
+             48 GET_ITER
+             50 CALL                     0
+             58 CALL                     1
+             66 RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001FDA1EF1BD0, file "unipus_helper\task_grading.py", line 61>:
+ 61           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                27 (to 66)
+             12 STORE_FAST               1 (part)
+             14 LOAD_GLOBAL              1 (NULL + _clean)
+             24 LOAD_FAST                1 (part)
+             26 CALL                     1
+             34 POP_JUMP_IF_TRUE         1 (to 38)
+             36 JUMP_BACKWARD           15 (to 8)
+        >>   38 LOAD_GLOBAL              1 (NULL + _clean)
+             48 LOAD_FAST                1 (part)
+             50 CALL                     1
+             58 YIELD_VALUE              1
+             60 RESUME                   1
+             62 POP_TOP
+             64 JUMP_BACKWARD           29 (to 8)
+        >>   66 END_FOR
+             68 RETURN_CONST             0 (None)
+        >>   70 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             72 RERAISE                  1
+ExceptionTable:
+  4 to 34 -> 70 [0] lasti
+  38 to 68 -> 70 [0] lasti
+
+==========================================================================================
+FUNC task_grading._path.<genexpr> args=('.0',)
+  NAMES: _clean
+ 61           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                27 (to 66)
+             12 STORE_FAST               1 (part)
+             14 LOAD_GLOBAL              1 (NULL + _clean)
+             24 LOAD_FAST                1 (part)
+             26 CALL                     1
+             34 POP_JUMP_IF_TRUE         1 (to 38)
+             36 JUMP_BACKWARD           15 (to 8)
+        >>   38 LOAD_GLOBAL              1 (NULL + _clean)
+             48 LOAD_FAST                1 (part)
+             50 CALL                     1
+             58 YIELD_VALUE              1
+             60 RESUME                   1
+             62 POP_TOP
+             64 JUMP_BACKWARD           29 (to 8)
+        >>   66 END_FOR
+             68 RETURN_CONST             0 (None)
+        >>   70 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             72 RERAISE                  1
+ExceptionTable:
+  4 to 34 -> 70 [0] lasti
+  38 to 68 -> 70 [0] lasti
+
+==========================================================================================
+FUNC task_grading.build_record_index args=('units',)
+  S: 'unit_id'
+  S: 'tree'
+  S: 'nodeId'
+  S: 'role'
+  S: 'unit'
+  S: 'children'
+  V: 1
+  V: 0
+  NAMES: defaultdict, list, get, isinstance, dict, items, len
+              0 MAKE_CELL                7 (candidates)
+              2 MAKE_CELL                8 (visit)
+
+ 64           4 RESUME                   0
+
+ 65           6 LOAD_GLOBAL              1 (NULL + defaultdict)
+             16 LOAD_GLOBAL              2 (list)
+             26 CALL                     1
+             34 STORE_DEREF              7 (candidates)
+
+ 67          36 LOAD_CLOSURE             7 (candidates)
+             38 LOAD_CLOSURE             8 (visit)
+             40 BUILD_TUPLE              2
+             42 LOAD_CONST               1 (<code object visit at 0x000001FDA1B3D020, file "unipus_helper\task_grading.py", line 67>)
+             44 MAKE_FUNCTION            8 (closure)
+             46 STORE_DEREF              8 (visit)
+
+ 87          48 LOAD_FAST                0 (units)
+             50 GET_ITER
+        >>   52 FOR_ITER               137 (to 330)
+             56 STORE_FAST               1 (unit)
+
+ 88          58 LOAD_FAST                1 (unit)
+             60 LOAD_ATTR                5 (NULL|self + get)
+             80 LOAD_CONST               2 ('unit_id')
+             82 CALL                     1
+             90 STORE_FAST               2 (unit_id)
+
+ 89          92 LOAD_FAST                2 (unit_id)
+             94 POP_JUMP_IF_TRUE         1 (to 98)
+
+ 90          96 JUMP_BACKWARD           23 (to 52)
+
+ 91     >>   98 LOAD_FAST                1 (unit)
+            100 LOAD_ATTR                5 (NULL|self + get)
+            120 LOAD_CONST               3 ('tree')
+            122 BUILD_LIST               0
+            124 CALL                     2
+            132 GET_ITER
+        >>  134 FOR_ITER                94 (to 326)
+            138 STORE_FAST               3 (root)
+
+ 92         140 LOAD_GLOBAL              7 (NULL + isinstance)
+            150 LOAD_FAST                3 (root)
+            152 LOAD_GLOBAL              8 (dict)
+            162 CALL                     2
+            170 POP_JUMP_IF_TRUE         1 (to 174)
+            172 JUMP_BACKWARD           20 (to 134)
+        >>  174 LOAD_FAST                3 (root)
+            176 LOAD_ATTR                5 (NULL|self + get)
+            196 LOAD_CONST               4 ('nodeId')
+            198 CALL                     1
+            206 LOAD_FAST                2 (unit_id)
+            208 COMPARE_OP              40 (==)
+            212 POP_JUMP_IF_TRUE         1 (to 216)
+            214 JUMP_BACKWARD           41 (to 134)
+        >>  216 LOAD_FAST                3 (root)
+            218 LOAD_ATTR                5 (NULL|self + get)
+            238 LOAD_CONST               5 ('role')
+            240 CALL                     1
+            248 LOAD_CONST               6 ('unit')
+            250 COMPARE_OP              40 (==)
+            254 POP_JUMP_IF_TRUE         1 (to 258)
+            256 JUMP_BACKWARD           62 (to 134)
+
+ 93     >>  258 LOAD_FAST                3 (root)
+            260 LOAD_ATTR                5 (NULL|self + get)
+            280 LOAD_CONST               7 ('children')
+            282 BUILD_LIST               0
+            284 CALL                     2
+            292 GET_ITER
+        >>  294 FOR_ITER                12 (to 322)
+            298 STORE_FAST               4 (child)
+
+ 94         300 PUSH_NULL
+            302 LOAD_DEREF               8 (visit)
+            304 LOAD_FAST                4 (child)
+            306 LOAD_FAST                2 (unit_id)
+            308 BUILD_LIST               0
+            310 CALL                     3
+            318 POP_TOP
+            320 JUMP_BACKWARD           14 (to 294)
+
+ 93     >>  322 END_FOR
+            324 JUMP_BACKWARD           96 (to 134)
+
+ 91     >>  326 END_FOR
+            328 JUMP_BACKWARD          139 (to 52)
+
+ 87     >>  330 END_FOR
+
+ 96         332 LOAD_DEREF               7 (candidates)
+            334 LOAD_ATTR               11 (NULL|self + items)
+            354 CALL                     0
+            362 GET_ITER
+
+ 95         364 LOAD_FAST_AND_CLEAR      5 (key)
+            366 LOAD_FAST_AND_CLEAR      6 (records)
+            368 SWAP                     3
+            370 BUILD_MAP                0
+            372 SWAP                     2
+
+ 96     >>  374 FOR_ITER                27 (to 432)
+            378 UNPACK_SEQUENCE          2
+            382 STORE_FAST               5 (key)
+            384 STORE_FAST               6 (records)
+
+ 95         386 LOAD_FAST                5 (key)
+            388 LOAD_GLOBAL             13 (NULL + len)
+            398 LOAD_FAST                6 (records)
+            400 CALL                     1
+            408 LOAD_CONST               8 (1)
+            410 COMPARE_OP              40 (==)
+            414 POP_JUMP_IF_FALSE        5 (to 426)
+            416 LOAD_FAST                6 (records)
+            418 LOAD_CONST               9 (0)
+            420 BINARY_SUBSCR
+            424 JUMP_FORWARD             1 (to 428)
+        >>  426 LOAD_CONST               0 (None)
+        >>  428 MAP_ADD                  2
+            430 JUMP_BACKWARD           29 (to 374)
+
+ 96     >>  432 END_FOR
+
+ 95         434 SWAP                     3
+            436 STORE_FAST               6 (records)
+            438 STORE_FAST               5 (key)
+            440 RETURN_VALUE
+        >>  442 SWAP                     2
+            444 POP_TOP
+            446 SWAP                     3
+            448 STORE_FAST               6 (records)
+            450 STORE_FAST               5 (key)
+            452 RERAISE                  0
+ExceptionTable:
+  370 to 432 -> 442 [3]
+
+Disassembly of <code object visit at 0x000001FDA1B3D020, file "unipus_helper\task_grading.py", line 67>:
+              0 COPY_FREE_VARS           2
+              2 MAKE_CELL                0 (node)
+
+ 67           4 RESUME                   0
+
+ 68           6 LOAD_GLOBAL              1 (NULL + isinstance)
+             16 LOAD_DEREF               0 (node)
+             18 LOAD_GLOBAL              2 (dict)
+             28 CALL                     2
+             36 POP_JUMP_IF_TRUE         1 (to 40)
+
+ 69          38 RETURN_CONST             0 (None)
+
+ 70     >>   40 LOAD_CONST               1 (' ')
+             42 LOAD_ATTR                5 (NULL|self + join)
+             62 LOAD_CLOSURE             0 (node)
+             64 BUILD_TUPLE              1
+             66 LOAD_CONST               2 (<code object <genexpr> at 0x000001FDA1F497F0, file "unipus_helper\task_grading.py", line 70>)
+             68 MAKE_FUNCTION            8 (closure)
+             70 LOAD_CONST               3 (('caption', 'name'))
+             72 GET_ITER
+             74 CALL                     0
+             82 CALL                     1
+             90 LOAD_ATTR                7 (NULL|self + strip)
+            110 CALL                     0
+            118 STORE_FAST               3 (name)
+
+ 71         120 LOAD_DEREF               0 (node)
+            122 LOAD_ATTR                9 (NULL|self + get)
+            142 LOAD_CONST               4 ('children')
+            144 CALL                     1
+            152 STORE_FAST               4 (children)
+
+ 72         154 LOAD_GLOBAL              1 (NULL + isinstance)
+            164 LOAD_FAST                4 (children)
+            166 LOAD_GLOBAL             10 (list)
+            176 CALL                     2
+            184 POP_JUMP_IF_FALSE       28 (to 242)
+            186 LOAD_FAST                4 (children)
+            188 POP_JUMP_IF_FALSE       26 (to 242)
+
+ 73         190 LOAD_FAST                4 (children)
+            192 GET_ITER
+        >>  194 FOR_ITER                20 (to 238)
+            198 STORE_FAST               5 (child)
+
+ 74         200 PUSH_NULL
+            202 LOAD_DEREF              11 (visit)
+            204 LOAD_FAST                5 (child)
+            206 LOAD_FAST                1 (unit_id)
+            208 LOAD_FAST                2 (parents)
+            210 LOAD_FAST                3 (name)
+            212 POP_JUMP_IF_FALSE        3 (to 220)
+            214 LOAD_FAST                3 (name)
+            216 BUILD_LIST               1
+            218 JUMP_FORWARD             1 (to 222)
+        >>  220 BUILD_LIST               0
+        >>  222 BINARY_OP                0 (+)
+            226 CALL                     3
+            234 POP_TOP
+            236 JUMP_BACKWARD           22 (to 194)
+
+ 73     >>  238 END_FOR
+            240 RETURN_CONST             0 (None)
+
+ 75     >>  242 LOAD_DEREF               0 (node)
+            244 LOAD_ATTR                9 (NULL|self + get)
+            264 LOAD_CONST               5 ('role')
+            266 CALL                     1
+            274 LOAD_CONST               6 (('unit', 'section', 'node'))
+            276 CONTAINS_OP              1
+            278 POP_JUMP_IF_FALSE      220 (to 720)
+            280 LOAD_FAST                3 (name)
+            282 POP_JUMP_IF_FALSE      217 (to 718)
+
+ 76         284 LOAD_DEREF               0 (node)
+            286 LOAD_ATTR                9 (NULL|self + get)
+            306 LOAD_CONST               7 ('scoreTaskFlag')
+            308 CALL                     1
+            316 STORE_FAST               6 (flag)
+
+ 77         318 LOAD_DEREF               0 (node)
+            320 LOAD_ATTR                9 (NULL|self + get)
+            340 LOAD_CONST               8 ('score')
+            342 CALL                     1
+            350 STORE_FAST               7 (score)
+
+ 78         352 LOAD_DEREF               0 (node)
+            354 LOAD_ATTR                9 (NULL|self + get)
+            374 LOAD_CONST               9 ('finishProgress')
+            376 CALL                     1
+            384 STORE_FAST               8 (progress)
+
+ 79         386 LOAD_FAST                1 (unit_id)
+            388 LOAD_GLOBAL             13 (NULL + tuple)
+            398 LOAD_CONST              10 (<code object <genexpr> at 0x000001FDA1EB2630, file "unipus_helper\task_grading.py", line 79>)
+            400 MAKE_FUNCTION            0
+            402 LOAD_FAST                2 (parents)
+            404 GET_ITER
+            406 CALL                     0
+            414 CALL                     1
+            422 LOAD_GLOBAL             15 (NULL + _clean)
+            432 LOAD_FAST                3 (name)
+            434 CALL                     1
+            442 BUILD_TUPLE              3
+            444 STORE_FAST               9 (key)
+
+ 80         446 LOAD_DEREF              10 (candidates)
+            448 LOAD_FAST                9 (key)
+            450 BINARY_SUBSCR
+            454 LOAD_ATTR               17 (NULL|self + append)
+
+ 81         474 LOAD_GLOBAL             19 (NULL + type)
+            484 LOAD_FAST                6 (flag)
+            486 CALL                     1
+            494 LOAD_GLOBAL             20 (bool)
+            504 IS_OP                    0
+            506 POP_JUMP_IF_FALSE        2 (to 512)
+            508 LOAD_FAST                6 (flag)
+            510 JUMP_FORWARD             1 (to 514)
+        >>  512 LOAD_CONST               0 (None)
+
+ 83     >>  514 LOAD_GLOBAL             19 (NULL + type)
+            524 LOAD_FAST                7 (score)
+            526 CALL                     1
+            534 LOAD_GLOBAL             22 (int)
+            544 LOAD_GLOBAL             24 (float)
+            554 BUILD_TUPLE              2
+            556 CONTAINS_OP              0
+            558 POP_JUMP_IF_FALSE       35 (to 630)
+            560 LOAD_CONST              11 (0)
+            562 LOAD_FAST                7 (score)
+            564 SWAP                     2
+            566 COPY                     2
+            568 COMPARE_OP              26 (<=)
+            572 POP_JUMP_IF_FALSE        5 (to 584)
+            574 LOAD_CONST              12 (100)
+            576 COMPARE_OP              26 (<=)
+            580 POP_JUMP_IF_FALSE       24 (to 630)
+            582 JUMP_FORWARD             2 (to 588)
+        >>  584 POP_TOP
+            586 JUMP_FORWARD            21 (to 630)
+
+ 82     >>  588 LOAD_GLOBAL             27 (NULL + round)
+            598 LOAD_GLOBAL             25 (NULL + float)
+            608 LOAD_FAST                7 (score)
+            610 CALL                     1
+            618 LOAD_CONST              13 (1)
+            620 CALL                     2
+            628 JUMP_FORWARD             1 (to 632)
+
+ 83     >>  630 LOAD_CONST               0 (None)
+
+ 84     >>  632 LOAD_GLOBAL             19 (NULL + type)
+            642 LOAD_FAST                8 (progress)
+            644 CALL                     1
+            652 LOAD_GLOBAL             22 (int)
+            662 LOAD_GLOBAL             24 (float)
+            672 BUILD_TUPLE              2
+            674 CONTAINS_OP              0
+            676 POP_JUMP_IF_FALSE       11 (to 700)
+            678 LOAD_GLOBAL             23 (NULL + int)
+            688 LOAD_FAST                8 (progress)
+            690 CALL                     1
+            698 JUMP_FORWARD             1 (to 702)
+        >>  700 LOAD_CONST               0 (None)
+
+ 80     >>  702 LOAD_CONST              14 (('scored', 'score', 'progress'))
+            704 BUILD_CONST_KEY_MAP      3
+            706 CALL                     1
+            714 POP_TOP
+            716 RETURN_CONST             0 (None)
+
+ 75     >>  718 RETURN_CONST             0 (None)
+        >>  720 RETURN_CONST             0 (None)
+
+Disassembly of <code object <genexpr> at 0x000001FDA1F497F0, file "unipus_helper\task_grading.py", line 70>:
+              0 COPY_FREE_VARS           1
+
+ 70           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                48 (to 110)
+             14 STORE_FAST               1 (k)
+             16 LOAD_GLOBAL              1 (NULL + str)
+             26 LOAD_DEREF               2 (node)
+             28 LOAD_ATTR                3 (NULL|self + get)
+             48 LOAD_FAST                1 (k)
+             50 CALL                     1
+             58 COPY                     1
+             60 POP_JUMP_IF_TRUE         2 (to 66)
+             62 POP_TOP
+             64 LOAD_CONST               0 ('')
+        >>   66 CALL                     1
+             74 LOAD_ATTR                5 (NULL|self + strip)
+             94 CALL                     0
+            102 YIELD_VALUE              1
+            104 RESUME                   1
+            106 POP_TOP
+            108 JUMP_BACKWARD           50 (to 10)
+        >>  110 END_FOR
+            112 RETURN_CONST             1 (None)
+        >>  114 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            116 RERAISE                  1
+ExceptionTable:
+  6 to 112 -> 114 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x000001FDA1EB2630, file "unipus_helper\task_grading.py", line 79>:
+ 79           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                15 (to 42)
+             12 STORE_FAST               1 (p)
+             14 LOAD_GLOBAL              1 (NULL + _clean)
+             24 LOAD_FAST                1 (p)
+             26 CALL                     1
+             34 YIELD_VALUE              1
+             36 RESUME                   1
+             38 POP_TOP
+             40 JUMP_BACKWARD           17 (to 8)
+        >>   42 END_FOR
+             44 RETURN_CONST             0 (None)
+        >>   46 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             48 RERAISE                  1
+ExceptionTable:
+  4 to 44 -> 46 [0] lasti
+
+==========================================================================================
+FUNC task_grading.build_record_index.visit args=('node', 'unit_id', 'parents')
+  S: ' '
+  S: 'children'
+  S: 'role'
+  S: 'scoreTaskFlag'
+  S: 'score'
+  S: 'finishProgress'
+  V: 0
+  V: 100
+  V: 1
+  NAMES: isinstance, dict, join, strip, get, list, tuple, _clean, append, type, bool, int, float, round
+              0 COPY_FREE_VARS           2
+              2 MAKE_CELL                0 (node)
+
+ 67           4 RESUME                   0
+
+ 68           6 LOAD_GLOBAL              1 (NULL + isinstance)
+             16 LOAD_DEREF               0 (node)
+             18 LOAD_GLOBAL              2 (dict)
+             28 CALL                     2
+             36 POP_JUMP_IF_TRUE         1 (to 40)
+
+ 69          38 RETURN_CONST             0 (None)
+
+ 70     >>   40 LOAD_CONST               1 (' ')
+             42 LOAD_ATTR                5 (NULL|self + join)
+             62 LOAD_CLOSURE             0 (node)
+             64 BUILD_TUPLE              1
+             66 LOAD_CONST               2 (<code object <genexpr> at 0x000001FDA1F497F0, file "unipus_helper\task_grading.py", line 70>)
+             68 MAKE_FUNCTION            8 (closure)
+             70 LOAD_CONST               3 (('caption', 'name'))
+             72 GET_ITER
+             74 CALL                     0
+             82 CALL                     1
+             90 LOAD_ATTR                7 (NULL|self + strip)
+            110 CALL                     0
+            118 STORE_FAST               3 (name)
+
+ 71         120 LOAD_DEREF               0 (node)
+            122 LOAD_ATTR                9 (NULL|self + get)
+            142 LOAD_CONST               4 ('children')
+            144 CALL                     1
+            152 STORE_FAST               4 (children)
+
+ 72         154 LOAD_GLOBAL              1 (NULL + isinstance)
+            164 LOAD_FAST                4 (children)
+            166 LOAD_GLOBAL             10 (list)
+            176 CALL                     2
+            184 POP_JUMP_IF_FALSE       28 (to 242)
+            186 LOAD_FAST                4 (children)
+            188 POP_JUMP_IF_FALSE       26 (to 242)
+
+ 73         190 LOAD_FAST                4 (children)
+            192 GET_ITER
+        >>  194 FOR_ITER                20 (to 238)
+            198 STORE_FAST               5 (child)
+
+ 74         200 PUSH_NULL
+            202 LOAD_DEREF              11 (visit)
+            204 LOAD_FAST                5 (child)
+            206 LOAD_FAST                1 (unit_id)
+            208 LOAD_FAST                2 (parents)
+            210 LOAD_FAST                3 (name)
+            212 POP_JUMP_IF_FALSE        3 (to 220)
+            214 LOAD_FAST                3 (name)
+            216 BUILD_LIST               1
+            218 JUMP_FORWARD             1 (to 222)
+        >>  220 BUILD_LIST               0
+        >>  222 BINARY_OP                0 (+)
+            226 CALL                     3
+            234 POP_TOP
+            236 JUMP_BACKWARD           22 (to 194)
+
+ 73     >>  238 END_FOR
+            240 RETURN_CONST             0 (None)
+
+ 75     >>  242 LOAD_DEREF               0 (node)
+            244 LOAD_ATTR                9 (NULL|self + get)
+            264 LOAD_CONST               5 ('role')
+            266 CALL                     1
+            274 LOAD_CONST               6 (('unit', 'section', 'node'))
+            276 CONTAINS_OP              1
+            278 POP_JUMP_IF_FALSE      220 (to 720)
+            280 LOAD_FAST                3 (name)
+            282 POP_JUMP_IF_FALSE      217 (to 718)
+
+ 76         284 LOAD_DEREF               0 (node)
+            286 LOAD_ATTR                9 (NULL|self + get)
+            306 LOAD_CONST               7 ('scoreTaskFlag')
+            308 CALL                     1
+            316 STORE_FAST               6 (flag)
+
+ 77         318 LOAD_DEREF               0 (node)
+            320 LOAD_ATTR                9 (NULL|self + get)
+            340 LOAD_CONST               8 ('score')
+            342 CALL                     1
+            350 STORE_FAST               7 (score)
+
+ 78         352 LOAD_DEREF               0 (node)
+            354 LOAD_ATTR                9 (NULL|self + get)
+            374 LOAD_CONST               9 ('finishProgress')
+            376 CALL                     1
+            384 STORE_FAST               8 (progress)
+
+ 79         386 LOAD_FAST                1 (unit_id)
+            388 LOAD_GLOBAL             13 (NULL + tuple)
+            398 LOAD_CONST              10 (<code object <genexpr> at 0x000001FDA1EB2630, file "unipus_helper\task_grading.py", line 79>)
+            400 MAKE_FUNCTION            0
+            402 LOAD_FAST                2 (parents)
+            404 GET_ITER
+            406 CALL                     0
+            414 CALL                     1
+            422 LOAD_GLOBAL             15 (NULL + _clean)
+            432 LOAD_FAST                3 (name)
+            434 CALL                     1
+            442 BUILD_TUPLE              3
+            444 STORE_FAST               9 (key)
+
+ 80         446 LOAD_DEREF              10 (candidates)
+            448 LOAD_FAST                9 (key)
+            450 BINARY_SUBSCR
+            454 LOAD_ATTR               17 (NULL|self + append)
+
+ 81         474 LOAD_GLOBAL             19 (NULL + type)
+            484 LOAD_FAST                6 (flag)
+            486 CALL                     1
+            494 LOAD_GLOBAL             20 (bool)
+            504 IS_OP                    0
+            506 POP_JUMP_IF_FALSE        2 (to 512)
+            508 LOAD_FAST                6 (flag)
+            510 JUMP_FORWARD             1 (to 514)
+        >>  512 LOAD_CONST               0 (None)
+
+ 83     >>  514 LOAD_GLOBAL             19 (NULL + type)
+            524 LOAD_FAST                7 (score)
+            526 CALL                     1
+            534 LOAD_GLOBAL             22 (int)
+            544 LOAD_GLOBAL             24 (float)
+            554 BUILD_TUPLE              2
+            556 CONTAINS_OP              0
+            558 POP_JUMP_IF_FALSE       35 (to 630)
+            560 LOAD_CONST              11 (0)
+            562 LOAD_FAST                7 (score)
+            564 SWAP                     2
+            566 COPY                     2
+            568 COMPARE_OP              26 (<=)
+            572 POP_JUMP_IF_FALSE        5 (to 584)
+            574 LOAD_CONST              12 (100)
+            576 COMPARE_OP              26 (<=)
+            580 POP_JUMP_IF_FALSE       24 (to 630)
+            582 JUMP_FORWARD             2 (to 588)
+        >>  584 POP_TOP
+            586 JUMP_FORWARD            21 (to 630)
+
+ 82     >>  588 LOAD_GLOBAL             27 (NULL + round)
+            598 LOAD_GLOBAL             25 (NULL + float)
+            608 LOAD_FAST                7 (score)
+            610 CALL                     1
+            618 LOAD_CONST              13 (1)
+            620 CALL                     2
+            628 JUMP_FORWARD             1 (to 632)
+
+ 83     >>  630 LOAD_CONST               0 (None)
+
+ 84     >>  632 LOAD_GLOBAL             19 (NULL + type)
+            642 LOAD_FAST                8 (progress)
+            644 CALL                     1
+            652 LOAD_GLOBAL             22 (int)
+            662 LOAD_GLOBAL             24 (float)
+            672 BUILD_TUPLE              2
+            674 CONTAINS_OP              0
+            676 POP_JUMP_IF_FALSE       11 (to 700)
+            678 LOAD_GLOBAL             23 (NULL + int)
+            688 LOAD_FAST                8 (progress)
+            690 CALL                     1
+            698 JUMP_FORWARD             1 (to 702)
+        >>  700 LOAD_CONST               0 (None)
+
+ 80     >>  702 LOAD_CONST              14 (('scored', 'score', 'progress'))
+            704 BUILD_CONST_KEY_MAP      3
+            706 CALL                     1
+            714 POP_TOP
+            716 RETURN_CONST             0 (None)
+
+ 75     >>  718 RETURN_CONST             0 (None)
+        >>  720 RETURN_CONST             0 (None)
+
+Disassembly of <code object <genexpr> at 0x000001FDA1F497F0, file "unipus_helper\task_grading.py", line 70>:
+              0 COPY_FREE_VARS           1
+
+ 70           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                48 (to 110)
+             14 STORE_FAST               1 (k)
+             16 LOAD_GLOBAL              1 (NULL + str)
+             26 LOAD_DEREF               2 (node)
+             28 LOAD_ATTR                3 (NULL|self + get)
+             48 LOAD_FAST                1 (k)
+             50 CALL                     1
+             58 COPY                     1
+             60 POP_JUMP_IF_TRUE         2 (to 66)
+             62 POP_TOP
+             64 LOAD_CONST               0 ('')
+        >>   66 CALL                     1
+             74 LOAD_ATTR                5 (NULL|self + strip)
+             94 CALL                     0
+            102 YIELD_VALUE              1
+            104 RESUME                   1
+            106 POP_TOP
+            108 JUMP_BACKWARD           50 (to 10)
+        >>  110 END_FOR
+            112 RETURN_CONST             1 (None)
+        >>  114 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            116 RERAISE                  1
+ExceptionTable:
+  6 to 112 -> 114 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x000001FDA1EB2630, file "unipus_helper\task_grading.py", line 79>:
+ 79           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                15 (to 42)
+             12 STORE_FAST               1 (p)
+             14 LOAD_GLOBAL              1 (NULL + _clean)
+             24 LOAD_FAST                1 (p)
+             26 CALL                     1
+             34 YIELD_VALUE              1
+             36 RESUME                   1
+             38 POP_TOP
+             40 JUMP_BACKWARD           17 (to 8)
+        >>   42 END_FOR
+             44 RETURN_CONST             0 (None)
+        >>   46 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             48 RERAISE                  1
+ExceptionTable:
+  4 to 44 -> 46 [0] lasti
+
+==========================================================================================
+FUNC task_grading.build_record_index.visit.<genexpr> args=('.0',)
+  NAMES: str, get, strip
+              0 COPY_FREE_VARS           1
+
+ 70           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                48 (to 110)
+             14 STORE_FAST               1 (k)
+             16 LOAD_GLOBAL              1 (NULL + str)
+             26 LOAD_DEREF               2 (node)
+             28 LOAD_ATTR                3 (NULL|self + get)
+             48 LOAD_FAST                1 (k)
+             50 CALL                     1
+             58 COPY                     1
+             60 POP_JUMP_IF_TRUE         2 (to 66)
+             62 POP_TOP
+             64 LOAD_CONST               0 ('')
+        >>   66 CALL                     1
+             74 LOAD_ATTR                5 (NULL|self + strip)
+             94 CALL                     0
+            102 YIELD_VALUE              1
+            104 RESUME                   1
+            106 POP_TOP
+            108 JUMP_BACKWARD           50 (to 10)
+        >>  110 END_FOR
+            112 RETURN_CONST             1 (None)
+        >>  114 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            116 RERAISE                  1
+ExceptionTable:
+  6 to 112 -> 114 [0] lasti
+
+==========================================================================================
+FUNC task_grading.build_record_index.visit.<genexpr> args=('.0',)
+  NAMES: _clean
+ 79           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                15 (to 42)
+             12 STORE_FAST               1 (p)
+             14 LOAD_GLOBAL              1 (NULL + _clean)
+             24 LOAD_FAST                1 (p)
+             26 CALL                     1
+             34 YIELD_VALUE              1
+             36 RESUME                   1
+             38 POP_TOP
+             40 JUMP_BACKWARD           17 (to 8)
+        >>   42 END_FOR
+             44 RETURN_CONST             0 (None)
+        >>   46 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             48 RERAISE                  1
+ExceptionTable:
+  4 to 44 -> 46 [0] lasti
+
+==========================================================================================
+FUNC task_grading.build_grading_index args=('units',)
+  S: 'scored'
+  NAMES: build_record_index, items
+ 99           0 RESUME                   0
+
+100           2 LOAD_GLOBAL              1 (NULL + build_record_index)
+             12 LOAD_FAST                0 (units)
+             14 CALL                     1
+             22 LOAD_ATTR                3 (NULL|self + items)
+             42 CALL                     0
+             50 GET_ITER
+             52 LOAD_FAST_AND_CLEAR      1 (key)
+             54 LOAD_FAST_AND_CLEAR      2 (record)
+             56 SWAP                     3
+             58 BUILD_MAP                0
+             60 SWAP                     2
+        >>   62 FOR_ITER                11 (to 88)
+             66 UNPACK_SEQUENCE          2
+             70 STORE_FAST               1 (key)
+             72 STORE_FAST               2 (record)
+             74 LOAD_FAST                1 (key)
+             76 LOAD_FAST                2 (record)
+             78 LOAD_CONST               1 ('scored')
+             80 BINARY_SUBSCR
+             84 MAP_ADD                  2
+             86 JUMP_BACKWARD           13 (to 62)
+        >>   88 END_FOR
+             90 SWAP                     3
+             92 STORE_FAST               2 (record)
+             94 STORE_FAST               1 (key)
+             96 RETURN_VALUE
+        >>   98 SWAP                     2
+            100 POP_TOP
+            102 SWAP                     3
+            104 STORE_FAST               2 (record)
+            106 STORE_FAST               1 (key)
+            108 RERAISE                  0
+ExceptionTable:
+  58 to 88 -> 98 [3]
+
+==========================================================================================
+FUNC task_grading.score_text args=('score',)
+  S: 'g'
+  NAMES: isinstance, int, float
+103           0 RESUME                   0
+
+104           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (score)
+             14 LOAD_GLOBAL              2 (int)
+             24 LOAD_GLOBAL              4 (float)
+             34 BUILD_TUPLE              2
+             36 CALL                     2
+             44 POP_JUMP_IF_FALSE        4 (to 54)
+             46 LOAD_FAST                0 (score)
+             48 LOAD_CONST               1 ('g')
+             50 FORMAT_VALUE             4 (with format)
+             52 RETURN_VALUE
+        >>   54 LOAD_CONST               2 ('')
+             56 RETURN_VALUE
+
+==========================================================================================
+FUNC task_grading.task_scoring args=('index', 'unit_id', 'section', 'name')
+  NAMES: get, _path, _clean
+107           0 RESUME                   0
+
+108           2 LOAD_FAST                0 (index)
+              4 LOAD_ATTR                1 (NULL|self + get)
+             24 LOAD_FAST                1 (unit_id)
+             26 LOAD_GLOBAL              3 (NULL + _path)
+             36 LOAD_FAST                2 (section)
+             38 CALL                     1
+             46 LOAD_GLOBAL              5 (NULL + _clean)
+             56 LOAD_FAST                3 (name)
+             58 CALL                     1
+             66 BUILD_TUPLE              3
+             68 CALL                     1
+             76 RETURN_VALUE
+
+==========================================================================================
+FUNC task_grading._task_keys args=('tasks',)
+  S: '_unit_id'
+  S: 'section'
+  S: 'l1_title'
+  NAMES: get, _path, _clean, Counter
+111           0 RESUME                   0
+
+113           2 LOAD_FAST                0 (tasks)
+              4 GET_ITER
+
+112           6 LOAD_FAST_AND_CLEAR      1 (t)
+              8 SWAP                     2
+             10 BUILD_LIST               0
+             12 SWAP                     2
+
+113     >>   14 FOR_ITER                74 (to 166)
+             18 STORE_FAST               1 (t)
+
+112          20 LOAD_FAST                1 (t)
+             22 LOAD_ATTR                1 (NULL|self + get)
+             42 LOAD_CONST               1 ('_unit_id')
+             44 CALL                     1
+             52 LOAD_GLOBAL              3 (NULL + _path)
+             62 LOAD_FAST                1 (t)
+             64 LOAD_ATTR                1 (NULL|self + get)
+             84 LOAD_CONST               2 ('section')
+             86 CALL                     1
+             94 COPY                     1
+             96 POP_JUMP_IF_TRUE         2 (to 102)
+             98 POP_TOP
+            100 LOAD_CONST               3 ('')
+        >>  102 CALL                     1
+            110 LOAD_GLOBAL              5 (NULL + _clean)
+            120 LOAD_FAST                1 (t)
+            122 LOAD_ATTR                1 (NULL|self + get)
+            142 LOAD_CONST               4 ('l1_title')
+            144 CALL                     1
+            152 CALL                     1
+            160 BUILD_TUPLE              3
+            162 LIST_APPEND              2
+            164 JUMP_BACKWARD           76 (to 14)
+
+113     >>  166 END_FOR
+
+112         168 STORE_FAST               2 (keys)
+            170 STORE_FAST               1 (t)
+
+114         172 LOAD_FAST                2 (keys)
+            174 LOAD_GLOBAL              7 (NULL + Counter)
+            184 LOAD_FAST                2 (keys)
+            186 CALL                     1
+            194 BUILD_TUPLE              2
+            196 RETURN_VALUE
+        >>  198 SWAP                     2
+            200 POP_TOP
+
+112         202 SWAP                     2
+            204 STORE_FAST               1 (t)
+            206 RERAISE                  0
+ExceptionTable:
+  10 to 166 -> 198 [2]
+
+==========================================================================================
+FUNC task_grading.assign_task_scoring args=('tasks', 'index')
+  V: 0
+  V: 1
+  S: 'is_scored'
+  NAMES: _task_keys, zip, get
+117           0 RESUME                   0
+
+118           2 LOAD_GLOBAL              1 (NULL + _task_keys)
+             12 LOAD_FAST                0 (tasks)
+             14 CALL                     1
+             22 UNPACK_SEQUENCE          2
+             26 STORE_FAST               2 (keys)
+             28 STORE_FAST               3 (counts)
+
+119          30 LOAD_GLOBAL              3 (NULL + zip)
+             40 LOAD_FAST                0 (tasks)
+             42 LOAD_FAST                2 (keys)
+             44 CALL                     2
+             52 GET_ITER
+        >>   54 FOR_ITER                40 (to 138)
+             58 UNPACK_SEQUENCE          2
+             62 STORE_FAST               4 (task)
+             64 STORE_FAST               5 (key)
+
+120          66 LOAD_FAST                5 (key)
+             68 LOAD_CONST               1 (0)
+             70 BINARY_SUBSCR
+             74 POP_JUMP_IF_FALSE       25 (to 126)
+             76 LOAD_FAST                3 (counts)
+             78 LOAD_FAST                5 (key)
+             80 BINARY_SUBSCR
+             84 LOAD_CONST               2 (1)
+             86 COMPARE_OP              40 (==)
+             90 POP_JUMP_IF_FALSE       17 (to 126)
+             92 LOAD_FAST                1 (index)
+             94 LOAD_ATTR                5 (NULL|self + get)
+            114 LOAD_FAST                5 (key)
+            116 CALL                     1
+            124 JUMP_FORWARD             1 (to 128)
+        >>  126 LOAD_CONST               0 (None)
+        >>  128 LOAD_FAST                4 (task)
+            130 LOAD_CONST               3 ('is_scored')
+            132 STORE_SUBSCR
+            136 JUMP_BACKWARD           42 (to 54)
+
+119     >>  138 END_FOR
+            140 RETURN_CONST             0 (None)
+
+==========================================================================================
+FUNC task_grading.assign_task_records args=('tasks', 'index')
+  V: 0
+  V: 1
+  S: 'scored'
+  S: 'is_scored'
+  S: 'score'
+  S: 'progress'
+  NAMES: _task_keys, zip, get
+123           0 RESUME                   0
+
+124           2 LOAD_GLOBAL              1 (NULL + _task_keys)
+             12 LOAD_FAST                0 (tasks)
+             14 CALL                     1
+             22 UNPACK_SEQUENCE          2
+             26 STORE_FAST               2 (keys)
+             28 STORE_FAST               3 (counts)
+
+125          30 LOAD_GLOBAL              3 (NULL + zip)
+             40 LOAD_FAST                0 (tasks)
+             42 LOAD_FAST                2 (keys)
+             44 CALL                     2
+             52 GET_ITER
+        >>   54 FOR_ITER                73 (to 204)
+             58 UNPACK_SEQUENCE          2
+             62 STORE_FAST               4 (task)
+             64 STORE_FAST               5 (key)
+
+126          66 LOAD_FAST                5 (key)
+             68 LOAD_CONST               1 (0)
+             70 BINARY_SUBSCR
+             74 POP_JUMP_IF_FALSE       25 (to 126)
+             76 LOAD_FAST                3 (counts)
+             78 LOAD_FAST                5 (key)
+             80 BINARY_SUBSCR
+             84 LOAD_CONST               2 (1)
+             86 COMPARE_OP              40 (==)
+             90 POP_JUMP_IF_FALSE       17 (to 126)
+             92 LOAD_FAST                1 (index)
+             94 LOAD_ATTR                5 (NULL|self + get)
+            114 LOAD_FAST                5 (key)
+            116 CALL                     1
+            124 JUMP_FORWARD             1 (to 128)
+        >>  126 LOAD_CONST               0 (None)
+        >>  128 STORE_FAST               6 (record)
+
+127         130 LOAD_FAST                6 (record)
+            132 POP_JUMP_IF_FALSE        5 (to 144)
+            134 LOAD_FAST                6 (record)
+            136 LOAD_CONST               3 ('scored')
+            138 BINARY_SUBSCR
+            142 JUMP_FORWARD             1 (to 146)
+        >>  144 LOAD_CONST               0 (None)
+        >>  146 LOAD_FAST                4 (task)
+            148 LOAD_CONST               4 ('is_scored')
+            150 STORE_SUBSCR
+
+128         154 LOAD_FAST                6 (record)
+            156 POP_JUMP_IF_FALSE        5 (to 168)
+            158 LOAD_FAST                6 (record)
+            160 LOAD_CONST               5 ('score')
+            162 BINARY_SUBSCR
+            166 JUMP_FORWARD             1 (to 170)
+        >>  168 LOAD_CONST               0 (None)
+        >>  170 LOAD_FAST                4 (task)
+            172 LOAD_CONST               5 ('score')
+            174 STORE_SUBSCR
+
+129         178 LOAD_FAST                6 (record)
+            180 POP_JUMP_IF_FALSE        5 (to 192)
+            182 LOAD_FAST                6 (record)
+            184 LOAD_CONST               6 ('progress')
+            186 BINARY_SUBSCR
+            190 JUMP_FORWARD             1 (to 194)
+        >>  192 LOAD_CONST               0 (None)
+        >>  194 LOAD_FAST                4 (task)
+            196 LOAD_CONST               6 ('progress')
+            198 STORE_SUBSCR
+            202 JUMP_BACKWARD           75 (to 54)
+
+125     >>  204 END_FOR
+            206 RETURN_CONST             0 (None)
+
+==========================================================================================
+FUNC task_grading.grading_text args=('scored',)
+  S: '计分'
+  S: '不计分'
+  S: '计分未知'
+132           0 RESUME                   0
+
+133           2 LOAD_FAST                0 (scored)
+              4 LOAD_CONST               1 (True)
+              6 IS_OP                    0
+              8 POP_JUMP_IF_FALSE        2 (to 14)
+             10 LOAD_CONST               2 ('计分')
+             12 RETURN_VALUE
+        >>   14 LOAD_FAST                0 (scored)
+             16 LOAD_CONST               3 (False)
+             18 IS_OP                    0
+             20 POP_JUMP_IF_FALSE        2 (to 26)
+             22 LOAD_CONST               4 ('不计分')
+             24 RETURN_VALUE
+        >>   26 LOAD_CONST               5 ('计分未知')
+             28 RETURN_VALUE
+
+==========================================================================================
+FUNC task_grading.selectable_task args=('task', 'exclude_ungraded')
+  S: 'is_scored'
+  NAMES: get
+136           0 RESUME                   0
+
+137           2 LOAD_FAST                1 (exclude_ungraded)
+              4 COPY                     1
+              6 POP_JUMP_IF_FALSE       19 (to 46)
+              8 POP_TOP
+             10 LOAD_FAST                0 (task)
+             12 LOAD_ATTR                1 (NULL|self + get)
+             32 LOAD_CONST               1 ('is_scored')
+             34 CALL                     1
+             42 LOAD_CONST               2 (False)
+             44 IS_OP                    0
+        >>   46 UNARY_NOT
+             48 RETURN_VALUE

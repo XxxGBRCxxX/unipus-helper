@@ -1,0 +1,1633 @@
+
+==========================================================================================
+FUNC browser args=()
+  V: 0
+  S: 'edge'
+  S: 'BrowserSpec'
+  S: 'Microsoft Edge'
+  S: 'edge_cache'
+  S: 'msedge.exe'
+  S: 'https://go.microsoft.com/fwlink/?linkid=2108834&Channel=Stable&language=zh-cn'
+  S: 'microsoft-edge'
+  S: 'chrome'
+  S: 'Google Chrome'
+  S: 'chrome_cache'
+  S: 'chrome.exe'
+  S: 'google-chrome'
+  S: 'Dict[str, BrowserSpec]'
+  S: 'BROWSERS'
+  NAMES: __future__, annotations, os, platform, shutil, dataclasses, dataclass, typing, Dict, Optional, Tuple, DEFAULT_BROWSER, quit_driver, BrowserSpec, EDGE, CHROME, key, BROWSERS, __annotations__, _ALIASES, normalize_browser, get_spec, driver_api
+  0           0 RESUME                   0
+
+  2           2 SETUP_ANNOTATIONS
+              4 LOAD_CONST               0 (0)
+              6 LOAD_CONST               1 (('annotations',))
+              8 IMPORT_NAME              0 (__future__)
+             10 IMPORT_FROM              1 (annotations)
+             12 STORE_NAME               1 (annotations)
+             14 POP_TOP
+
+  4          16 LOAD_CONST               0 (0)
+             18 LOAD_CONST               2 (None)
+             20 IMPORT_NAME              2 (os)
+             22 STORE_NAME               2 (os)
+
+  5          24 LOAD_CONST               0 (0)
+             26 LOAD_CONST               2 (None)
+             28 IMPORT_NAME              3 (platform)
+             30 STORE_NAME               3 (platform)
+
+  6          32 LOAD_CONST               0 (0)
+             34 LOAD_CONST               2 (None)
+             36 IMPORT_NAME              4 (shutil)
+             38 STORE_NAME               4 (shutil)
+
+  7          40 LOAD_CONST               0 (0)
+             42 LOAD_CONST               3 (('dataclass',))
+             44 IMPORT_NAME              5 (dataclasses)
+             46 IMPORT_FROM              6 (dataclass)
+             48 STORE_NAME               6 (dataclass)
+             50 POP_TOP
+
+  8          52 LOAD_CONST               0 (0)
+             54 LOAD_CONST               4 (('Dict', 'Optional', 'Tuple'))
+             56 IMPORT_NAME              7 (typing)
+             58 IMPORT_FROM              8 (Dict)
+             60 STORE_NAME               8 (Dict)
+             62 IMPORT_FROM              9 (Optional)
+             64 STORE_NAME               9 (Optional)
+             66 IMPORT_FROM             10 (Tuple)
+             68 STORE_NAME              10 (Tuple)
+             70 POP_TOP
+
+ 10          72 LOAD_CONST               5 ('edge')
+             74 STORE_NAME              11 (DEFAULT_BROWSER)
+
+ 13          76 LOAD_CONST               6 (<code object quit_driver at 0x000001FDA1F49BB0, file "unipus_helper\browser.py", line 13>)
+             78 MAKE_FUNCTION            0
+             80 STORE_NAME              12 (quit_driver)
+
+ 20          82 PUSH_NULL
+             84 LOAD_NAME                6 (dataclass)
+             86 LOAD_CONST               7 (True)
+             88 KW_NAMES                 8 (('frozen',))
+             90 CALL                     1
+
+ 21          98 PUSH_NULL
+            100 LOAD_BUILD_CLASS
+            102 LOAD_CONST               9 (<code object BrowserSpec at 0x000001FDA1F00C30, file "unipus_helper\browser.py", line 20>)
+            104 MAKE_FUNCTION            0
+            106 LOAD_CONST              10 ('BrowserSpec')
+            108 CALL                     2
+
+ 20         116 CALL                     0
+
+ 21         124 STORE_NAME              13 (BrowserSpec)
+
+ 86         126 PUSH_NULL
+            128 LOAD_NAME               13 (BrowserSpec)
+
+ 87         130 LOAD_CONST               5 ('edge')
+
+ 88         132 LOAD_CONST              11 ('Microsoft Edge')
+
+ 89         134 LOAD_CONST              12 ('edge_cache')
+
+ 90         136 LOAD_CONST              13 ('msedge.exe')
+
+ 91         138 LOAD_CONST              14 (('%PROGRAMFILES(X86)%\\Microsoft\\Edge\\Application\\msedge.exe', '%PROGRAMFILES%\\Microsoft\\Edge\\Application\\msedge.exe', '%PROGRAMW6432%\\Microsoft\\Edge\\Application\\msedge.exe', '%LOCALAPPDATA%\\Microsoft\\Edge\\Application\\msedge.exe'))
+
+ 97         140 LOAD_CONST              15 (('/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge', '~/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge'))
+
+101         142 LOAD_CONST              16 (('msedge', 'microsoft-edge', 'microsoft-edge-stable'))
+
+102         144 LOAD_CONST              17 ('https://go.microsoft.com/fwlink/?linkid=2108834&Channel=Stable&language=zh-cn')
+
+103         146 LOAD_CONST              18 (('https://www.microsoft.com/edge',))
+
+104         148 LOAD_CONST              19 ('microsoft-edge')
+
+ 86         150 KW_NAMES                20 (('key', 'display_name', 'profile_dir_name', 'windows_exe', 'windows_paths', 'macos_paths', 'which_names', 'installer_url', 'manual_install_hint', 'macos_package'))
+            152 CALL                    10
+            160 STORE_NAME              14 (EDGE)
+
+107         162 PUSH_NULL
+            164 LOAD_NAME               13 (BrowserSpec)
+
+108         166 LOAD_CONST              21 ('chrome')
+
+109         168 LOAD_CONST              22 ('Google Chrome')
+
+110         170 LOAD_CONST              23 ('chrome_cache')
+
+111         172 LOAD_CONST              24 ('chrome.exe')
+
+112         174 LOAD_CONST              25 (('%PROGRAMFILES%\\Google\\Chrome\\Application\\chrome.exe', '%PROGRAMFILES(X86)%\\Google\\Chrome\\Application\\chrome.exe', '%PROGRAMW6432%\\Google\\Chrome\\Application\\chrome.exe', '%LOCALAPPDATA%\\Google\\Chrome\\Application\\chrome.exe'))
+
+118         176 LOAD_CONST              26 (('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '~/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'))
+
+122         178 LOAD_CONST              27 (('google-chrome', 'google-chrome-stable', 'chrome'))
+
+123         180 LOAD_CONST               2 (None)
+
+124         182 LOAD_CONST              28 (('https://www.google.com/chrome/',))
+
+125         184 LOAD_CONST              29 ('google-chrome')
+
+107         186 KW_NAMES                20 (('key', 'display_name', 'profile_dir_name', 'windows_exe', 'windows_paths', 'macos_paths', 'which_names', 'installer_url', 'manual_install_hint', 'macos_package'))
+            188 CALL                    10
+            196 STORE_NAME              15 (CHROME)
+
+128         198 LOAD_NAME               14 (EDGE)
+            200 LOAD_NAME               15 (CHROME)
+            202 BUILD_TUPLE              2
+            204 GET_ITER
+            206 LOAD_FAST_AND_CLEAR      0 (spec)
+            208 SWAP                     2
+            210 BUILD_MAP                0
+            212 SWAP                     2
+        >>  214 FOR_ITER                15 (to 248)
+            218 STORE_FAST               0 (spec)
+            220 LOAD_FAST                0 (spec)
+            222 LOAD_ATTR               32 (key)
+            242 LOAD_FAST                0 (spec)
+            244 MAP_ADD                  2
+            246 JUMP_BACKWARD           17 (to 214)
+        >>  248 END_FOR
+            250 SWAP                     2
+            252 STORE_FAST               0 (spec)
+            254 STORE_NAME              17 (BROWSERS)
+            256 LOAD_CONST              30 ('Dict[str, BrowserSpec]')
+            258 LOAD_NAME               18 (__annotations__)
+            260 LOAD_CONST              31 ('BROWSERS')
+            262 STORE_SUBSCR
+
+131         266 LOAD_CONST               5 ('edge')
+
+132         268 LOAD_CONST               5 ('edge')
+
+133         270 LOAD_CONST               5 ('edge')
+
+134         272 LOAD_CONST              21 ('chrome')
+
+135         274 LOAD_CONST              21 ('chrome')
+
+130         276 LOAD_CONST              32 (('msedge', 'microsoft-edge', 'microsoft edge', 'google-chrome', 'google chrome'))
+            278 BUILD_CONST_KEY_MAP      5
+            280 STORE_NAME              19 (_ALIASES)
+
+139         282 LOAD_CONST              36 (('value', 'Optional[str]', 'return', 'str'))
+            284 LOAD_CONST              33 (<code object normalize_browser at 0x000001FDA1F00AB0, file "unipus_helper\browser.py", line 139>)
+            286 MAKE_FUNCTION            4 (annotations)
+            288 STORE_NAME              20 (normalize_browser)
+
+150         290 LOAD_CONST              37 (('value', 'Optional[str]', 'return', 'BrowserSpec'))
+            292 LOAD_CONST              34 (<code object get_spec at 0x000001FDA1EC5B60, file "unipus_helper\browser.py", line 150>)
+            294 MAKE_FUNCTION            4 (annotations)
+            296 STORE_NAME              21 (get_spec)
+
+154         298 LOAD_CONST              38 (('spec', 'BrowserSpec'))
+            300 LOAD_CONST              35 (<code object driver_api at 0x000001FDA1F1CC70, file "unipus_helper\browser.py", line 154>)
+            302 MAKE_FUNCTION            4 (annotations)
+            304 STORE_NAME              22 (driver_api)
+            306 RETURN_CONST             2 (None)
+        >>  308 SWAP                     2
+            310 POP_TOP
+
+128         312 SWAP                     2
+            314 STORE_FAST               0 (spec)
+            316 RERAISE                  0
+ExceptionTable:
+  210 to 248 -> 308 [2]
+
+Disassembly of <code object quit_driver at 0x000001FDA1F49BB0, file "unipus_helper\browser.py", line 13>:
+ 13           0 RESUME                   0
+
+ 14           2 LOAD_FAST                0 (driver)
+              4 LOAD_ATTR                1 (NULL|self + quit)
+             24 CALL                     0
+             32 POP_TOP
+
+ 15          34 LOAD_GLOBAL              3 (NULL + getattr)
+             44 LOAD_FAST                0 (driver)
+             46 LOAD_CONST               1 ('_unipus_profile_dir')
+             48 LOAD_CONST               0 (None)
+             50 CALL                     3
+             58 STORE_FAST               1 (profile)
+
+ 16          60 LOAD_FAST                1 (profile)
+             62 POP_JUMP_IF_FALSE       24 (to 112)
+
+ 17          64 LOAD_GLOBAL              5 (NULL + shutil)
+             74 LOAD_ATTR                6 (rmtree)
+             94 LOAD_FAST                1 (profile)
+             96 LOAD_CONST               2 (True)
+             98 KW_NAMES                 3 (('ignore_errors',))
+            100 CALL                     2
+            108 POP_TOP
+            110 RETURN_CONST             0 (None)
+
+ 16     >>  112 RETURN_CONST             0 (None)
+
+Disassembly of <code object BrowserSpec at 0x000001FDA1F00C30, file "unipus_helper\browser.py", line 20>:
+ 20           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('BrowserSpec')
+              8 STORE_NAME               2 (__qualname__)
+             10 SETUP_ANNOTATIONS
+
+ 23          12 LOAD_CONST               1 ('str')
+             14 LOAD_NAME                3 (__annotations__)
+             16 LOAD_CONST               2 ('key')
+             18 STORE_SUBSCR
+
+ 24          22 LOAD_CONST               1 ('str')
+             24 LOAD_NAME                3 (__annotations__)
+             26 LOAD_CONST               3 ('display_name')
+             28 STORE_SUBSCR
+
+ 25          32 LOAD_CONST               1 ('str')
+             34 LOAD_NAME                3 (__annotations__)
+             36 LOAD_CONST               4 ('profile_dir_name')
+             38 STORE_SUBSCR
+
+ 26          42 LOAD_CONST               5 ('')
+             44 STORE_NAME               4 (windows_exe)
+             46 LOAD_CONST               1 ('str')
+             48 LOAD_NAME                3 (__annotations__)
+             50 LOAD_CONST               6 ('windows_exe')
+             52 STORE_SUBSCR
+
+ 27          56 LOAD_CONST               7 (())
+             58 STORE_NAME               5 (windows_paths)
+             60 LOAD_CONST               8 ('Tuple[str, ...]')
+             62 LOAD_NAME                3 (__annotations__)
+             64 LOAD_CONST               9 ('windows_paths')
+             66 STORE_SUBSCR
+
+ 28          70 LOAD_CONST               7 (())
+             72 STORE_NAME               6 (macos_paths)
+             74 LOAD_CONST               8 ('Tuple[str, ...]')
+             76 LOAD_NAME                3 (__annotations__)
+             78 LOAD_CONST              10 ('macos_paths')
+             80 STORE_SUBSCR
+
+ 29          84 LOAD_CONST               7 (())
+             86 STORE_NAME               7 (which_names)
+             88 LOAD_CONST               8 ('Tuple[str, ...]')
+             90 LOAD_NAME                3 (__annotations__)
+             92 LOAD_CONST              11 ('which_names')
+             94 STORE_SUBSCR
+
+ 30          98 LOAD_CONST              12 (None)
+            100 STORE_NAME               8 (installer_url)
+            102 LOAD_CONST              13 ('Optional[str]')
+            104 LOAD_NAME                3 (__annotations__)
+            106 LOAD_CONST              14 ('installer_url')
+            108 STORE_SUBSCR
+
+ 31         112 LOAD_CONST               7 (())
+            114 STORE_NAME               9 (manual_install_hint)
+            116 LOAD_CONST               8 ('Tuple[str, ...]')
+            118 LOAD_NAME                3 (__annotations__)
+            120 LOAD_CONST              15 ('manual_install_hint')
+            122 STORE_SUBSCR
+
+ 32         126 LOAD_CONST               5 ('')
+            128 STORE_NAME              10 (macos_package)
+            130 LOAD_CONST               1 ('str')
+            132 LOAD_NAME                3 (__annotations__)
+            134 LOAD_CONST              16 ('macos_package')
+            136 STORE_SUBSCR
+
+ 34         140 LOAD_NAME               11 (property)
+
+ 35         142 LOAD_CONST              21 (('return', 'bool'))
+            144 LOAD_CONST              17 (<code object supports_auto_install at 0x000001FDA1EE7870, file "unipus_helper\browser.py", line 34>)
+            146 MAKE_FUNCTION            4 (annotations)
+
+ 34         148 CALL                     0
+
+ 35         156 STORE_NAME              12 (supports_auto_install)
+
+ 38         158 LOAD_CONST              22 (('return', 'Optional[str]'))
+            160 LOAD_CONST              18 (<code object detect_install_path at 0x000001FDA1F1DDF0, file "unipus_helper\browser.py", line 38>)
+            162 MAKE_FUNCTION            4 (annotations)
+            164 STORE_NAME              13 (detect_install_path)
+
+ 53         166 LOAD_CONST              22 (('return', 'Optional[str]'))
+            168 LOAD_CONST              19 (<code object _windows_app_path at 0x000001FDA1B3DEA0, file "unipus_helper\browser.py", line 53>)
+            170 MAKE_FUNCTION            4 (annotations)
+            172 STORE_NAME              14 (_windows_app_path)
+
+ 70         174 LOAD_CONST              23 (('return', 'Tuple[str, ...]'))
+            176 LOAD_CONST              20 (<code object _platform_paths at 0x000001FDA1F40600, file "unipus_helper\browser.py", line 70>)
+            178 MAKE_FUNCTION            4 (annotations)
+            180 STORE_NAME              15 (_platform_paths)
+            182 RETURN_CONST            12 (None)
+
+Disassembly of <code object supports_auto_install at 0x000001FDA1EE7870, file "unipus_helper\browser.py", line 34>:
+ 34           0 RESUME                   0
+
+ 36           2 LOAD_GLOBAL              1 (NULL + bool)
+             12 LOAD_FAST                0 (self)
+             14 LOAD_ATTR                2 (installer_url)
+             34 CALL                     1
+             42 COPY                     1
+             44 POP_JUMP_IF_FALSE       23 (to 92)
+             46 POP_TOP
+             48 LOAD_GLOBAL              5 (NULL + platform)
+             58 LOAD_ATTR                6 (system)
+             78 CALL                     0
+             86 LOAD_CONST               1 ('Windows')
+             88 COMPARE_OP              40 (==)
+        >>   92 RETURN_VALUE
+
+Disassembly of <code object detect_install_path at 0x000001FDA1F1DDF0, file "unipus_helper\browser.py", line 38>:
+ 38           0 RESUME                   0
+
+ 39           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + _windows_app_path)
+             24 CALL                     0
+             32 STORE_FAST               1 (registered)
+
+ 40          34 LOAD_FAST                1 (registered)
+             36 POP_JUMP_IF_FALSE        2 (to 42)
+
+ 41          38 LOAD_FAST                1 (registered)
+             40 RETURN_VALUE
+
+ 43     >>   42 LOAD_FAST                0 (self)
+             44 LOAD_ATTR                3 (NULL|self + _platform_paths)
+             64 CALL                     0
+             72 GET_ITER
+        >>   74 FOR_ITER                40 (to 158)
+             78 STORE_FAST               2 (path)
+
+ 44          80 LOAD_FAST                2 (path)
+             82 POP_JUMP_IF_TRUE         1 (to 86)
+             84 JUMP_BACKWARD            6 (to 74)
+        >>   86 LOAD_GLOBAL              4 (os)
+             96 LOAD_ATTR                6 (path)
+            116 LOAD_ATTR                9 (NULL|self + exists)
+            136 LOAD_FAST                2 (path)
+            138 CALL                     1
+            146 POP_JUMP_IF_TRUE         1 (to 150)
+            148 JUMP_BACKWARD           38 (to 74)
+
+ 45     >>  150 LOAD_FAST                2 (path)
+            152 SWAP                     2
+            154 POP_TOP
+            156 RETURN_VALUE
+
+ 43     >>  158 END_FOR
+
+ 47         160 LOAD_FAST                0 (self)
+            162 LOAD_ATTR               10 (which_names)
+            182 GET_ITER
+        >>  184 FOR_ITER                29 (to 246)
+            188 STORE_FAST               3 (command)
+
+ 48         190 LOAD_GLOBAL             13 (NULL + shutil)
+            200 LOAD_ATTR               14 (which)
+            220 LOAD_FAST                3 (command)
+            222 CALL                     1
+            230 STORE_FAST               4 (found)
+
+ 49         232 LOAD_FAST                4 (found)
+            234 POP_JUMP_IF_TRUE         1 (to 238)
+            236 JUMP_BACKWARD           27 (to 184)
+
+ 50     >>  238 LOAD_FAST                4 (found)
+            240 SWAP                     2
+            242 POP_TOP
+            244 RETURN_VALUE
+
+ 47     >>  246 END_FOR
+
+ 51         248 RETURN_CONST             0 (None)
+
+Disassembly of <code object _windows_app_path at 0x000001FDA1B3DEA0, file "unipus_helper\browser.py", line 53>:
+ 53           0 RESUME                   0
+
+ 54           2 LOAD_GLOBAL              1 (NULL + platform)
+             12 LOAD_ATTR                2 (system)
+             32 CALL                     0
+             40 LOAD_CONST               1 ('Windows')
+             42 COMPARE_OP              55 (!=)
+             46 POP_JUMP_IF_TRUE        12 (to 72)
+             48 LOAD_FAST                0 (self)
+             50 LOAD_ATTR                4 (windows_exe)
+             70 POP_JUMP_IF_TRUE         1 (to 74)
+
+ 55     >>   72 RETURN_CONST             0 (None)
+
+ 57     >>   74 LOAD_CONST               2 (0)
+             76 LOAD_CONST               0 (None)
+             78 IMPORT_NAME              3 (winreg)
+             80 STORE_FAST               1 (winreg)
+
+ 59          82 LOAD_CONST               3 ('SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\')
+             84 LOAD_FAST                0 (self)
+             86 LOAD_ATTR                4 (windows_exe)
+            106 FORMAT_VALUE             0
+            108 BUILD_STRING             2
+            110 STORE_FAST               2 (key_path)
+
+ 60         112 LOAD_FAST                1 (winreg)
+            114 LOAD_ATTR                8 (HKEY_LOCAL_MACHINE)
+            134 LOAD_FAST                1 (winreg)
+            136 LOAD_ATTR               10 (HKEY_CURRENT_USER)
+            156 BUILD_TUPLE              2
+            158 GET_ITER
+        >>  160 FOR_ITER                86 (to 336)
+            164 STORE_FAST               3 (root)
+
+ 61         166 NOP
+
+ 62         168 LOAD_FAST                1 (winreg)
+            170 LOAD_ATTR               13 (NULL|self + OpenKey)
+            190 LOAD_FAST                3 (root)
+            192 LOAD_FAST                2 (key_path)
+            194 CALL                     2
+            202 BEFORE_WITH
+            204 STORE_FAST               4 (key)
+
+ 63         206 LOAD_FAST                1 (winreg)
+            208 LOAD_ATTR               15 (NULL|self + QueryValue)
+            228 LOAD_FAST                4 (key)
+            230 LOAD_CONST               0 (None)
+            232 CALL                     2
+            240 STORE_FAST               5 (path)
+
+ 62         242 LOAD_CONST               0 (None)
+            244 LOAD_CONST               0 (None)
+            246 LOAD_CONST               0 (None)
+            248 CALL                     2
+            256 POP_TOP
+
+ 66     >>  258 LOAD_FAST_CHECK          5 (path)
+            260 POP_JUMP_IF_TRUE         1 (to 264)
+            262 JUMP_BACKWARD           52 (to 160)
+        >>  264 LOAD_GLOBAL             18 (os)
+            274 LOAD_ATTR               20 (path)
+            294 LOAD_ATTR               23 (NULL|self + exists)
+            314 LOAD_FAST                5 (path)
+            316 CALL                     1
+            324 POP_JUMP_IF_TRUE         1 (to 328)
+            326 JUMP_BACKWARD           84 (to 160)
+
+ 67     >>  328 LOAD_FAST                5 (path)
+            330 SWAP                     2
+            332 POP_TOP
+            334 RETURN_VALUE
+
+ 60     >>  336 END_FOR
+
+ 68         338 RETURN_CONST             0 (None)
+
+ 62     >>  340 PUSH_EXC_INFO
+            342 WITH_EXCEPT_START
+            344 POP_JUMP_IF_TRUE         1 (to 348)
+            346 RERAISE                  2
+        >>  348 POP_TOP
+            350 POP_EXCEPT
+            352 POP_TOP
+            354 POP_TOP
+            356 JUMP_BACKWARD           50 (to 258)
+        >>  358 COPY                     3
+            360 POP_EXCEPT
+            362 RERAISE                  1
+        >>  364 PUSH_EXC_INFO
+
+ 64         366 LOAD_GLOBAL             16 (OSError)
+            376 CHECK_EXC_MATCH
+            378 POP_JUMP_IF_FALSE        3 (to 386)
+            380 POP_TOP
+
+ 65         382 POP_EXCEPT
+            384 JUMP_BACKWARD          113 (to 160)
+
+ 64     >>  386 RERAISE                  0
+        >>  388 COPY                     3
+            390 POP_EXCEPT
+            392 RERAISE                  1
+ExceptionTable:
+  168 to 202 -> 364 [1]
+  204 to 240 -> 340 [2] lasti
+  242 to 256 -> 364 [1]
+  340 to 348 -> 358 [4] lasti
+  350 to 362 -> 364 [1]
+  364 to 380 -> 388 [2] lasti
+  386 to 386 -> 388 [2] lasti
+
+Disassembly of <code object _platform_paths at 0x000001FDA1F40600, file "unipus_helper\browser.py", line 70>:
+ 70           0 RESUME                   0
+
+ 71           2 LOAD_GLOBAL              1 (NULL + platform)
+             12 LOAD_ATTR                2 (system)
+             32 CALL                     0
+             40 STORE_FAST               1 (system)
+
+ 72          42 LOAD_FAST                1 (system)
+             44 LOAD_CONST               1 ('Windows')
+             46 COMPARE_OP              55 (!=)
+             50 POP_JUMP_IF_FALSE       34 (to 120)
+
+ 73          52 LOAD_FAST                1 (system)
+             54 LOAD_CONST               2 ('Darwin')
+             56 COMPARE_OP              40 (==)
+             60 POP_JUMP_IF_FALSE       28 (to 118)
+
+ 74          62 LOAD_GLOBAL              5 (NULL + tuple)
+             72 LOAD_CONST               3 (<code object <genexpr> at 0x000001FDA1EE7BD0, file "unipus_helper\browser.py", line 74>)
+             74 MAKE_FUNCTION            0
+             76 LOAD_FAST                0 (self)
+             78 LOAD_ATTR                6 (macos_paths)
+             98 GET_ITER
+            100 CALL                     0
+            108 CALL                     1
+            116 RETURN_VALUE
+
+ 75     >>  118 RETURN_CONST             4 (())
+
+ 77     >>  120 BUILD_LIST               0
+            122 STORE_FAST               2 (paths)
+
+ 78         124 LOAD_FAST                0 (self)
+            126 LOAD_ATTR                8 (windows_paths)
+            146 GET_ITER
+        >>  148 FOR_ITER                59 (to 270)
+            152 STORE_FAST               3 (raw)
+
+ 79         154 LOAD_GLOBAL             10 (os)
+            164 LOAD_ATTR               12 (path)
+            184 LOAD_ATTR               15 (NULL|self + expandvars)
+            204 LOAD_FAST                3 (raw)
+            206 CALL                     1
+            214 STORE_FAST               4 (path)
+
+ 80         216 LOAD_CONST               5 ('%')
+            218 LOAD_FAST                4 (path)
+            220 CONTAINS_OP              0
+            222 POP_JUMP_IF_TRUE         4 (to 232)
+            224 LOAD_FAST                4 (path)
+            226 LOAD_FAST                2 (paths)
+            228 CONTAINS_OP              0
+            230 POP_JUMP_IF_FALSE        1 (to 234)
+
+ 81     >>  232 JUMP_BACKWARD           43 (to 148)
+
+ 82     >>  234 LOAD_FAST                2 (paths)
+            236 LOAD_ATTR               17 (NULL|self + append)
+            256 LOAD_FAST                4 (path)
+            258 CALL                     1
+            266 POP_TOP
+            268 JUMP_BACKWARD           61 (to 148)
+
+ 78     >>  270 END_FOR
+
+ 83         272 LOAD_GLOBAL              5 (NULL + tuple)
+            282 LOAD_FAST                2 (paths)
+            284 CALL                     1
+            292 RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001FDA1EE7BD0, file "unipus_helper\browser.py", line 74>:
+ 74           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                35 (to 82)
+             12 STORE_FAST               1 (path)
+             14 LOAD_GLOBAL              0 (os)
+             24 LOAD_ATTR                2 (path)
+             44 LOAD_ATTR                5 (NULL|self + expanduser)
+             64 LOAD_FAST                1 (path)
+             66 CALL                     1
+             74 YIELD_VALUE              1
+             76 RESUME                   1
+             78 POP_TOP
+             80 JUMP_BACKWARD           37 (to 8)
+        >>   82 END_FOR
+             84 RETURN_CONST             0 (None)
+        >>   86 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             88 RERAISE                  1
+ExceptionTable:
+  4 to 84 -> 86 [0] lasti
+
+Disassembly of <code object normalize_browser at 0x000001FDA1F00AB0, file "unipus_helper\browser.py", line 139>:
+139           0 RESUME                   0
+
+140           2 LOAD_FAST                0 (value)
+              4 COPY                     1
+              6 POP_JUMP_IF_TRUE         2 (to 12)
+              8 POP_TOP
+             10 LOAD_CONST               1 ('')
+        >>   12 LOAD_ATTR                1 (NULL|self + strip)
+             32 CALL                     0
+             40 LOAD_ATTR                3 (NULL|self + lower)
+             60 CALL                     0
+             68 STORE_FAST               1 (text)
+
+141          70 LOAD_FAST                1 (text)
+             72 LOAD_GLOBAL              4 (BROWSERS)
+             82 CONTAINS_OP              0
+             84 POP_JUMP_IF_FALSE        2 (to 90)
+
+142          86 LOAD_FAST                1 (text)
+             88 RETURN_VALUE
+
+143     >>   90 LOAD_FAST                1 (text)
+             92 LOAD_GLOBAL              6 (_ALIASES)
+            102 CONTAINS_OP              0
+            104 POP_JUMP_IF_FALSE        9 (to 124)
+
+144         106 LOAD_GLOBAL              6 (_ALIASES)
+            116 LOAD_FAST                1 (text)
+            118 BINARY_SUBSCR
+            122 RETURN_VALUE
+
+145     >>  124 LOAD_FAST                1 (text)
+            126 POP_JUMP_IF_FALSE       21 (to 170)
+
+146         128 LOAD_GLOBAL              9 (NULL + print)
+            138 LOAD_CONST               2 (" 未知的 browser 配置值 '")
+            140 LOAD_FAST                0 (value)
+            142 FORMAT_VALUE             0
+            144 LOAD_CONST               3 ("'，已回退到 ")
+            146 LOAD_GLOBAL             10 (DEFAULT_BROWSER)
+            156 FORMAT_VALUE             0
+            158 BUILD_STRING             4
+            160 CALL                     1
+            168 POP_TOP
+
+147     >>  170 LOAD_GLOBAL             10 (DEFAULT_BROWSER)
+            180 RETURN_VALUE
+
+Disassembly of <code object get_spec at 0x000001FDA1EC5B60, file "unipus_helper\browser.py", line 150>:
+150           0 RESUME                   0
+
+151           2 LOAD_GLOBAL              0 (BROWSERS)
+             12 LOAD_GLOBAL              3 (NULL + normalize_browser)
+             22 LOAD_FAST                0 (value)
+             24 CALL                     1
+             32 BINARY_SUBSCR
+             36 RETURN_VALUE
+
+Disassembly of <code object driver_api at 0x000001FDA1F1CC70, file "unipus_helper\browser.py", line 154>:
+154           0 RESUME                   0
+
+155           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('webdriver',))
+              6 IMPORT_NAME              0 (selenium)
+              8 IMPORT_FROM              1 (webdriver)
+             10 STORE_FAST               1 (webdriver)
+             12 POP_TOP
+
+157          14 LOAD_FAST                0 (spec)
+             16 LOAD_ATTR                4 (key)
+             36 LOAD_CONST               3 ('chrome')
+             38 COMPARE_OP              40 (==)
+             42 POP_JUMP_IF_FALSE       31 (to 106)
+
+158          44 LOAD_CONST               1 (0)
+             46 LOAD_CONST               4 (('Service',))
+             48 IMPORT_NAME              3 (selenium.webdriver.chrome.service)
+             50 IMPORT_FROM              4 (Service)
+             52 STORE_FAST               2 (ChromeService)
+             54 POP_TOP
+
+159          56 LOAD_FAST                1 (webdriver)
+             58 LOAD_ATTR               10 (ChromeOptions)
+             78 LOAD_FAST                1 (webdriver)
+             80 LOAD_ATTR               12 (Chrome)
+            100 LOAD_FAST                2 (ChromeService)
+            102 BUILD_TUPLE              3
+            104 RETURN_VALUE
+
+161     >>  106 LOAD_FAST                0 (spec)
+            108 LOAD_ATTR                4 (key)
+            128 LOAD_CONST               5 ('edge')
+            130 COMPARE_OP              40 (==)
+            134 POP_JUMP_IF_FALSE       31 (to 198)
+
+162         136 LOAD_CONST               1 (0)
+            138 LOAD_CONST               4 (('Service',))
+            140 IMPORT_NAME              7 (selenium.webdriver.edge.service)
+            142 IMPORT_FROM              4 (Service)
+            144 STORE_FAST               3 (EdgeService)
+            146 POP_TOP
+
+163         148 LOAD_FAST                1 (webdriver)
+            150 LOAD_ATTR               16 (EdgeOptions)
+            170 LOAD_FAST                1 (webdriver)
+            172 LOAD_ATTR               18 (Edge)
+            192 LOAD_FAST                3 (EdgeService)
+            194 BUILD_TUPLE              3
+            196 RETURN_VALUE
+
+165     >>  198 LOAD_GLOBAL             21 (NULL + ValueError)
+            208 LOAD_CONST               6 ('未在 driver_api 中登记浏览器后端: ')
+            210 LOAD_FAST                0 (spec)
+            212 LOAD_ATTR                4 (key)
+            232 FORMAT_VALUE             0
+            234 BUILD_STRING             2
+            236 CALL                     1
+            244 RAISE_VARARGS            1
+
+==========================================================================================
+FUNC browser.quit_driver args=('driver',)
+  S: '_unipus_profile_dir'
+  NAMES: quit, getattr, shutil, rmtree
+ 13           0 RESUME                   0
+
+ 14           2 LOAD_FAST                0 (driver)
+              4 LOAD_ATTR                1 (NULL|self + quit)
+             24 CALL                     0
+             32 POP_TOP
+
+ 15          34 LOAD_GLOBAL              3 (NULL + getattr)
+             44 LOAD_FAST                0 (driver)
+             46 LOAD_CONST               1 ('_unipus_profile_dir')
+             48 LOAD_CONST               0 (None)
+             50 CALL                     3
+             58 STORE_FAST               1 (profile)
+
+ 16          60 LOAD_FAST                1 (profile)
+             62 POP_JUMP_IF_FALSE       24 (to 112)
+
+ 17          64 LOAD_GLOBAL              5 (NULL + shutil)
+             74 LOAD_ATTR                6 (rmtree)
+             94 LOAD_FAST                1 (profile)
+             96 LOAD_CONST               2 (True)
+             98 KW_NAMES                 3 (('ignore_errors',))
+            100 CALL                     2
+            108 POP_TOP
+            110 RETURN_CONST             0 (None)
+
+ 16     >>  112 RETURN_CONST             0 (None)
+
+==========================================================================================
+FUNC browser.BrowserSpec args=()
+  S: 'BrowserSpec'
+  S: 'str'
+  S: 'key'
+  S: 'display_name'
+  S: 'profile_dir_name'
+  S: 'windows_exe'
+  S: 'Tuple[str, ...]'
+  S: 'windows_paths'
+  S: 'macos_paths'
+  S: 'which_names'
+  S: 'Optional[str]'
+  S: 'installer_url'
+  S: 'manual_install_hint'
+  S: 'macos_package'
+  NAMES: __name__, __module__, __qualname__, __annotations__, windows_exe, windows_paths, macos_paths, which_names, installer_url, manual_install_hint, macos_package, property, supports_auto_install, detect_install_path, _windows_app_path, _platform_paths
+ 20           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('BrowserSpec')
+              8 STORE_NAME               2 (__qualname__)
+             10 SETUP_ANNOTATIONS
+
+ 23          12 LOAD_CONST               1 ('str')
+             14 LOAD_NAME                3 (__annotations__)
+             16 LOAD_CONST               2 ('key')
+             18 STORE_SUBSCR
+
+ 24          22 LOAD_CONST               1 ('str')
+             24 LOAD_NAME                3 (__annotations__)
+             26 LOAD_CONST               3 ('display_name')
+             28 STORE_SUBSCR
+
+ 25          32 LOAD_CONST               1 ('str')
+             34 LOAD_NAME                3 (__annotations__)
+             36 LOAD_CONST               4 ('profile_dir_name')
+             38 STORE_SUBSCR
+
+ 26          42 LOAD_CONST               5 ('')
+             44 STORE_NAME               4 (windows_exe)
+             46 LOAD_CONST               1 ('str')
+             48 LOAD_NAME                3 (__annotations__)
+             50 LOAD_CONST               6 ('windows_exe')
+             52 STORE_SUBSCR
+
+ 27          56 LOAD_CONST               7 (())
+             58 STORE_NAME               5 (windows_paths)
+             60 LOAD_CONST               8 ('Tuple[str, ...]')
+             62 LOAD_NAME                3 (__annotations__)
+             64 LOAD_CONST               9 ('windows_paths')
+             66 STORE_SUBSCR
+
+ 28          70 LOAD_CONST               7 (())
+             72 STORE_NAME               6 (macos_paths)
+             74 LOAD_CONST               8 ('Tuple[str, ...]')
+             76 LOAD_NAME                3 (__annotations__)
+             78 LOAD_CONST              10 ('macos_paths')
+             80 STORE_SUBSCR
+
+ 29          84 LOAD_CONST               7 (())
+             86 STORE_NAME               7 (which_names)
+             88 LOAD_CONST               8 ('Tuple[str, ...]')
+             90 LOAD_NAME                3 (__annotations__)
+             92 LOAD_CONST              11 ('which_names')
+             94 STORE_SUBSCR
+
+ 30          98 LOAD_CONST              12 (None)
+            100 STORE_NAME               8 (installer_url)
+            102 LOAD_CONST              13 ('Optional[str]')
+            104 LOAD_NAME                3 (__annotations__)
+            106 LOAD_CONST              14 ('installer_url')
+            108 STORE_SUBSCR
+
+ 31         112 LOAD_CONST               7 (())
+            114 STORE_NAME               9 (manual_install_hint)
+            116 LOAD_CONST               8 ('Tuple[str, ...]')
+            118 LOAD_NAME                3 (__annotations__)
+            120 LOAD_CONST              15 ('manual_install_hint')
+            122 STORE_SUBSCR
+
+ 32         126 LOAD_CONST               5 ('')
+            128 STORE_NAME              10 (macos_package)
+            130 LOAD_CONST               1 ('str')
+            132 LOAD_NAME                3 (__annotations__)
+            134 LOAD_CONST              16 ('macos_package')
+            136 STORE_SUBSCR
+
+ 34         140 LOAD_NAME               11 (property)
+
+ 35         142 LOAD_CONST              21 (('return', 'bool'))
+            144 LOAD_CONST              17 (<code object supports_auto_install at 0x000001FDA1EE7870, file "unipus_helper\browser.py", line 34>)
+            146 MAKE_FUNCTION            4 (annotations)
+
+ 34         148 CALL                     0
+
+ 35         156 STORE_NAME              12 (supports_auto_install)
+
+ 38         158 LOAD_CONST              22 (('return', 'Optional[str]'))
+            160 LOAD_CONST              18 (<code object detect_install_path at 0x000001FDA1F1DDF0, file "unipus_helper\browser.py", line 38>)
+            162 MAKE_FUNCTION            4 (annotations)
+            164 STORE_NAME              13 (detect_install_path)
+
+ 53         166 LOAD_CONST              22 (('return', 'Optional[str]'))
+            168 LOAD_CONST              19 (<code object _windows_app_path at 0x000001FDA1B3DEA0, file "unipus_helper\browser.py", line 53>)
+            170 MAKE_FUNCTION            4 (annotations)
+            172 STORE_NAME              14 (_windows_app_path)
+
+ 70         174 LOAD_CONST              23 (('return', 'Tuple[str, ...]'))
+            176 LOAD_CONST              20 (<code object _platform_paths at 0x000001FDA1F40600, file "unipus_helper\browser.py", line 70>)
+            178 MAKE_FUNCTION            4 (annotations)
+            180 STORE_NAME              15 (_platform_paths)
+            182 RETURN_CONST            12 (None)
+
+Disassembly of <code object supports_auto_install at 0x000001FDA1EE7870, file "unipus_helper\browser.py", line 34>:
+ 34           0 RESUME                   0
+
+ 36           2 LOAD_GLOBAL              1 (NULL + bool)
+             12 LOAD_FAST                0 (self)
+             14 LOAD_ATTR                2 (installer_url)
+             34 CALL                     1
+             42 COPY                     1
+             44 POP_JUMP_IF_FALSE       23 (to 92)
+             46 POP_TOP
+             48 LOAD_GLOBAL              5 (NULL + platform)
+             58 LOAD_ATTR                6 (system)
+             78 CALL                     0
+             86 LOAD_CONST               1 ('Windows')
+             88 COMPARE_OP              40 (==)
+        >>   92 RETURN_VALUE
+
+Disassembly of <code object detect_install_path at 0x000001FDA1F1DDF0, file "unipus_helper\browser.py", line 38>:
+ 38           0 RESUME                   0
+
+ 39           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + _windows_app_path)
+             24 CALL                     0
+             32 STORE_FAST               1 (registered)
+
+ 40          34 LOAD_FAST                1 (registered)
+             36 POP_JUMP_IF_FALSE        2 (to 42)
+
+ 41          38 LOAD_FAST                1 (registered)
+             40 RETURN_VALUE
+
+ 43     >>   42 LOAD_FAST                0 (self)
+             44 LOAD_ATTR                3 (NULL|self + _platform_paths)
+             64 CALL                     0
+             72 GET_ITER
+        >>   74 FOR_ITER                40 (to 158)
+             78 STORE_FAST               2 (path)
+
+ 44          80 LOAD_FAST                2 (path)
+             82 POP_JUMP_IF_TRUE         1 (to 86)
+             84 JUMP_BACKWARD            6 (to 74)
+        >>   86 LOAD_GLOBAL              4 (os)
+             96 LOAD_ATTR                6 (path)
+            116 LOAD_ATTR                9 (NULL|self + exists)
+            136 LOAD_FAST                2 (path)
+            138 CALL                     1
+            146 POP_JUMP_IF_TRUE         1 (to 150)
+            148 JUMP_BACKWARD           38 (to 74)
+
+ 45     >>  150 LOAD_FAST                2 (path)
+            152 SWAP                     2
+            154 POP_TOP
+            156 RETURN_VALUE
+
+ 43     >>  158 END_FOR
+
+ 47         160 LOAD_FAST                0 (self)
+            162 LOAD_ATTR               10 (which_names)
+            182 GET_ITER
+        >>  184 FOR_ITER                29 (to 246)
+            188 STORE_FAST               3 (command)
+
+ 48         190 LOAD_GLOBAL             13 (NULL + shutil)
+            200 LOAD_ATTR               14 (which)
+            220 LOAD_FAST                3 (command)
+            222 CALL                     1
+            230 STORE_FAST               4 (found)
+
+ 49         232 LOAD_FAST                4 (found)
+            234 POP_JUMP_IF_TRUE         1 (to 238)
+            236 JUMP_BACKWARD           27 (to 184)
+
+ 50     >>  238 LOAD_FAST                4 (found)
+            240 SWAP                     2
+            242 POP_TOP
+            244 RETURN_VALUE
+
+ 47     >>  246 END_FOR
+
+ 51         248 RETURN_CONST             0 (None)
+
+Disassembly of <code object _windows_app_path at 0x000001FDA1B3DEA0, file "unipus_helper\browser.py", line 53>:
+ 53           0 RESUME                   0
+
+ 54           2 LOAD_GLOBAL              1 (NULL + platform)
+             12 LOAD_ATTR                2 (system)
+             32 CALL                     0
+             40 LOAD_CONST               1 ('Windows')
+             42 COMPARE_OP              55 (!=)
+             46 POP_JUMP_IF_TRUE        12 (to 72)
+             48 LOAD_FAST                0 (self)
+             50 LOAD_ATTR                4 (windows_exe)
+             70 POP_JUMP_IF_TRUE         1 (to 74)
+
+ 55     >>   72 RETURN_CONST             0 (None)
+
+ 57     >>   74 LOAD_CONST               2 (0)
+             76 LOAD_CONST               0 (None)
+             78 IMPORT_NAME              3 (winreg)
+             80 STORE_FAST               1 (winreg)
+
+ 59          82 LOAD_CONST               3 ('SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\')
+             84 LOAD_FAST                0 (self)
+             86 LOAD_ATTR                4 (windows_exe)
+            106 FORMAT_VALUE             0
+            108 BUILD_STRING             2
+            110 STORE_FAST               2 (key_path)
+
+ 60         112 LOAD_FAST                1 (winreg)
+            114 LOAD_ATTR                8 (HKEY_LOCAL_MACHINE)
+            134 LOAD_FAST                1 (winreg)
+            136 LOAD_ATTR               10 (HKEY_CURRENT_USER)
+            156 BUILD_TUPLE              2
+            158 GET_ITER
+        >>  160 FOR_ITER                86 (to 336)
+            164 STORE_FAST               3 (root)
+
+ 61         166 NOP
+
+ 62         168 LOAD_FAST                1 (winreg)
+            170 LOAD_ATTR               13 (NULL|self + OpenKey)
+            190 LOAD_FAST                3 (root)
+            192 LOAD_FAST                2 (key_path)
+            194 CALL                     2
+            202 BEFORE_WITH
+            204 STORE_FAST               4 (key)
+
+ 63         206 LOAD_FAST                1 (winreg)
+            208 LOAD_ATTR               15 (NULL|self + QueryValue)
+            228 LOAD_FAST                4 (key)
+            230 LOAD_CONST               0 (None)
+            232 CALL                     2
+            240 STORE_FAST               5 (path)
+
+ 62         242 LOAD_CONST               0 (None)
+            244 LOAD_CONST               0 (None)
+            246 LOAD_CONST               0 (None)
+            248 CALL                     2
+            256 POP_TOP
+
+ 66     >>  258 LOAD_FAST_CHECK          5 (path)
+            260 POP_JUMP_IF_TRUE         1 (to 264)
+            262 JUMP_BACKWARD           52 (to 160)
+        >>  264 LOAD_GLOBAL             18 (os)
+            274 LOAD_ATTR               20 (path)
+            294 LOAD_ATTR               23 (NULL|self + exists)
+            314 LOAD_FAST                5 (path)
+            316 CALL                     1
+            324 POP_JUMP_IF_TRUE         1 (to 328)
+            326 JUMP_BACKWARD           84 (to 160)
+
+ 67     >>  328 LOAD_FAST                5 (path)
+            330 SWAP                     2
+            332 POP_TOP
+            334 RETURN_VALUE
+
+ 60     >>  336 END_FOR
+
+ 68         338 RETURN_CONST             0 (None)
+
+ 62     >>  340 PUSH_EXC_INFO
+            342 WITH_EXCEPT_START
+            344 POP_JUMP_IF_TRUE         1 (to 348)
+            346 RERAISE                  2
+        >>  348 POP_TOP
+            350 POP_EXCEPT
+            352 POP_TOP
+            354 POP_TOP
+            356 JUMP_BACKWARD           50 (to 258)
+        >>  358 COPY                     3
+            360 POP_EXCEPT
+            362 RERAISE                  1
+        >>  364 PUSH_EXC_INFO
+
+ 64         366 LOAD_GLOBAL             16 (OSError)
+            376 CHECK_EXC_MATCH
+            378 POP_JUMP_IF_FALSE        3 (to 386)
+            380 POP_TOP
+
+ 65         382 POP_EXCEPT
+            384 JUMP_BACKWARD          113 (to 160)
+
+ 64     >>  386 RERAISE                  0
+        >>  388 COPY                     3
+            390 POP_EXCEPT
+            392 RERAISE                  1
+ExceptionTable:
+  168 to 202 -> 364 [1]
+  204 to 240 -> 340 [2] lasti
+  242 to 256 -> 364 [1]
+  340 to 348 -> 358 [4] lasti
+  350 to 362 -> 364 [1]
+  364 to 380 -> 388 [2] lasti
+  386 to 386 -> 388 [2] lasti
+
+Disassembly of <code object _platform_paths at 0x000001FDA1F40600, file "unipus_helper\browser.py", line 70>:
+ 70           0 RESUME                   0
+
+ 71           2 LOAD_GLOBAL              1 (NULL + platform)
+             12 LOAD_ATTR                2 (system)
+             32 CALL                     0
+             40 STORE_FAST               1 (system)
+
+ 72          42 LOAD_FAST                1 (system)
+             44 LOAD_CONST               1 ('Windows')
+             46 COMPARE_OP              55 (!=)
+             50 POP_JUMP_IF_FALSE       34 (to 120)
+
+ 73          52 LOAD_FAST                1 (system)
+             54 LOAD_CONST               2 ('Darwin')
+             56 COMPARE_OP              40 (==)
+             60 POP_JUMP_IF_FALSE       28 (to 118)
+
+ 74          62 LOAD_GLOBAL              5 (NULL + tuple)
+             72 LOAD_CONST               3 (<code object <genexpr> at 0x000001FDA1EE7BD0, file "unipus_helper\browser.py", line 74>)
+             74 MAKE_FUNCTION            0
+             76 LOAD_FAST                0 (self)
+             78 LOAD_ATTR                6 (macos_paths)
+             98 GET_ITER
+            100 CALL                     0
+            108 CALL                     1
+            116 RETURN_VALUE
+
+ 75     >>  118 RETURN_CONST             4 (())
+
+ 77     >>  120 BUILD_LIST               0
+            122 STORE_FAST               2 (paths)
+
+ 78         124 LOAD_FAST                0 (self)
+            126 LOAD_ATTR                8 (windows_paths)
+            146 GET_ITER
+        >>  148 FOR_ITER                59 (to 270)
+            152 STORE_FAST               3 (raw)
+
+ 79         154 LOAD_GLOBAL             10 (os)
+            164 LOAD_ATTR               12 (path)
+            184 LOAD_ATTR               15 (NULL|self + expandvars)
+            204 LOAD_FAST                3 (raw)
+            206 CALL                     1
+            214 STORE_FAST               4 (path)
+
+ 80         216 LOAD_CONST               5 ('%')
+            218 LOAD_FAST                4 (path)
+            220 CONTAINS_OP              0
+            222 POP_JUMP_IF_TRUE         4 (to 232)
+            224 LOAD_FAST                4 (path)
+            226 LOAD_FAST                2 (paths)
+            228 CONTAINS_OP              0
+            230 POP_JUMP_IF_FALSE        1 (to 234)
+
+ 81     >>  232 JUMP_BACKWARD           43 (to 148)
+
+ 82     >>  234 LOAD_FAST                2 (paths)
+            236 LOAD_ATTR               17 (NULL|self + append)
+            256 LOAD_FAST                4 (path)
+            258 CALL                     1
+            266 POP_TOP
+            268 JUMP_BACKWARD           61 (to 148)
+
+ 78     >>  270 END_FOR
+
+ 83         272 LOAD_GLOBAL              5 (NULL + tuple)
+            282 LOAD_FAST                2 (paths)
+            284 CALL                     1
+            292 RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001FDA1EE7BD0, file "unipus_helper\browser.py", line 74>:
+ 74           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                35 (to 82)
+             12 STORE_FAST               1 (path)
+             14 LOAD_GLOBAL              0 (os)
+             24 LOAD_ATTR                2 (path)
+             44 LOAD_ATTR                5 (NULL|self + expanduser)
+             64 LOAD_FAST                1 (path)
+             66 CALL                     1
+             74 YIELD_VALUE              1
+             76 RESUME                   1
+             78 POP_TOP
+             80 JUMP_BACKWARD           37 (to 8)
+        >>   82 END_FOR
+             84 RETURN_CONST             0 (None)
+        >>   86 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             88 RERAISE                  1
+ExceptionTable:
+  4 to 84 -> 86 [0] lasti
+
+==========================================================================================
+FUNC browser.BrowserSpec.supports_auto_install args=('self',)
+  S: 'Windows'
+  NAMES: bool, installer_url, platform, system
+ 34           0 RESUME                   0
+
+ 36           2 LOAD_GLOBAL              1 (NULL + bool)
+             12 LOAD_FAST                0 (self)
+             14 LOAD_ATTR                2 (installer_url)
+             34 CALL                     1
+             42 COPY                     1
+             44 POP_JUMP_IF_FALSE       23 (to 92)
+             46 POP_TOP
+             48 LOAD_GLOBAL              5 (NULL + platform)
+             58 LOAD_ATTR                6 (system)
+             78 CALL                     0
+             86 LOAD_CONST               1 ('Windows')
+             88 COMPARE_OP              40 (==)
+        >>   92 RETURN_VALUE
+
+==========================================================================================
+FUNC browser.BrowserSpec.detect_install_path args=('self',)
+  NAMES: _windows_app_path, _platform_paths, os, path, exists, which_names, shutil, which
+ 38           0 RESUME                   0
+
+ 39           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + _windows_app_path)
+             24 CALL                     0
+             32 STORE_FAST               1 (registered)
+
+ 40          34 LOAD_FAST                1 (registered)
+             36 POP_JUMP_IF_FALSE        2 (to 42)
+
+ 41          38 LOAD_FAST                1 (registered)
+             40 RETURN_VALUE
+
+ 43     >>   42 LOAD_FAST                0 (self)
+             44 LOAD_ATTR                3 (NULL|self + _platform_paths)
+             64 CALL                     0
+             72 GET_ITER
+        >>   74 FOR_ITER                40 (to 158)
+             78 STORE_FAST               2 (path)
+
+ 44          80 LOAD_FAST                2 (path)
+             82 POP_JUMP_IF_TRUE         1 (to 86)
+             84 JUMP_BACKWARD            6 (to 74)
+        >>   86 LOAD_GLOBAL              4 (os)
+             96 LOAD_ATTR                6 (path)
+            116 LOAD_ATTR                9 (NULL|self + exists)
+            136 LOAD_FAST                2 (path)
+            138 CALL                     1
+            146 POP_JUMP_IF_TRUE         1 (to 150)
+            148 JUMP_BACKWARD           38 (to 74)
+
+ 45     >>  150 LOAD_FAST                2 (path)
+            152 SWAP                     2
+            154 POP_TOP
+            156 RETURN_VALUE
+
+ 43     >>  158 END_FOR
+
+ 47         160 LOAD_FAST                0 (self)
+            162 LOAD_ATTR               10 (which_names)
+            182 GET_ITER
+        >>  184 FOR_ITER                29 (to 246)
+            188 STORE_FAST               3 (command)
+
+ 48         190 LOAD_GLOBAL             13 (NULL + shutil)
+            200 LOAD_ATTR               14 (which)
+            220 LOAD_FAST                3 (command)
+            222 CALL                     1
+            230 STORE_FAST               4 (found)
+
+ 49         232 LOAD_FAST                4 (found)
+            234 POP_JUMP_IF_TRUE         1 (to 238)
+            236 JUMP_BACKWARD           27 (to 184)
+
+ 50     >>  238 LOAD_FAST                4 (found)
+            240 SWAP                     2
+            242 POP_TOP
+            244 RETURN_VALUE
+
+ 47     >>  246 END_FOR
+
+ 51         248 RETURN_CONST             0 (None)
+
+==========================================================================================
+FUNC browser.BrowserSpec._windows_app_path args=('self',)
+  S: 'Windows'
+  V: 0
+  S: 'SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\'
+  NAMES: platform, system, windows_exe, winreg, HKEY_LOCAL_MACHINE, HKEY_CURRENT_USER, OpenKey, QueryValue, OSError, os, path, exists
+ 53           0 RESUME                   0
+
+ 54           2 LOAD_GLOBAL              1 (NULL + platform)
+             12 LOAD_ATTR                2 (system)
+             32 CALL                     0
+             40 LOAD_CONST               1 ('Windows')
+             42 COMPARE_OP              55 (!=)
+             46 POP_JUMP_IF_TRUE        12 (to 72)
+             48 LOAD_FAST                0 (self)
+             50 LOAD_ATTR                4 (windows_exe)
+             70 POP_JUMP_IF_TRUE         1 (to 74)
+
+ 55     >>   72 RETURN_CONST             0 (None)
+
+ 57     >>   74 LOAD_CONST               2 (0)
+             76 LOAD_CONST               0 (None)
+             78 IMPORT_NAME              3 (winreg)
+             80 STORE_FAST               1 (winreg)
+
+ 59          82 LOAD_CONST               3 ('SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\')
+             84 LOAD_FAST                0 (self)
+             86 LOAD_ATTR                4 (windows_exe)
+            106 FORMAT_VALUE             0
+            108 BUILD_STRING             2
+            110 STORE_FAST               2 (key_path)
+
+ 60         112 LOAD_FAST                1 (winreg)
+            114 LOAD_ATTR                8 (HKEY_LOCAL_MACHINE)
+            134 LOAD_FAST                1 (winreg)
+            136 LOAD_ATTR               10 (HKEY_CURRENT_USER)
+            156 BUILD_TUPLE              2
+            158 GET_ITER
+        >>  160 FOR_ITER                86 (to 336)
+            164 STORE_FAST               3 (root)
+
+ 61         166 NOP
+
+ 62         168 LOAD_FAST                1 (winreg)
+            170 LOAD_ATTR               13 (NULL|self + OpenKey)
+            190 LOAD_FAST                3 (root)
+            192 LOAD_FAST                2 (key_path)
+            194 CALL                     2
+            202 BEFORE_WITH
+            204 STORE_FAST               4 (key)
+
+ 63         206 LOAD_FAST                1 (winreg)
+            208 LOAD_ATTR               15 (NULL|self + QueryValue)
+            228 LOAD_FAST                4 (key)
+            230 LOAD_CONST               0 (None)
+            232 CALL                     2
+            240 STORE_FAST               5 (path)
+
+ 62         242 LOAD_CONST               0 (None)
+            244 LOAD_CONST               0 (None)
+            246 LOAD_CONST               0 (None)
+            248 CALL                     2
+            256 POP_TOP
+
+ 66     >>  258 LOAD_FAST_CHECK          5 (path)
+            260 POP_JUMP_IF_TRUE         1 (to 264)
+            262 JUMP_BACKWARD           52 (to 160)
+        >>  264 LOAD_GLOBAL             18 (os)
+            274 LOAD_ATTR               20 (path)
+            294 LOAD_ATTR               23 (NULL|self + exists)
+            314 LOAD_FAST                5 (path)
+            316 CALL                     1
+            324 POP_JUMP_IF_TRUE         1 (to 328)
+            326 JUMP_BACKWARD           84 (to 160)
+
+ 67     >>  328 LOAD_FAST                5 (path)
+            330 SWAP                     2
+            332 POP_TOP
+            334 RETURN_VALUE
+
+ 60     >>  336 END_FOR
+
+ 68         338 RETURN_CONST             0 (None)
+
+ 62     >>  340 PUSH_EXC_INFO
+            342 WITH_EXCEPT_START
+            344 POP_JUMP_IF_TRUE         1 (to 348)
+            346 RERAISE                  2
+        >>  348 POP_TOP
+            350 POP_EXCEPT
+            352 POP_TOP
+            354 POP_TOP
+            356 JUMP_BACKWARD           50 (to 258)
+        >>  358 COPY                     3
+            360 POP_EXCEPT
+            362 RERAISE                  1
+        >>  364 PUSH_EXC_INFO
+
+ 64         366 LOAD_GLOBAL             16 (OSError)
+            376 CHECK_EXC_MATCH
+            378 POP_JUMP_IF_FALSE        3 (to 386)
+            380 POP_TOP
+
+ 65         382 POP_EXCEPT
+            384 JUMP_BACKWARD          113 (to 160)
+
+ 64     >>  386 RERAISE                  0
+        >>  388 COPY                     3
+            390 POP_EXCEPT
+            392 RERAISE                  1
+ExceptionTable:
+  168 to 202 -> 364 [1]
+  204 to 240 -> 340 [2] lasti
+  242 to 256 -> 364 [1]
+  340 to 348 -> 358 [4] lasti
+  350 to 362 -> 364 [1]
+  364 to 380 -> 388 [2] lasti
+  386 to 386 -> 388 [2] lasti
+
+==========================================================================================
+FUNC browser.BrowserSpec._platform_paths args=('self',)
+  S: 'Windows'
+  S: 'Darwin'
+  S: '%'
+  NAMES: platform, system, tuple, macos_paths, windows_paths, os, path, expandvars, append
+ 70           0 RESUME                   0
+
+ 71           2 LOAD_GLOBAL              1 (NULL + platform)
+             12 LOAD_ATTR                2 (system)
+             32 CALL                     0
+             40 STORE_FAST               1 (system)
+
+ 72          42 LOAD_FAST                1 (system)
+             44 LOAD_CONST               1 ('Windows')
+             46 COMPARE_OP              55 (!=)
+             50 POP_JUMP_IF_FALSE       34 (to 120)
+
+ 73          52 LOAD_FAST                1 (system)
+             54 LOAD_CONST               2 ('Darwin')
+             56 COMPARE_OP              40 (==)
+             60 POP_JUMP_IF_FALSE       28 (to 118)
+
+ 74          62 LOAD_GLOBAL              5 (NULL + tuple)
+             72 LOAD_CONST               3 (<code object <genexpr> at 0x000001FDA1EE7BD0, file "unipus_helper\browser.py", line 74>)
+             74 MAKE_FUNCTION            0
+             76 LOAD_FAST                0 (self)
+             78 LOAD_ATTR                6 (macos_paths)
+             98 GET_ITER
+            100 CALL                     0
+            108 CALL                     1
+            116 RETURN_VALUE
+
+ 75     >>  118 RETURN_CONST             4 (())
+
+ 77     >>  120 BUILD_LIST               0
+            122 STORE_FAST               2 (paths)
+
+ 78         124 LOAD_FAST                0 (self)
+            126 LOAD_ATTR                8 (windows_paths)
+            146 GET_ITER
+        >>  148 FOR_ITER                59 (to 270)
+            152 STORE_FAST               3 (raw)
+
+ 79         154 LOAD_GLOBAL             10 (os)
+            164 LOAD_ATTR               12 (path)
+            184 LOAD_ATTR               15 (NULL|self + expandvars)
+            204 LOAD_FAST                3 (raw)
+            206 CALL                     1
+            214 STORE_FAST               4 (path)
+
+ 80         216 LOAD_CONST               5 ('%')
+            218 LOAD_FAST                4 (path)
+            220 CONTAINS_OP              0
+            222 POP_JUMP_IF_TRUE         4 (to 232)
+            224 LOAD_FAST                4 (path)
+            226 LOAD_FAST                2 (paths)
+            228 CONTAINS_OP              0
+            230 POP_JUMP_IF_FALSE        1 (to 234)
+
+ 81     >>  232 JUMP_BACKWARD           43 (to 148)
+
+ 82     >>  234 LOAD_FAST                2 (paths)
+            236 LOAD_ATTR               17 (NULL|self + append)
+            256 LOAD_FAST                4 (path)
+            258 CALL                     1
+            266 POP_TOP
+            268 JUMP_BACKWARD           61 (to 148)
+
+ 78     >>  270 END_FOR
+
+ 83         272 LOAD_GLOBAL              5 (NULL + tuple)
+            282 LOAD_FAST                2 (paths)
+            284 CALL                     1
+            292 RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001FDA1EE7BD0, file "unipus_helper\browser.py", line 74>:
+ 74           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                35 (to 82)
+             12 STORE_FAST               1 (path)
+             14 LOAD_GLOBAL              0 (os)
+             24 LOAD_ATTR                2 (path)
+             44 LOAD_ATTR                5 (NULL|self + expanduser)
+             64 LOAD_FAST                1 (path)
+             66 CALL                     1
+             74 YIELD_VALUE              1
+             76 RESUME                   1
+             78 POP_TOP
+             80 JUMP_BACKWARD           37 (to 8)
+        >>   82 END_FOR
+             84 RETURN_CONST             0 (None)
+        >>   86 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             88 RERAISE                  1
+ExceptionTable:
+  4 to 84 -> 86 [0] lasti
+
+==========================================================================================
+FUNC browser.BrowserSpec._platform_paths.<genexpr> args=('.0',)
+  NAMES: os, path, expanduser
+ 74           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                35 (to 82)
+             12 STORE_FAST               1 (path)
+             14 LOAD_GLOBAL              0 (os)
+             24 LOAD_ATTR                2 (path)
+             44 LOAD_ATTR                5 (NULL|self + expanduser)
+             64 LOAD_FAST                1 (path)
+             66 CALL                     1
+             74 YIELD_VALUE              1
+             76 RESUME                   1
+             78 POP_TOP
+             80 JUMP_BACKWARD           37 (to 8)
+        >>   82 END_FOR
+             84 RETURN_CONST             0 (None)
+        >>   86 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             88 RERAISE                  1
+ExceptionTable:
+  4 to 84 -> 86 [0] lasti
+
+==========================================================================================
+FUNC browser.normalize_browser args=('value',)
+  S: " 未知的 browser 配置值 '"
+  S: "'，已回退到 "
+  NAMES: strip, lower, BROWSERS, _ALIASES, print, DEFAULT_BROWSER
+139           0 RESUME                   0
+
+140           2 LOAD_FAST                0 (value)
+              4 COPY                     1
+              6 POP_JUMP_IF_TRUE         2 (to 12)
+              8 POP_TOP
+             10 LOAD_CONST               1 ('')
+        >>   12 LOAD_ATTR                1 (NULL|self + strip)
+             32 CALL                     0
+             40 LOAD_ATTR                3 (NULL|self + lower)
+             60 CALL                     0
+             68 STORE_FAST               1 (text)
+
+141          70 LOAD_FAST                1 (text)
+             72 LOAD_GLOBAL              4 (BROWSERS)
+             82 CONTAINS_OP              0
+             84 POP_JUMP_IF_FALSE        2 (to 90)
+
+142          86 LOAD_FAST                1 (text)
+             88 RETURN_VALUE
+
+143     >>   90 LOAD_FAST                1 (text)
+             92 LOAD_GLOBAL              6 (_ALIASES)
+            102 CONTAINS_OP              0
+            104 POP_JUMP_IF_FALSE        9 (to 124)
+
+144         106 LOAD_GLOBAL              6 (_ALIASES)
+            116 LOAD_FAST                1 (text)
+            118 BINARY_SUBSCR
+            122 RETURN_VALUE
+
+145     >>  124 LOAD_FAST                1 (text)
+            126 POP_JUMP_IF_FALSE       21 (to 170)
+
+146         128 LOAD_GLOBAL              9 (NULL + print)
+            138 LOAD_CONST               2 (" 未知的 browser 配置值 '")
+            140 LOAD_FAST                0 (value)
+            142 FORMAT_VALUE             0
+            144 LOAD_CONST               3 ("'，已回退到 ")
+            146 LOAD_GLOBAL             10 (DEFAULT_BROWSER)
+            156 FORMAT_VALUE             0
+            158 BUILD_STRING             4
+            160 CALL                     1
+            168 POP_TOP
+
+147     >>  170 LOAD_GLOBAL             10 (DEFAULT_BROWSER)
+            180 RETURN_VALUE
+
+==========================================================================================
+FUNC browser.get_spec args=('value',)
+  NAMES: BROWSERS, normalize_browser
+150           0 RESUME                   0
+
+151           2 LOAD_GLOBAL              0 (BROWSERS)
+             12 LOAD_GLOBAL              3 (NULL + normalize_browser)
+             22 LOAD_FAST                0 (value)
+             24 CALL                     1
+             32 BINARY_SUBSCR
+             36 RETURN_VALUE
+
+==========================================================================================
+FUNC browser.driver_api args=('spec',)
+  V: 0
+  S: 'chrome'
+  S: 'edge'
+  S: '未在 driver_api 中登记浏览器后端: '
+  NAMES: selenium, webdriver, key, selenium.webdriver.chrome.service, Service, ChromeOptions, Chrome, selenium.webdriver.edge.service, EdgeOptions, Edge, ValueError
+154           0 RESUME                   0
+
+155           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('webdriver',))
+              6 IMPORT_NAME              0 (selenium)
+              8 IMPORT_FROM              1 (webdriver)
+             10 STORE_FAST               1 (webdriver)
+             12 POP_TOP
+
+157          14 LOAD_FAST                0 (spec)
+             16 LOAD_ATTR                4 (key)
+             36 LOAD_CONST               3 ('chrome')
+             38 COMPARE_OP              40 (==)
+             42 POP_JUMP_IF_FALSE       31 (to 106)
+
+158          44 LOAD_CONST               1 (0)
+             46 LOAD_CONST               4 (('Service',))
+             48 IMPORT_NAME              3 (selenium.webdriver.chrome.service)
+             50 IMPORT_FROM              4 (Service)
+             52 STORE_FAST               2 (ChromeService)
+             54 POP_TOP
+
+159          56 LOAD_FAST                1 (webdriver)
+             58 LOAD_ATTR               10 (ChromeOptions)
+             78 LOAD_FAST                1 (webdriver)
+             80 LOAD_ATTR               12 (Chrome)
+            100 LOAD_FAST                2 (ChromeService)
+            102 BUILD_TUPLE              3
+            104 RETURN_VALUE
+
+161     >>  106 LOAD_FAST                0 (spec)
+            108 LOAD_ATTR                4 (key)
+            128 LOAD_CONST               5 ('edge')
+            130 COMPARE_OP              40 (==)
+            134 POP_JUMP_IF_FALSE       31 (to 198)
+
+162         136 LOAD_CONST               1 (0)
+            138 LOAD_CONST               4 (('Service',))
+            140 IMPORT_NAME              7 (selenium.webdriver.edge.service)
+            142 IMPORT_FROM              4 (Service)
+            144 STORE_FAST               3 (EdgeService)
+            146 POP_TOP
+
+163         148 LOAD_FAST                1 (webdriver)
+            150 LOAD_ATTR               16 (EdgeOptions)
+            170 LOAD_FAST                1 (webdriver)
+            172 LOAD_ATTR               18 (Edge)
+            192 LOAD_FAST                3 (EdgeService)
+            194 BUILD_TUPLE              3
+            196 RETURN_VALUE
+
+165     >>  198 LOAD_GLOBAL             21 (NULL + ValueError)
+            208 LOAD_CONST               6 ('未在 driver_api 中登记浏览器后端: ')
+            210 LOAD_FAST                0 (spec)
+            212 LOAD_ATTR                4 (key)
+            232 FORMAT_VALUE             0
+            234 BUILD_STRING             2
+            236 CALL                     1
+            244 RAISE_VARARGS            1

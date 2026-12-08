@@ -1,0 +1,58 @@
+
+==========================================================================================
+FUNC paths args=()
+  V: 0
+  S: 'frozen'
+  S: 'qml'
+  NAMES: pathlib, Path, sys, __file__, resolve, parent, PACKAGE_ROOT, getattr, executable, PROJECT_ROOT, QML_DIR
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 (0)
+              4 LOAD_CONST               1 (('Path',))
+              6 IMPORT_NAME              0 (pathlib)
+              8 IMPORT_FROM              1 (Path)
+             10 STORE_NAME               1 (Path)
+             12 POP_TOP
+
+  2          14 LOAD_CONST               0 (0)
+             16 LOAD_CONST               2 (None)
+             18 IMPORT_NAME              2 (sys)
+             20 STORE_NAME               2 (sys)
+
+  4          22 PUSH_NULL
+             24 LOAD_NAME                1 (Path)
+             26 LOAD_NAME                3 (__file__)
+             28 CALL                     1
+             36 LOAD_ATTR                9 (NULL|self + resolve)
+             56 CALL                     0
+             64 LOAD_ATTR               10 (parent)
+             84 STORE_NAME               6 (PACKAGE_ROOT)
+
+  6          86 PUSH_NULL
+             88 LOAD_NAME                7 (getattr)
+             90 LOAD_NAME                2 (sys)
+             92 LOAD_CONST               3 ('frozen')
+             94 LOAD_CONST               4 (False)
+             96 CALL                     3
+            104 POP_JUMP_IF_FALSE       42 (to 190)
+
+  5         106 PUSH_NULL
+            108 LOAD_NAME                1 (Path)
+            110 LOAD_NAME                2 (sys)
+            112 LOAD_ATTR               16 (executable)
+            132 CALL                     1
+            140 LOAD_ATTR                9 (NULL|self + resolve)
+            160 CALL                     0
+            168 LOAD_ATTR               10 (parent)
+            188 JUMP_FORWARD            11 (to 212)
+
+  6     >>  190 LOAD_NAME                6 (PACKAGE_ROOT)
+            192 LOAD_ATTR               10 (parent)
+
+  5     >>  212 STORE_NAME               9 (PROJECT_ROOT)
+
+  7         214 LOAD_NAME                6 (PACKAGE_ROOT)
+            216 LOAD_CONST               5 ('qml')
+            218 BINARY_OP               11 (/)
+            222 STORE_NAME              10 (QML_DIR)
+            224 RETURN_CONST             2 (None)

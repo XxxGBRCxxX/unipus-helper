@@ -1,0 +1,952 @@
+
+==========================================================================================
+FUNC record_skip args=()
+  V: 0
+  S: '不跳过（正常作答）'
+  S: '仅跳过跟读与朗读'
+  S: '跳过全部录音题（含自由口语）'
+  NAMES: __future__, annotations, typing, Any, Optional, SKIP_RECORD_MODES, SKIP_RECORD_LABELS, normalize_skip_record_mode, _q_type_name, is_record_question, is_follow_aloud_question, should_skip_record_question, should_skip_publish_group_fast
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 (0)
+              4 LOAD_CONST               1 (('annotations',))
+              6 IMPORT_NAME              0 (__future__)
+              8 IMPORT_FROM              1 (annotations)
+             10 STORE_NAME               1 (annotations)
+             12 POP_TOP
+
+  3          14 LOAD_CONST               0 (0)
+             16 LOAD_CONST               2 (('Any', 'Optional'))
+             18 IMPORT_NAME              2 (typing)
+             20 IMPORT_FROM              3 (Any)
+             22 STORE_NAME               3 (Any)
+             24 IMPORT_FROM              4 (Optional)
+             26 STORE_NAME               4 (Optional)
+             28 POP_TOP
+
+  5          30 LOAD_CONST               3 (('off', 'follow_aloud', 'all'))
+             32 STORE_NAME               5 (SKIP_RECORD_MODES)
+
+  8          34 LOAD_CONST               4 ('不跳过（正常作答）')
+
+  9          36 LOAD_CONST               5 ('仅跳过跟读与朗读')
+
+ 10          38 LOAD_CONST               6 ('跳过全部录音题（含自由口语）')
+
+  7          40 LOAD_CONST               3 (('off', 'follow_aloud', 'all'))
+             42 BUILD_CONST_KEY_MAP      3
+             44 STORE_NAME               6 (SKIP_RECORD_LABELS)
+
+ 14          46 LOAD_CONST              14 (('raw', 'Any', 'return', 'str'))
+             48 LOAD_CONST               7 (<code object normalize_skip_record_mode at 0x000001FDA1F00930, file "unipus_helper\record_skip.py", line 14>)
+             50 MAKE_FUNCTION            4 (annotations)
+             52 STORE_NAME               7 (normalize_skip_record_mode)
+
+ 27          54 LOAD_CONST              15 (('question', 'Any', 'return', 'str'))
+             56 LOAD_CONST               8 (<code object _q_type_name at 0x000001FDA1EB2430, file "unipus_helper\record_skip.py", line 27>)
+             58 MAKE_FUNCTION            4 (annotations)
+             60 STORE_NAME               8 (_q_type_name)
+
+ 32          62 LOAD_CONST              16 (('question', 'Any', 'return', 'bool'))
+             64 LOAD_CONST               9 (<code object is_record_question at 0x000001FDA208E410, file "unipus_helper\record_skip.py", line 32>)
+             66 MAKE_FUNCTION            4 (annotations)
+             68 STORE_NAME               9 (is_record_question)
+
+ 36          70 LOAD_CONST              16 (('question', 'Any', 'return', 'bool'))
+             72 LOAD_CONST              10 (<code object is_follow_aloud_question at 0x000001FDA1B3DEA0, file "unipus_helper\record_skip.py", line 36>)
+             74 MAKE_FUNCTION            4 (annotations)
+             76 STORE_NAME              10 (is_follow_aloud_question)
+
+ 68          78 LOAD_CONST              17 (('question', 'Any', 'mode', 'Any', 'return', 'bool'))
+             80 LOAD_CONST              11 (<code object should_skip_record_question at 0x000001FDA1EE4FF0, file "unipus_helper\record_skip.py", line 68>)
+             82 MAKE_FUNCTION            4 (annotations)
+             84 STORE_NAME              11 (should_skip_record_question)
+
+ 77          86 LOAD_CONST              18 (('group_type', 'str', 'mode', 'Any', 'return', 'Optional[bool]'))
+             88 LOAD_CONST              12 (<code object should_skip_publish_group_fast at 0x000001FDA1F4DA50, file "unipus_helper\record_skip.py", line 77>)
+             90 MAKE_FUNCTION            4 (annotations)
+             92 STORE_NAME              12 (should_skip_publish_group_fast)
+             94 RETURN_CONST            13 (None)
+
+Disassembly of <code object normalize_skip_record_mode at 0x000001FDA1F00930, file "unipus_helper\record_skip.py", line 14>:
+ 14           0 RESUME                   0
+
+ 15           2 LOAD_FAST                0 (raw)
+              4 POP_JUMP_IF_NOT_NONE     1 (to 8)
+
+ 16           6 RETURN_CONST             1 ('off')
+
+ 17     >>    8 LOAD_GLOBAL              1 (NULL + isinstance)
+             18 LOAD_FAST                0 (raw)
+             20 LOAD_GLOBAL              2 (bool)
+             30 CALL                     2
+             38 POP_JUMP_IF_FALSE        6 (to 52)
+
+ 18          40 LOAD_FAST                0 (raw)
+             42 POP_JUMP_IF_FALSE        2 (to 48)
+             44 LOAD_CONST               2 ('all')
+             46 RETURN_VALUE
+        >>   48 LOAD_CONST               1 ('off')
+             50 RETURN_VALUE
+
+ 19     >>   52 LOAD_GLOBAL              5 (NULL + str)
+             62 LOAD_FAST                0 (raw)
+             64 CALL                     1
+             72 LOAD_ATTR                7 (NULL|self + strip)
+             92 CALL                     0
+            100 LOAD_ATTR                9 (NULL|self + lower)
+            120 CALL                     0
+            128 STORE_FAST               1 (value)
+
+ 20         130 LOAD_FAST                1 (value)
+            132 POP_JUMP_IF_TRUE         1 (to 136)
+
+ 21         134 RETURN_CONST             1 ('off')
+
+ 22     >>  136 LOAD_FAST                1 (value)
+            138 LOAD_GLOBAL             10 (SKIP_RECORD_MODES)
+            148 CONTAINS_OP              0
+            150 POP_JUMP_IF_FALSE        2 (to 156)
+
+ 23         152 LOAD_FAST                1 (value)
+            154 RETURN_VALUE
+
+ 24     >>  156 LOAD_GLOBAL             13 (NULL + ValueError)
+            166 LOAD_CONST               3 ('skip_record_mode 必须是 off、follow_aloud 或 all')
+            168 CALL                     1
+            176 RAISE_VARARGS            1
+
+Disassembly of <code object _q_type_name at 0x000001FDA1EB2430, file "unipus_helper\record_skip.py", line 27>:
+ 27           0 RESUME                   0
+
+ 28           2 LOAD_GLOBAL              1 (NULL + getattr)
+             12 LOAD_FAST                0 (question)
+             14 LOAD_CONST               1 ('q_type')
+             16 LOAD_CONST               0 (None)
+             18 CALL                     3
+             26 STORE_FAST               1 (q_type)
+
+ 29          28 LOAD_FAST                1 (q_type)
+             30 POP_JUMP_IF_NONE        13 (to 58)
+             32 LOAD_GLOBAL              1 (NULL + getattr)
+             42 LOAD_FAST                1 (q_type)
+             44 LOAD_CONST               2 ('name')
+             46 LOAD_CONST               3 ('')
+             48 CALL                     3
+             56 RETURN_VALUE
+        >>   58 LOAD_CONST               3 ('')
+             60 RETURN_VALUE
+
+Disassembly of <code object is_record_question at 0x000001FDA208E410, file "unipus_helper\record_skip.py", line 32>:
+ 32           0 RESUME                   0
+
+ 33           2 LOAD_GLOBAL              1 (NULL + _q_type_name)
+             12 LOAD_FAST                0 (question)
+             14 CALL                     1
+             22 LOAD_CONST               1 (('RECORD', 'ORAL_ALOUD'))
+             24 CONTAINS_OP              0
+             26 RETURN_VALUE
+
+Disassembly of <code object is_follow_aloud_question at 0x000001FDA1B3DEA0, file "unipus_helper\record_skip.py", line 36>:
+ 36           0 RESUME                   0
+
+ 37           2 LOAD_GLOBAL              1 (NULL + _q_type_name)
+             12 LOAD_FAST                0 (question)
+             14 CALL                     1
+             22 STORE_FAST               1 (q_name)
+
+ 38          24 LOAD_FAST                1 (q_name)
+             26 LOAD_CONST               1 ('ORAL_ALOUD')
+             28 COMPARE_OP              40 (==)
+             32 POP_JUMP_IF_FALSE        1 (to 36)
+
+ 39          34 RETURN_CONST             2 (True)
+
+ 40     >>   36 LOAD_FAST                1 (q_name)
+             38 LOAD_CONST               3 ('RECORD')
+             40 COMPARE_OP              55 (!=)
+             44 POP_JUMP_IF_FALSE        1 (to 48)
+
+ 41          46 RETURN_CONST             4 (False)
+
+ 43     >>   48 LOAD_GLOBAL              3 (NULL + list)
+             58 LOAD_GLOBAL              5 (NULL + getattr)
+             68 LOAD_FAST                0 (question)
+             70 LOAD_CONST               5 ('record_items')
+             72 LOAD_CONST               0 (None)
+             74 CALL                     3
+             82 COPY                     1
+             84 POP_JUMP_IF_TRUE         2 (to 90)
+             86 POP_TOP
+             88 BUILD_LIST               0
+        >>   90 CALL                     1
+             98 STORE_FAST               2 (items)
+
+ 44         100 LOAD_FAST                2 (items)
+            102 POP_JUMP_IF_TRUE         1 (to 106)
+
+ 45         104 RETURN_CONST             4 (False)
+
+ 47     >>  106 LOAD_GLOBAL              7 (NULL + isinstance)
+            116 LOAD_FAST                2 (items)
+            118 LOAD_CONST               6 (0)
+            120 BINARY_SUBSCR
+            124 LOAD_GLOBAL              8 (dict)
+            134 CALL                     2
+            142 POP_JUMP_IF_FALSE        5 (to 154)
+            144 LOAD_FAST                2 (items)
+            146 LOAD_CONST               6 (0)
+            148 BINARY_SUBSCR
+            152 JUMP_FORWARD             1 (to 156)
+        >>  154 BUILD_MAP                0
+        >>  156 STORE_FAST               3 (first)
+
+ 48         158 LOAD_FAST                3 (first)
+            160 LOAD_ATTR               11 (NULL|self + get)
+            180 LOAD_CONST               7 ('vocab')
+            182 CALL                     1
+            190 POP_JUMP_IF_TRUE        17 (to 226)
+            192 LOAD_FAST                3 (first)
+            194 LOAD_ATTR               11 (NULL|self + get)
+            214 LOAD_CONST               8 ('role_play')
+            216 CALL                     1
+            224 POP_JUMP_IF_FALSE        1 (to 228)
+
+ 49     >>  226 RETURN_CONST             2 (True)
+
+ 51     >>  228 LOAD_GLOBAL             13 (NULL + str)
+            238 LOAD_FAST                3 (first)
+            240 LOAD_ATTR               11 (NULL|self + get)
+            260 LOAD_CONST               9 ('group_type')
+            262 CALL                     1
+            270 COPY                     1
+            272 POP_JUMP_IF_TRUE         2 (to 278)
+            274 POP_TOP
+            276 LOAD_CONST              10 ('')
+        >>  278 CALL                     1
+            286 LOAD_ATTR               15 (NULL|self + strip)
+            306 CALL                     0
+            314 STORE_FAST               4 (group_type)
+
+ 52         316 LOAD_FAST                4 (group_type)
+            318 LOAD_CONST              11 ('vocabulary_group')
+            320 COMPARE_OP              40 (==)
+            324 POP_JUMP_IF_FALSE        1 (to 328)
+
+ 53         326 RETURN_CONST             2 (True)
+
+ 54     >>  328 LOAD_FAST                4 (group_type)
+            330 LOAD_CONST              12 ('oral_personal_state_group')
+            332 COMPARE_OP              40 (==)
+            336 POP_JUMP_IF_FALSE       18 (to 374)
+
+ 55         338 LOAD_GLOBAL             17 (NULL + any)
+            348 LOAD_CONST              13 (<code object <genexpr> at 0x000001FDA1EB5680, file "unipus_helper\record_skip.py", line 55>)
+            350 MAKE_FUNCTION            0
+            352 LOAD_FAST                2 (items)
+            354 GET_ITER
+            356 CALL                     0
+            364 CALL                     1
+            372 RETURN_VALUE
+
+ 57     >>  374 LOAD_GLOBAL              5 (NULL + getattr)
+            384 LOAD_FAST                0 (question)
+            386 LOAD_CONST              14 ('needs_speech_script')
+            388 LOAD_CONST               0 (None)
+            390 CALL                     3
+            398 STORE_FAST               5 (needs_script)
+
+ 58         400 LOAD_GLOBAL              7 (NULL + isinstance)
+            410 LOAD_FAST                5 (needs_script)
+            412 LOAD_GLOBAL             18 (bool)
+            422 CALL                     2
+            430 POP_JUMP_IF_FALSE        3 (to 438)
+
+ 59         432 LOAD_FAST                5 (needs_script)
+            434 UNARY_NOT
+            436 RETURN_VALUE
+
+ 61     >>  438 LOAD_GLOBAL             17 (NULL + any)
+            448 LOAD_CONST              15 (<code object <genexpr> at 0x000001FDA1F5D470, file "unipus_helper\record_skip.py", line 61>)
+            450 MAKE_FUNCTION            0
+
+ 64         452 LOAD_FAST                2 (items)
+            454 GET_ITER
+
+ 61         456 CALL                     0
+            464 CALL                     1
+            472 UNARY_NOT
+            474 RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001FDA1EB5680, file "unipus_helper\record_skip.py", line 55>:
+ 55           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                61 (to 134)
+             12 STORE_FAST               1 (item)
+             14 LOAD_GLOBAL              1 (NULL + bool)
+             24 LOAD_GLOBAL              3 (NULL + str)
+             34 LOAD_FAST                1 (item)
+             36 COPY                     1
+             38 POP_JUMP_IF_TRUE         2 (to 44)
+             40 POP_TOP
+             42 BUILD_MAP                0
+        >>   44 LOAD_ATTR                5 (NULL|self + get)
+             64 LOAD_CONST               0 ('url')
+             66 CALL                     1
+             74 COPY                     1
+             76 POP_JUMP_IF_TRUE         2 (to 82)
+             78 POP_TOP
+             80 LOAD_CONST               1 ('')
+        >>   82 CALL                     1
+             90 LOAD_ATTR                7 (NULL|self + strip)
+            110 CALL                     0
+            118 CALL                     1
+            126 YIELD_VALUE              1
+            128 RESUME                   1
+            130 POP_TOP
+            132 JUMP_BACKWARD           63 (to 8)
+        >>  134 END_FOR
+            136 RETURN_CONST             2 (None)
+        >>  138 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            140 RERAISE                  1
+ExceptionTable:
+  4 to 136 -> 138 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x000001FDA1F5D470, file "unipus_helper\record_skip.py", line 61>:
+ 61           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+
+ 64     >>    8 FOR_ITER               104 (to 220)
+             12 STORE_FAST               1 (item)
+
+ 62          14 LOAD_GLOBAL              1 (NULL + str)
+             24 LOAD_FAST                1 (item)
+             26 COPY                     1
+             28 POP_JUMP_IF_TRUE         2 (to 34)
+             30 POP_TOP
+             32 BUILD_MAP                0
+        >>   34 LOAD_ATTR                3 (NULL|self + get)
+             54 LOAD_CONST               0 ('url')
+             56 CALL                     1
+             64 COPY                     1
+             66 POP_JUMP_IF_TRUE         2 (to 72)
+             68 POP_TOP
+             70 LOAD_CONST               1 ('')
+        >>   72 CALL                     1
+             80 LOAD_ATTR                5 (NULL|self + strip)
+            100 CALL                     0
+            108 UNARY_NOT
+            110 COPY                     1
+            112 POP_JUMP_IF_FALSE       49 (to 212)
+            114 POP_TOP
+
+ 63         116 LOAD_GLOBAL              1 (NULL + str)
+            126 LOAD_FAST                1 (item)
+            128 COPY                     1
+            130 POP_JUMP_IF_TRUE         2 (to 136)
+            132 POP_TOP
+            134 BUILD_MAP                0
+        >>  136 LOAD_ATTR                3 (NULL|self + get)
+            156 LOAD_CONST               2 ('text')
+            158 CALL                     1
+            166 COPY                     1
+            168 POP_JUMP_IF_TRUE         2 (to 174)
+            170 POP_TOP
+            172 LOAD_CONST               1 ('')
+        >>  174 CALL                     1
+            182 LOAD_ATTR                5 (NULL|self + strip)
+            202 CALL                     0
+            210 UNARY_NOT
+
+ 62     >>  212 YIELD_VALUE              1
+            214 RESUME                   1
+            216 POP_TOP
+            218 JUMP_BACKWARD          106 (to 8)
+
+ 64     >>  220 END_FOR
+            222 RETURN_CONST             3 (None)
+        >>  224 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            226 RERAISE                  1
+ExceptionTable:
+  4 to 222 -> 224 [0] lasti
+
+Disassembly of <code object should_skip_record_question at 0x000001FDA1EE4FF0, file "unipus_helper\record_skip.py", line 68>:
+ 68           0 RESUME                   0
+
+ 69           2 LOAD_GLOBAL              1 (NULL + normalize_skip_record_mode)
+             12 LOAD_FAST                1 (mode)
+             14 CALL                     1
+             22 STORE_FAST               2 (normalized)
+
+ 70          24 LOAD_FAST                2 (normalized)
+             26 LOAD_CONST               1 ('off')
+             28 COMPARE_OP              40 (==)
+             32 POP_JUMP_IF_TRUE        11 (to 56)
+             34 LOAD_GLOBAL              3 (NULL + is_record_question)
+             44 LOAD_FAST                0 (question)
+             46 CALL                     1
+             54 POP_JUMP_IF_TRUE         1 (to 58)
+
+ 71     >>   56 RETURN_CONST             2 (False)
+
+ 72     >>   58 LOAD_FAST                2 (normalized)
+             60 LOAD_CONST               3 ('all')
+             62 COMPARE_OP              40 (==)
+             66 POP_JUMP_IF_FALSE        1 (to 70)
+
+ 73          68 RETURN_CONST             4 (True)
+
+ 74     >>   70 LOAD_GLOBAL              5 (NULL + is_follow_aloud_question)
+             80 LOAD_FAST                0 (question)
+             82 CALL                     1
+             90 RETURN_VALUE
+
+Disassembly of <code object should_skip_publish_group_fast at 0x000001FDA1F4DA50, file "unipus_helper\record_skip.py", line 77>:
+ 77           0 RESUME                   0
+
+ 78           2 LOAD_GLOBAL              1 (NULL + normalize_skip_record_mode)
+             12 LOAD_FAST                1 (mode)
+             14 CALL                     1
+             22 STORE_FAST               2 (normalized)
+
+ 79          24 LOAD_FAST                2 (normalized)
+             26 LOAD_CONST               1 ('off')
+             28 COMPARE_OP              40 (==)
+             32 POP_JUMP_IF_FALSE        1 (to 36)
+
+ 80          34 RETURN_CONST             2 (False)
+
+ 81     >>   36 LOAD_FAST                2 (normalized)
+             38 LOAD_CONST               3 ('all')
+             40 COMPARE_OP              40 (==)
+             44 POP_JUMP_IF_FALSE        1 (to 48)
+
+ 82          46 RETURN_CONST             4 (True)
+
+ 83     >>   48 LOAD_FAST                0 (group_type)
+             50 COPY                     1
+             52 POP_JUMP_IF_TRUE         2 (to 58)
+             54 POP_TOP
+             56 LOAD_CONST               5 ('')
+        >>   58 LOAD_ATTR                3 (NULL|self + strip)
+             78 CALL                     0
+             86 LOAD_CONST               6 ('vocabulary_group')
+             88 COMPARE_OP              40 (==)
+             92 POP_JUMP_IF_FALSE        1 (to 96)
+
+ 84          94 RETURN_CONST             4 (True)
+
+ 85     >>   96 RETURN_CONST             0 (None)
+
+==========================================================================================
+FUNC record_skip.normalize_skip_record_mode args=('raw',)
+  S: 'off'
+  S: 'all'
+  S: 'skip_record_mode 必须是 off、follow_aloud 或 all'
+  NAMES: isinstance, bool, str, strip, lower, SKIP_RECORD_MODES, ValueError
+ 14           0 RESUME                   0
+
+ 15           2 LOAD_FAST                0 (raw)
+              4 POP_JUMP_IF_NOT_NONE     1 (to 8)
+
+ 16           6 RETURN_CONST             1 ('off')
+
+ 17     >>    8 LOAD_GLOBAL              1 (NULL + isinstance)
+             18 LOAD_FAST                0 (raw)
+             20 LOAD_GLOBAL              2 (bool)
+             30 CALL                     2
+             38 POP_JUMP_IF_FALSE        6 (to 52)
+
+ 18          40 LOAD_FAST                0 (raw)
+             42 POP_JUMP_IF_FALSE        2 (to 48)
+             44 LOAD_CONST               2 ('all')
+             46 RETURN_VALUE
+        >>   48 LOAD_CONST               1 ('off')
+             50 RETURN_VALUE
+
+ 19     >>   52 LOAD_GLOBAL              5 (NULL + str)
+             62 LOAD_FAST                0 (raw)
+             64 CALL                     1
+             72 LOAD_ATTR                7 (NULL|self + strip)
+             92 CALL                     0
+            100 LOAD_ATTR                9 (NULL|self + lower)
+            120 CALL                     0
+            128 STORE_FAST               1 (value)
+
+ 20         130 LOAD_FAST                1 (value)
+            132 POP_JUMP_IF_TRUE         1 (to 136)
+
+ 21         134 RETURN_CONST             1 ('off')
+
+ 22     >>  136 LOAD_FAST                1 (value)
+            138 LOAD_GLOBAL             10 (SKIP_RECORD_MODES)
+            148 CONTAINS_OP              0
+            150 POP_JUMP_IF_FALSE        2 (to 156)
+
+ 23         152 LOAD_FAST                1 (value)
+            154 RETURN_VALUE
+
+ 24     >>  156 LOAD_GLOBAL             13 (NULL + ValueError)
+            166 LOAD_CONST               3 ('skip_record_mode 必须是 off、follow_aloud 或 all')
+            168 CALL                     1
+            176 RAISE_VARARGS            1
+
+==========================================================================================
+FUNC record_skip._q_type_name args=('question',)
+  S: 'q_type'
+  S: 'name'
+  NAMES: getattr
+ 27           0 RESUME                   0
+
+ 28           2 LOAD_GLOBAL              1 (NULL + getattr)
+             12 LOAD_FAST                0 (question)
+             14 LOAD_CONST               1 ('q_type')
+             16 LOAD_CONST               0 (None)
+             18 CALL                     3
+             26 STORE_FAST               1 (q_type)
+
+ 29          28 LOAD_FAST                1 (q_type)
+             30 POP_JUMP_IF_NONE        13 (to 58)
+             32 LOAD_GLOBAL              1 (NULL + getattr)
+             42 LOAD_FAST                1 (q_type)
+             44 LOAD_CONST               2 ('name')
+             46 LOAD_CONST               3 ('')
+             48 CALL                     3
+             56 RETURN_VALUE
+        >>   58 LOAD_CONST               3 ('')
+             60 RETURN_VALUE
+
+==========================================================================================
+FUNC record_skip.is_record_question args=('question',)
+  NAMES: _q_type_name
+ 32           0 RESUME                   0
+
+ 33           2 LOAD_GLOBAL              1 (NULL + _q_type_name)
+             12 LOAD_FAST                0 (question)
+             14 CALL                     1
+             22 LOAD_CONST               1 (('RECORD', 'ORAL_ALOUD'))
+             24 CONTAINS_OP              0
+             26 RETURN_VALUE
+
+==========================================================================================
+FUNC record_skip.is_follow_aloud_question args=('question',)
+  S: 'ORAL_ALOUD'
+  S: 'RECORD'
+  S: 'record_items'
+  V: 0
+  S: 'vocab'
+  S: 'role_play'
+  S: 'group_type'
+  S: 'vocabulary_group'
+  S: 'oral_personal_state_group'
+  S: 'needs_speech_script'
+  NAMES: _q_type_name, list, getattr, isinstance, dict, get, str, strip, any, bool
+ 36           0 RESUME                   0
+
+ 37           2 LOAD_GLOBAL              1 (NULL + _q_type_name)
+             12 LOAD_FAST                0 (question)
+             14 CALL                     1
+             22 STORE_FAST               1 (q_name)
+
+ 38          24 LOAD_FAST                1 (q_name)
+             26 LOAD_CONST               1 ('ORAL_ALOUD')
+             28 COMPARE_OP              40 (==)
+             32 POP_JUMP_IF_FALSE        1 (to 36)
+
+ 39          34 RETURN_CONST             2 (True)
+
+ 40     >>   36 LOAD_FAST                1 (q_name)
+             38 LOAD_CONST               3 ('RECORD')
+             40 COMPARE_OP              55 (!=)
+             44 POP_JUMP_IF_FALSE        1 (to 48)
+
+ 41          46 RETURN_CONST             4 (False)
+
+ 43     >>   48 LOAD_GLOBAL              3 (NULL + list)
+             58 LOAD_GLOBAL              5 (NULL + getattr)
+             68 LOAD_FAST                0 (question)
+             70 LOAD_CONST               5 ('record_items')
+             72 LOAD_CONST               0 (None)
+             74 CALL                     3
+             82 COPY                     1
+             84 POP_JUMP_IF_TRUE         2 (to 90)
+             86 POP_TOP
+             88 BUILD_LIST               0
+        >>   90 CALL                     1
+             98 STORE_FAST               2 (items)
+
+ 44         100 LOAD_FAST                2 (items)
+            102 POP_JUMP_IF_TRUE         1 (to 106)
+
+ 45         104 RETURN_CONST             4 (False)
+
+ 47     >>  106 LOAD_GLOBAL              7 (NULL + isinstance)
+            116 LOAD_FAST                2 (items)
+            118 LOAD_CONST               6 (0)
+            120 BINARY_SUBSCR
+            124 LOAD_GLOBAL              8 (dict)
+            134 CALL                     2
+            142 POP_JUMP_IF_FALSE        5 (to 154)
+            144 LOAD_FAST                2 (items)
+            146 LOAD_CONST               6 (0)
+            148 BINARY_SUBSCR
+            152 JUMP_FORWARD             1 (to 156)
+        >>  154 BUILD_MAP                0
+        >>  156 STORE_FAST               3 (first)
+
+ 48         158 LOAD_FAST                3 (first)
+            160 LOAD_ATTR               11 (NULL|self + get)
+            180 LOAD_CONST               7 ('vocab')
+            182 CALL                     1
+            190 POP_JUMP_IF_TRUE        17 (to 226)
+            192 LOAD_FAST                3 (first)
+            194 LOAD_ATTR               11 (NULL|self + get)
+            214 LOAD_CONST               8 ('role_play')
+            216 CALL                     1
+            224 POP_JUMP_IF_FALSE        1 (to 228)
+
+ 49     >>  226 RETURN_CONST             2 (True)
+
+ 51     >>  228 LOAD_GLOBAL             13 (NULL + str)
+            238 LOAD_FAST                3 (first)
+            240 LOAD_ATTR               11 (NULL|self + get)
+            260 LOAD_CONST               9 ('group_type')
+            262 CALL                     1
+            270 COPY                     1
+            272 POP_JUMP_IF_TRUE         2 (to 278)
+            274 POP_TOP
+            276 LOAD_CONST              10 ('')
+        >>  278 CALL                     1
+            286 LOAD_ATTR               15 (NULL|self + strip)
+            306 CALL                     0
+            314 STORE_FAST               4 (group_type)
+
+ 52         316 LOAD_FAST                4 (group_type)
+            318 LOAD_CONST              11 ('vocabulary_group')
+            320 COMPARE_OP              40 (==)
+            324 POP_JUMP_IF_FALSE        1 (to 328)
+
+ 53         326 RETURN_CONST             2 (True)
+
+ 54     >>  328 LOAD_FAST                4 (group_type)
+            330 LOAD_CONST              12 ('oral_personal_state_group')
+            332 COMPARE_OP              40 (==)
+            336 POP_JUMP_IF_FALSE       18 (to 374)
+
+ 55         338 LOAD_GLOBAL             17 (NULL + any)
+            348 LOAD_CONST              13 (<code object <genexpr> at 0x000001FDA1EB5680, file "unipus_helper\record_skip.py", line 55>)
+            350 MAKE_FUNCTION            0
+            352 LOAD_FAST                2 (items)
+            354 GET_ITER
+            356 CALL                     0
+            364 CALL                     1
+            372 RETURN_VALUE
+
+ 57     >>  374 LOAD_GLOBAL              5 (NULL + getattr)
+            384 LOAD_FAST                0 (question)
+            386 LOAD_CONST              14 ('needs_speech_script')
+            388 LOAD_CONST               0 (None)
+            390 CALL                     3
+            398 STORE_FAST               5 (needs_script)
+
+ 58         400 LOAD_GLOBAL              7 (NULL + isinstance)
+            410 LOAD_FAST                5 (needs_script)
+            412 LOAD_GLOBAL             18 (bool)
+            422 CALL                     2
+            430 POP_JUMP_IF_FALSE        3 (to 438)
+
+ 59         432 LOAD_FAST                5 (needs_script)
+            434 UNARY_NOT
+            436 RETURN_VALUE
+
+ 61     >>  438 LOAD_GLOBAL             17 (NULL + any)
+            448 LOAD_CONST              15 (<code object <genexpr> at 0x000001FDA1F5D470, file "unipus_helper\record_skip.py", line 61>)
+            450 MAKE_FUNCTION            0
+
+ 64         452 LOAD_FAST                2 (items)
+            454 GET_ITER
+
+ 61         456 CALL                     0
+            464 CALL                     1
+            472 UNARY_NOT
+            474 RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001FDA1EB5680, file "unipus_helper\record_skip.py", line 55>:
+ 55           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                61 (to 134)
+             12 STORE_FAST               1 (item)
+             14 LOAD_GLOBAL              1 (NULL + bool)
+             24 LOAD_GLOBAL              3 (NULL + str)
+             34 LOAD_FAST                1 (item)
+             36 COPY                     1
+             38 POP_JUMP_IF_TRUE         2 (to 44)
+             40 POP_TOP
+             42 BUILD_MAP                0
+        >>   44 LOAD_ATTR                5 (NULL|self + get)
+             64 LOAD_CONST               0 ('url')
+             66 CALL                     1
+             74 COPY                     1
+             76 POP_JUMP_IF_TRUE         2 (to 82)
+             78 POP_TOP
+             80 LOAD_CONST               1 ('')
+        >>   82 CALL                     1
+             90 LOAD_ATTR                7 (NULL|self + strip)
+            110 CALL                     0
+            118 CALL                     1
+            126 YIELD_VALUE              1
+            128 RESUME                   1
+            130 POP_TOP
+            132 JUMP_BACKWARD           63 (to 8)
+        >>  134 END_FOR
+            136 RETURN_CONST             2 (None)
+        >>  138 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            140 RERAISE                  1
+ExceptionTable:
+  4 to 136 -> 138 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x000001FDA1F5D470, file "unipus_helper\record_skip.py", line 61>:
+ 61           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+
+ 64     >>    8 FOR_ITER               104 (to 220)
+             12 STORE_FAST               1 (item)
+
+ 62          14 LOAD_GLOBAL              1 (NULL + str)
+             24 LOAD_FAST                1 (item)
+             26 COPY                     1
+             28 POP_JUMP_IF_TRUE         2 (to 34)
+             30 POP_TOP
+             32 BUILD_MAP                0
+        >>   34 LOAD_ATTR                3 (NULL|self + get)
+             54 LOAD_CONST               0 ('url')
+             56 CALL                     1
+             64 COPY                     1
+             66 POP_JUMP_IF_TRUE         2 (to 72)
+             68 POP_TOP
+             70 LOAD_CONST               1 ('')
+        >>   72 CALL                     1
+             80 LOAD_ATTR                5 (NULL|self + strip)
+            100 CALL                     0
+            108 UNARY_NOT
+            110 COPY                     1
+            112 POP_JUMP_IF_FALSE       49 (to 212)
+            114 POP_TOP
+
+ 63         116 LOAD_GLOBAL              1 (NULL + str)
+            126 LOAD_FAST                1 (item)
+            128 COPY                     1
+            130 POP_JUMP_IF_TRUE         2 (to 136)
+            132 POP_TOP
+            134 BUILD_MAP                0
+        >>  136 LOAD_ATTR                3 (NULL|self + get)
+            156 LOAD_CONST               2 ('text')
+            158 CALL                     1
+            166 COPY                     1
+            168 POP_JUMP_IF_TRUE         2 (to 174)
+            170 POP_TOP
+            172 LOAD_CONST               1 ('')
+        >>  174 CALL                     1
+            182 LOAD_ATTR                5 (NULL|self + strip)
+            202 CALL                     0
+            210 UNARY_NOT
+
+ 62     >>  212 YIELD_VALUE              1
+            214 RESUME                   1
+            216 POP_TOP
+            218 JUMP_BACKWARD          106 (to 8)
+
+ 64     >>  220 END_FOR
+            222 RETURN_CONST             3 (None)
+        >>  224 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            226 RERAISE                  1
+ExceptionTable:
+  4 to 222 -> 224 [0] lasti
+
+==========================================================================================
+FUNC record_skip.is_follow_aloud_question.<genexpr> args=('.0',)
+  S: 'url'
+  NAMES: bool, str, get, strip
+ 55           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                61 (to 134)
+             12 STORE_FAST               1 (item)
+             14 LOAD_GLOBAL              1 (NULL + bool)
+             24 LOAD_GLOBAL              3 (NULL + str)
+             34 LOAD_FAST                1 (item)
+             36 COPY                     1
+             38 POP_JUMP_IF_TRUE         2 (to 44)
+             40 POP_TOP
+             42 BUILD_MAP                0
+        >>   44 LOAD_ATTR                5 (NULL|self + get)
+             64 LOAD_CONST               0 ('url')
+             66 CALL                     1
+             74 COPY                     1
+             76 POP_JUMP_IF_TRUE         2 (to 82)
+             78 POP_TOP
+             80 LOAD_CONST               1 ('')
+        >>   82 CALL                     1
+             90 LOAD_ATTR                7 (NULL|self + strip)
+            110 CALL                     0
+            118 CALL                     1
+            126 YIELD_VALUE              1
+            128 RESUME                   1
+            130 POP_TOP
+            132 JUMP_BACKWARD           63 (to 8)
+        >>  134 END_FOR
+            136 RETURN_CONST             2 (None)
+        >>  138 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            140 RERAISE                  1
+ExceptionTable:
+  4 to 136 -> 138 [0] lasti
+
+==========================================================================================
+FUNC record_skip.is_follow_aloud_question.<genexpr> args=('.0',)
+  S: 'url'
+  S: 'text'
+  NAMES: str, get, strip
+ 61           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+
+ 64     >>    8 FOR_ITER               104 (to 220)
+             12 STORE_FAST               1 (item)
+
+ 62          14 LOAD_GLOBAL              1 (NULL + str)
+             24 LOAD_FAST                1 (item)
+             26 COPY                     1
+             28 POP_JUMP_IF_TRUE         2 (to 34)
+             30 POP_TOP
+             32 BUILD_MAP                0
+        >>   34 LOAD_ATTR                3 (NULL|self + get)
+             54 LOAD_CONST               0 ('url')
+             56 CALL                     1
+             64 COPY                     1
+             66 POP_JUMP_IF_TRUE         2 (to 72)
+             68 POP_TOP
+             70 LOAD_CONST               1 ('')
+        >>   72 CALL                     1
+             80 LOAD_ATTR                5 (NULL|self + strip)
+            100 CALL                     0
+            108 UNARY_NOT
+            110 COPY                     1
+            112 POP_JUMP_IF_FALSE       49 (to 212)
+            114 POP_TOP
+
+ 63         116 LOAD_GLOBAL              1 (NULL + str)
+            126 LOAD_FAST                1 (item)
+            128 COPY                     1
+            130 POP_JUMP_IF_TRUE         2 (to 136)
+            132 POP_TOP
+            134 BUILD_MAP                0
+        >>  136 LOAD_ATTR                3 (NULL|self + get)
+            156 LOAD_CONST               2 ('text')
+            158 CALL                     1
+            166 COPY                     1
+            168 POP_JUMP_IF_TRUE         2 (to 174)
+            170 POP_TOP
+            172 LOAD_CONST               1 ('')
+        >>  174 CALL                     1
+            182 LOAD_ATTR                5 (NULL|self + strip)
+            202 CALL                     0
+            210 UNARY_NOT
+
+ 62     >>  212 YIELD_VALUE              1
+            214 RESUME                   1
+            216 POP_TOP
+            218 JUMP_BACKWARD          106 (to 8)
+
+ 64     >>  220 END_FOR
+            222 RETURN_CONST             3 (None)
+        >>  224 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            226 RERAISE                  1
+ExceptionTable:
+  4 to 222 -> 224 [0] lasti
+
+==========================================================================================
+FUNC record_skip.should_skip_record_question args=('question', 'mode')
+  S: 'off'
+  S: 'all'
+  NAMES: normalize_skip_record_mode, is_record_question, is_follow_aloud_question
+ 68           0 RESUME                   0
+
+ 69           2 LOAD_GLOBAL              1 (NULL + normalize_skip_record_mode)
+             12 LOAD_FAST                1 (mode)
+             14 CALL                     1
+             22 STORE_FAST               2 (normalized)
+
+ 70          24 LOAD_FAST                2 (normalized)
+             26 LOAD_CONST               1 ('off')
+             28 COMPARE_OP              40 (==)
+             32 POP_JUMP_IF_TRUE        11 (to 56)
+             34 LOAD_GLOBAL              3 (NULL + is_record_question)
+             44 LOAD_FAST                0 (question)
+             46 CALL                     1
+             54 POP_JUMP_IF_TRUE         1 (to 58)
+
+ 71     >>   56 RETURN_CONST             2 (False)
+
+ 72     >>   58 LOAD_FAST                2 (normalized)
+             60 LOAD_CONST               3 ('all')
+             62 COMPARE_OP              40 (==)
+             66 POP_JUMP_IF_FALSE        1 (to 70)
+
+ 73          68 RETURN_CONST             4 (True)
+
+ 74     >>   70 LOAD_GLOBAL              5 (NULL + is_follow_aloud_question)
+             80 LOAD_FAST                0 (question)
+             82 CALL                     1
+             90 RETURN_VALUE
+
+==========================================================================================
+FUNC record_skip.should_skip_publish_group_fast args=('group_type', 'mode')
+  S: 'off'
+  S: 'all'
+  S: 'vocabulary_group'
+  NAMES: normalize_skip_record_mode, strip
+ 77           0 RESUME                   0
+
+ 78           2 LOAD_GLOBAL              1 (NULL + normalize_skip_record_mode)
+             12 LOAD_FAST                1 (mode)
+             14 CALL                     1
+             22 STORE_FAST               2 (normalized)
+
+ 79          24 LOAD_FAST                2 (normalized)
+             26 LOAD_CONST               1 ('off')
+             28 COMPARE_OP              40 (==)
+             32 POP_JUMP_IF_FALSE        1 (to 36)
+
+ 80          34 RETURN_CONST             2 (False)
+
+ 81     >>   36 LOAD_FAST                2 (normalized)
+             38 LOAD_CONST               3 ('all')
+             40 COMPARE_OP              40 (==)
+             44 POP_JUMP_IF_FALSE        1 (to 48)
+
+ 82          46 RETURN_CONST             4 (True)
+
+ 83     >>   48 LOAD_FAST                0 (group_type)
+             50 COPY                     1
+             52 POP_JUMP_IF_TRUE         2 (to 58)
+             54 POP_TOP
+             56 LOAD_CONST               5 ('')
+        >>   58 LOAD_ATTR                3 (NULL|self + strip)
+             78 CALL                     0
+             86 LOAD_CONST               6 ('vocabulary_group')
+             88 COMPARE_OP              40 (==)
+             92 POP_JUMP_IF_FALSE        1 (to 96)
+
+ 84          94 RETURN_CONST             4 (True)
+
+ 85     >>   96 RETURN_CONST             0 (None)
