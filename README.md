@@ -13,8 +13,10 @@ U 校园助手在上游 UnipusAI-Helper 的基础上重写算法层：把散在�
 **要点**
 
 - 窗口先出、浏览器后台连：连不上也不影响界面（实测 1.6–2.1 秒出窗）
+- 界面改版：左侧边栏三页（课程任务 / 运行日志 / 关于），`Ctrl+1..4` 切页，关于页带项目地址卡
+- 两条环境坑已修：不再默认把 `SE_CACHE_PATH` 锁进程序目录（实测会让 Edge 报 `cannot create default profile directory`）；Git-Bash 的 `/tmp` 不再当浏览器 profile 目录
 - 协议层闸门：占位符不再当锁，先把平台进度读上来再开工（修 0/169）
-- 算法层 16 模块约 7300 行、362 条单测全绿，另含协议客户端与提交节流；缺席即退回上游逻辑
+- 算法层 18 模块、436 条单测全绿，另含协议客户端、提交节流、完成度估算、视频打点与录音链；缺席即退回上游逻辑
 - 内置 Python 运行时，Windows x64 解压即用，不用另装环境
 - AI 接口留空也能跑：客观题走官方答案，主观题跳过不硬凑
 - AES-128-ECB 用纯标准库实现，FIPS-197 向量对照通过
@@ -103,10 +105,10 @@ U 校园助手在上游 UnipusAI-Helper 的基础上重写算法层：把散在�
 本仓库自带可运行成品：
 
 ```
-https://github.com/XxxGBRCxxX/unipus-helper/raw/main/dist/UnipusAI-Helper-3.9.22-algo-win64.zip
+https://github.com/XxxGBRCxxX/unipus-helper/raw/main/dist/UnipusAI-Helper-3.9.23-algo-win64.zip
 ```
 
-[点此直接下载](https://github.com/XxxGBRCxxX/unipus-helper/raw/main/dist/UnipusAI-Helper-3.9.22-algo-win64.zip)（103,414,103 字节 / 98.6 MB）—— 也可以到仓库 dist/ 目录自己取。
+[点此直接下载](https://github.com/XxxGBRCxxX/unipus-helper/raw/main/dist/UnipusAI-Helper-3.9.23-algo-win64.zip)（103,226,942 字节 / 98.4 MB）—— 也可以到仓库 dist/ 目录自己取。
 
 ```
 SHA256  a1acfa7593e6aa589d69b3b72c0a72f00a77996fde0dd75370f739adb7b745ce
