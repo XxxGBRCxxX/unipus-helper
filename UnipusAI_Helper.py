@@ -93,6 +93,7 @@ from unipus_helper.answer_api import OfficialAnswerProvider
 from unipus_helper.audio_recognizer import AudioTranscriber
 from unipus_helper.browser import DEFAULT_BROWSER, driver_api, get_spec, normalize_browser, quit_driver
 from unipus_helper import browser_mode
+from unipus_helper import cookie_guard
 from unipus_helper.environment_checker import EnvironmentChecker
 from unipus_helper.course_catalog import (describe_directory_page_state,
                                       is_locked_placeholder, is_placeholder_status,
@@ -18133,6 +18134,10 @@ class UCampusBot:
         if not isinstance(rows, list) or not rows:
             print(" cookie 文件里没有内容，跳过")
             return 0
+        state = cookie_guard.expiry_of(rows)
+        print(" cookie 状态：" + cookie_guard.describe(state))
+        if cookie_guard.needs_attention(state) and str(state.get('level')) == cookie_guard.LEVEL_EXPIRED:
+            raise RuntimeError(cookie_guard.describe(state) + "；请重新跑 scripts/export_cookies.py ，或改用 UNIPUS_PROFILE_DIR 复用已登录档案")
         try:
             driver.get('https://ucloud.unipus.cn/')
         except Exception:

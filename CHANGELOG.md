@@ -2,6 +2,16 @@
 
 ## 未发布
 
+### cookie 健康检查（登录态过期先说人话）
+
+- 新增 `unipus_helper/cookie_guard.py`（纯函数 + 17 条单测）：读 JWT 的 `exp`（不验签）
+  给出 `ok / expiring（≤30 分钟）/ expired / unknown` 四档；读不出来就是 `unknown`，
+  不拿 0 冒充剩余时间。
+- `_inject_cookies` 注入前先算一次：日志打「cookie 状态：登录态正常，还剩 N 分钟」；
+  已过期直接抛一句可执行的话（重跑 `scripts/export_cookies.py` 或改用档案复用），
+  不再让用户在「正在打开 U校园 主页」上等 25 秒。
+
+
 ### 运行模式：无头启动 / 档案复用 / cookie 导入
 
 - 新增 `unipus_helper/browser_mode.py`（纯函数 + 10 条单测）：`windowed` / `headless`
