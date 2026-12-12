@@ -1,5 +1,4 @@
 from pathlib import Path
-import os
 import sys
 
 PACKAGE_ROOT = Path(__file__).resolve().parent
@@ -11,6 +10,7 @@ QML_DIR = PACKAGE_ROOT / "qml"
 def is_native_windows_path(value: str) -> bool:
     """判断一个路径字符串能不能直接交给 Windows 原生程序用。
 
+    纯字符串判定，不看运行平台：换到 Linux 上跑测试时不能因为 ``os.name`` 就默认放行。
     Git-Bash / MSYS 会把 TEMP 设成 ``/tmp`` 这类 POSIX 写法：Python 的 open()
     能落到 ``C:\\tmp``，但 chromedriver 把它原样传给 msedge 的
     ``--user-data-dir``，Edge 建不出 profile 目录（session not created）。
@@ -18,14 +18,10 @@ def is_native_windows_path(value: str) -> bool:
     text = str(value or "").strip()
     if not text:
         return False
-    if os.name != "nt":
-        return True
     if text.startswith("\\\\"):
         return True
-    if len(text) > 1 and text[1] == ":":
-        return text[0].isalpha()
-    if text.startswith("\\"):
-        return False
+    if len(text) > 1 and text[1] == ":" and text[0].isalpha():
+        return True
     return False
 
 

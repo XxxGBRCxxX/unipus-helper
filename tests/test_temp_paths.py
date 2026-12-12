@@ -32,9 +32,14 @@ class NativePathTests(unittest.TestCase):
             for value in ("", "   ", None, "tmp", "1:/x", r"\Windows\temp"):
                 self.assertFalse(is_native_windows_path(value), value)
 
-    def test_posix_platform_accepts_anything(self):
-        with mock.patch.object(os, "name", "posix"):
-            self.assertTrue(is_native_windows_path("/tmp"))
+    def test_platform_does_not_change_the_verdict(self):
+        # 这条原来断言「POSIX 平台一律放行」，CI（ubuntu + Python 3.13）就红在这里：
+        # 判定只看字符串，不看 os.name。
+        for name in ("nt", "posix"):
+            with mock.patch.object(os, "name", name):
+                self.assertTrue(is_native_windows_path("C:/Temp"), name)
+                self.assertFalse(is_native_windows_path("/tmp"), name)
+                self.assertFalse(is_native_windows_path("/c/Temp"), name)
 
     def test_msys_drive_form_converts(self):
         self.assertEqual(msys_to_windows("/c/Users/x"), "C:/Users/x")
