@@ -1066,6 +1066,10 @@ class NativeModernGUI(WorkbenchController):
                 schedule(1000, capture)
             if close_after:
                 schedule(close_after, app.quit)
+            arm = getattr(self, "_arm_auto_on_loop", None)
+            if callable(arm):
+                # 自动流程要等事件循环起来才能建 QTimer（线程里没有事件分发器）。
+                schedule(1500, arm)
             result = app.exec()
         finally:
             pulse.stop()

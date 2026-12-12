@@ -2,6 +2,15 @@
 
 ## 未发布
 
+### 新增
+
+- **无人值守**：`--auto=scan|scan_unit|run|quick|all`、`--auto-url=`、`--auto-exit`，也认 `UNIPUS_AUTO` / `UNIPUS_AUTO_URL`；界面就绪且空闲才动手，状态机 45 分钟封顶，出错只记一条日志（不会每 1.5 秒刷 traceback）。
+- **无头与登录复用**：`automation_mode`（或 `UNIPUS_HEADLESS=1`）用 `--headless=new` 起浏览器，`UNIPUS_PROFILE_DIR` 固定用户目录；`scripts/export_cookies.py` 从运行中的应用导出登录 cookie，`UNIPUS_COOKIES_FILE` 启动时注入（先 CDP `Network.setCookie`，失败再退回 Selenium `add_cookie`）。
+
+### 修复
+
+- `is_native_windows_path` 不再看运行平台，只在 `\\server\share` 与 `X:` 上放行；`/c/Temp`、`/tmp` 一律按 MSYS 路径转换。
+- 打包脚本不再钉死 `SE_CACHE_PATH`（它会让 msedgedriver 报 `cannot create default profile directory`），默认交给 Selenium Manager，驱动目录只保留 `153/158` 两代。
 ### 修 CI（Linux 上被误判的「原生路径」）
 
 - `unipus_helper/paths.py` 的 `is_native_windows_path` 原先有 `if os.name != "nt": return True`

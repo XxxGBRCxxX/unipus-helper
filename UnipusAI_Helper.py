@@ -30,6 +30,39 @@ from unipus_helper.paths import PROJECT_ROOT, is_native_windows_path, msys_to_wi
 BASE_DIR = str(PROJECT_ROOT)
 
 
+AUTO_ACTIONS = ("scan", "scan_unit", "run", "quick", "all")
+
+
+def _auto_options(argv):
+    """解析 ``--auto`` 系列开关（无头/无人值守跑课程用）。
+
+    ``--auto=scan|scan_unit|run|quick|all``：界面就绪后自动开跑；``all`` 是
+    「先扫描、扫到任务再处理」。``--auto-url <url>``：开跑前先让课程浏览器打开
+    这个地址（单元页），否则扫描只能看到当前页面。``--auto-exit``：跑完自动退出。
+    环境变量 ``UNIPUS_AUTO`` / ``UNIPUS_AUTO_URL`` 等价，便于脚本调用。
+    """
+    options = {"action": "", "url": "", "exit": "--auto-exit" in argv}
+    env_action = (os.environ.get("UNIPUS_AUTO") or "").strip().lower()
+    if env_action in AUTO_ACTIONS:
+        options["action"] = env_action
+    options["url"] = (os.environ.get("UNIPUS_AUTO_URL") or "").strip()
+    for index, raw in enumerate(argv):
+        text = str(raw or "")
+        if text.startswith("--auto="):
+            value = text.split("=", 1)[1].strip().lower()
+            if value in AUTO_ACTIONS:
+                options["action"] = value
+        elif text == "--auto" and index + 1 < len(argv):
+            value = str(argv[index + 1] or "").strip().lower()
+            if value in AUTO_ACTIONS:
+                options["action"] = value
+        elif text.startswith("--auto-url="):
+            options["url"] = text.split("=", 1)[1].strip()
+        elif text == "--auto-url" and index + 1 < len(argv):
+            options["url"] = str(argv[index + 1] or "").strip()
+    return options
+
+
 def _native_temp_value(name: str) -> str:
     """把一个 TEMP/TMP 环境变量值翻成 Windows 原生路径，翻不动回空串。"""
     raw = os.environ.get(name, "") or ""
@@ -18222,6 +18255,115 @@ class UCampusBot:
             print(f" 启动 {self.browser.display_name} 超时（{str(exc)[:120]}），尝试兼容模式重试...")
             return self._start_browser(temp_dir, extra_args=self.COMPAT_BROWSER_ARGS)
 
+    def _arm_auto_runner(self):
+        """无人值守：界面就绪后按 ``--auto`` 自己开跑（无头模式也走这条）。
+
+        轮询 ``gui.snapshot()``：只有 ready 且不忙时才动手，避免和登录/扫描抢同一个
+        driver。``all`` = 先扫描、扫到任务再 run；单动作只跑一次；``--auto-exit`` 跑完退出。
+        """
+        from PySide6.QtCore import QTimer
+
+        action = self._auto.get("action") or ""
+        target_url = self._auto.get("url") or ""
+        auto_exit = bool(self._auto.get("exit"))
+        plan = {"phase": "start", "fired": False, "busy_seen": False, "url": target_url,
+                "started_at": time.time(), "deadline": 45 * 60}
+
+        def say(text, level="info"):
+            print(text)
+            gui_log_queue.put(text)
+            try:
+                self.gui._add_log(text, level)
+            except Exception:
+                pass
+
+        def finish(reason):
+            timer.stop()
+            try:
+                snap = self.gui.snapshot() or {}
+                progress = snap.get("progress") or {}
+                say(f"【自动】{reason}：已完成 {progress.get('completed', 0)} / "
+                    f"{progress.get('total', 0)} 项。", "success")
+            except Exception:
+                say(f"【自动】{reason}。", "success")
+            if auto_exit:
+                say("【自动】按 --auto-exit 退出程序。")
+                try:
+                    self.gui.close()
+                except Exception:
+                    self.request_shutdown()
+
+        def fire(name, label):
+            result = self.gui.start_action(name) or {}
+            if result.get("ok"):
+                plan["fired"] = True
+                say(f"【自动】已开始{label}。", "success")
+                return True
+            say(f"【自动】{label}没能开始：{result.get('error') or '未知原因'}", "warning")
+            return False
+
+        timer = QTimer()
+        timer.setInterval(1500)
+
+        def tick():
+            try:
+                _tick()
+            except Exception as exc:      # 自动流程出错不许把界面拖死
+                say(f"【自动】内部错误：{type(exc).__name__}: {str(exc)[:80]}", "error")
+                timer.stop()
+
+        def _tick():
+            if time.time() - plan["started_at"] > plan["deadline"]:
+                finish("等待超时（45 分钟）")
+                return
+            try:
+                snap = self.gui.snapshot() or {}
+            except Exception:
+                return
+            if snap.get("busy"):
+                plan["busy_seen"] = True
+                return
+            if not snap.get("ready"):
+                return
+            tasks = snap.get("tasks") or []
+            if plan["phase"] == "start":
+                if plan["url"] and getattr(self, "driver", None) is not None:
+                    try:
+                        say(f"【自动】打开目标页面 {plan['url'][:60]}")
+                        self.driver.get(plan["url"])
+                    except Exception as exc:
+                        say(f"【自动】打开页面失败：{type(exc).__name__}: {str(exc)[:60]}", "warning")
+                    plan["url"] = ""
+                    plan["phase"] = "nav-wait"
+                    return
+                name = "scan" if action == "all" else action
+                if not fire(name, "扫描课程任务" if name.startswith("scan") else "处理任务"):
+                    plan["phase"] = "done"
+                    return
+                plan["phase"] = "scanning" if action == "all" else "running"
+                return
+            if plan["phase"] == "nav-wait":
+                plan["phase"] = "start"
+                return
+            if plan["phase"] == "scanning":
+                if not tasks:
+                    finish("没有扫描到任务（课程浏览器还没打开单元页？用 --auto-url 指定）")
+                    return
+                if fire("run", "处理选中的任务"):
+                    plan["phase"] = "running"
+                else:
+                    plan["phase"] = "done"
+                return
+            if plan["phase"] == "running":
+                if plan["busy_seen"]:
+                    finish("处理结束")
+                return
+
+        timer.timeout.connect(tick)
+        self._auto_timer = timer
+        timer.start()
+        say(f"【自动】已挂上自动流程（{action}），等界面就绪后开始。")
+
     def start(self):
         solver = AISolver(self.driver, self.config) if self.driver is not None else None
 
@@ -18234,6 +18376,11 @@ class UCampusBot:
         ]
         for worker in self._background_threads:
             worker.start()
+
+        self._auto = _auto_options(sys.argv)
+        if self._auto["action"]:
+            # 交给事件循环去挂：QTimer 必须等 QGuiApplication 起来才建得出来。
+            self.gui._arm_auto_on_loop = self._arm_auto_runner
 
         try:
             self.gui.mainloop()
