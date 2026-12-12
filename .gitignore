@@ -12,6 +12,7 @@ bin/
 !dist/
 dist/*
 !dist/*.zip
+!dist/version.txt
 !dist/*.apk
 !dist/*.exe
 !dist/*.7z
