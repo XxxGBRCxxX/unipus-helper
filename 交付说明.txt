@@ -3,9 +3,9 @@
 
 1) UnipusAI-Helper-3.9.23-algo-win64.zip
    可直接分享的运行包（免安装，解压即用）
-   字节：103,202,090（98.4 MB）／条目 2,287
-   SHA256：84F33CD7A0A7F53F74F7F294B542CFDBDF414831A8EE344D74AB520A226C141F
-   内含：UnipusAI-Helper/（主程序 16,294,034 字节 + _internal + 算法包）
+   字节：103,134,019（98.4 MB）／条目 2,287
+   SHA256：55688367FF523C37817D47103205C88B0DA42454D1DD12012C8731577E69791C
+   内含：UnipusAI-Helper/（主程序 16,298,774 字节 + _internal + 算法包）
    验证：主程序 --selftest → 7/7（算法层生效）与 7/7（降级路径 --no-algo）；
          冻结包里实跑（控制台版）：UNIPUS_HEADLESS=1 → 日志首行「启动浏览器：Microsoft Edge
          （无头模式（不显示浏览器窗口，档案一次性））」，随后走到「主页已返回」。
@@ -18,7 +18,9 @@
       启动时 `UNIPUS_COOKIES_FILE` 注入（先 Network.setCookie，失败再 add_cookie）。
    ④ 登录失败不再静默：无头下没有登录表单 / 主页 25 秒没就绪 / 被弹回 SSO，
       三种情况各抛一句「该怎么办」；日志里能看出卡在「打开登录页」还是「打开主页」。
-   ⑤ 测试：上游 391 条（新增 test_browser_mode 10 条）。
+   ⑤ 测试：上游 408 条（新增 test_browser_mode 10 条、test_cookie_guard 17 条）。
+   ⑥ 登录态健康检查：新增 unipus_helper/cookie_guard.py，注入前读 JWT exp，
+      过期直接说「重导 cookie 或改用档案复用」，不再卡在「正在打开主页」转圈。
 
    已知限制（如实写）：无头模式**必须**带有效 cookie 或复用已登录档案——页面登录框在无头里
    不渲染；cookie 失效时前端会一直转圈重试，最坏表现是日志停在「正在打开 U校园 主页」。
