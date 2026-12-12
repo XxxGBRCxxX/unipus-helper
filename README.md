@@ -97,10 +97,10 @@ U 校园助手在上游 UnipusAI-Helper 的基础上重写算法层：把散在�
 https://github.com/XxxGBRCxxX/unipus-helper/raw/main/dist/UnipusAI-Helper-3.9.18-algo-win64.zip
 ```
 
-[点此直接下载](https://github.com/XxxGBRCxxX/unipus-helper/raw/main/dist/UnipusAI-Helper-3.9.18-algo-win64.zip)（103,300,326 字节 / 98.5 MB）—— 也可以到仓库 dist/ 目录自己取。
+[点此直接下载](https://github.com/XxxGBRCxxX/unipus-helper/raw/main/dist/UnipusAI-Helper-3.9.18-algo-win64.zip)（103,366,037 字节 / 98.6 MB）—— 也可以到仓库 dist/ 目录自己取。
 
 ```
-SHA256  ba557726fde714ce748f8b4196b177c2f7c2d981f8f45a058aafa3a9c9583246
+SHA256  e18bdfe9890f7d5c92a21f4ab24c1f9458cf8ffd4b8a38b5c4e201b351e39ac9
 ```
 
 更新于 2026-12-12（文件在仓库里最后一次变化的时间）。
@@ -162,7 +162,7 @@ python run_tests.py
 
 ## 现状与已知不足
 
-算法层与打包可用：362 条单测、7 段端到端自检与冻结包自检全绿；协议层（内容解密/答案接口/提交端点与限流码）已整理成 `docs/协议文档/13-U校园.md`。启动顺序已改成「先出界面、后连浏览器」——以前是先把 Edge 连好才建窗口，Edge 报 tab crashed 要重试、或 Selenium 要联网下 driver 时窗口就永远不出现（这就是「配置填完了主界面不出来」的真因）；现在实测窗口 1.6–2.1 秒出现，浏览器在后台连，连不上只在状态栏写「需要检查」+ 原因，点「重启浏览器」重试即可。不足是主观题仍靠跳过、听力依赖 FFmpeg；真账号跑完一个单元还没验。
+算法层与打包可用：362 条单测、7 段端到端自检与冻结包自检全绿；协议层（内容解密/答案接口/提交端点与限流码）整理成 docs/协议文档/13-U校园.md。启动顺序已改成「先出界面、后连浏览器」，实测窗口 1.6–2.1 秒出现，连不上只在状态栏写原因。不足是主观题仍靠跳过、听力依赖 FFmpeg；真账号跑完一个单元还没验。
 
 ## 交流
 
