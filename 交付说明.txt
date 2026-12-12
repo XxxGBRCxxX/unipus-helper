@@ -1,51 +1,57 @@
-交付清单（2026-12-12，第三次出包：主界面先出、浏览器后台连）
+交付清单（2026-12-12，第四次出包：协议客户端 + 提交节流接线）
 ================================================================
 
 1) UnipusAI-Helper-3.9.18-algo-win64.zip
    可直接分享的运行包（免安装，解压即用）
-   字节：103,289,824（98.5 MB）／条目 2,294／解压后 240,444,868 字节（229.3 MB）
-   SHA256：ab84491b77d9ef4ab077d94e40d1990a0c9f26f9163bd9251e60318a637f19eb
-   内含：UnipusAI-Helper/（主程序 16,219,096 字节 + _internal + 算法包 + 使用说明.txt）
-   验证：主程序 --selftest → 7/7（算法层生效）与 7/7（降级路径）；
-         带 config.json 实跑 → **主窗口 1.6～2.1 秒出现**（连点两次都是这个量级）
-         同一份配置下日志顺序：`环境检查通过` → `boot: 开始连接浏览器` →
-         `发现新版本 v3.9.23`（说明界面已经活着）→ `启动 Microsoft Edge 失败（tab crashed）
-         ，尝试兼容模式重试` → `boot: 浏览器已连接` → `登录认证来源: cookie`。
+   字节：103,366,037（98.6 MB）／条目 2,300／解压后 240,559,390 字节（229.4 MB）
+   SHA256：e18bdfe9890f7d5c92a21f4ab24c1f9458cf8ffd4b8a38b5c4e201b351e39ac9
+   内含：UnipusAI-Helper/（主程序 16,257,137 字节 + _internal + 算法包 + 使用说明.txt）
+   验证：主程序 --selftest → 7/7（算法层生效）与 7/7（降级路径 --no-algo）；
+         用真 config.json 实跑 → 窗口出现、`boot: 浏览器已连接`、`登录认证来源: cookie`
+         （Edge 在 159 上仍先报 tab crashed，兼容模式接手后连上，属预期路径）。
 
-   本版修的问题（用户第二次反馈「填写完配置后主应用不显示」）：
-   根因 = 启动顺序错了。老流程在 `UCampusBot.__init__` 里先把环境检查与
-          `_create_driver()` 做完，才去构造 `NativeModernGUI`；而 Edge 在 158 上
-          首次连接必报 `tab crashed` 要重试、Selenium Manager 还可能联网下 driver，
-          这两件事一慢/一挂，窗口就永远不出现 —— 用户侧日志正好停在
-          「环境检查通过！」（没有「启动 Microsoft Edge」、没有更新检查），进程已退出。
-   修法 = ① `__init__` 不再建浏览器（只留 driver=None / driver_error=""）；
-          ② `start()` 先构造界面，再起 `browser-boot` 线程 → 新方法 `_boot_browser()`
-             做「连浏览器 → 起 popup-watcher → 把 driver/solver 补进界面控制器 →
-             走登录流程」；
-          ③ 连不上只把状态栏置「需要检查」+ 原因（`_mark_status_needs_check`），
-             界面其余部分照常可用，点「重启浏览器」重试；
-          ④ `restart_browser()` 对 `popup_watcher is None` 容错；
-          ⑤ `__main__` 的异常分支新增 `logs\startup-error.log`（全栈落盘 + 控制台打
-             全栈），下次再出问题不用猜。
-   台架证据 = 把 `_create_driver` 换成「睡 600 秒」的函数再跑源码版，窗口照样出现
-              （`_test_gui_first.py`，窗口 pid 19860 / 标题 `UnipusAI-Helper`）。
+   本版改了什么（相对第三次出包）：
+   ① 算法层新增三个模块：protocol.py（U 校园协议客户端：现签 x-annotator-auth-token、
+      AES-128-ECB 解内容、content/answers/progress/submit 五个方法）、
+      submit_ack.py（提交回包三态判定，上一版已有）、
+      submit_pacer.py（提交节流：题型底盘 20~30s、600001→90s、600002→180s、
+      每分钟 2 次硬上限、连续 2 次限流熔断）。
+   ② 主程序接线：`AISolver._paced_submit()` 把两个提交点（self_check 与 total_questions）
+      统一过闸门；限流分支把平台码喂回节流器，成功分支记 "ok" 清计数。
+      桥 `_bridge_call("pacer_wait" / "pacer_note_sent" / "pacer_note_ack")`，
+      算法层没装时整条闸门消失、行为与上游完全一致。
+   ③ 单测 362 条（13 个文件，新增 62 条：protocol 20 + pacer 22 + ack 20），
+      上游 17 个模块 341 条全绿（含 21 条接线测试）。
+   ④ 节流器支持 `UNIPUS_PACER_DRY=1`（一律不等），只在单测与离线自检里用。
 
 2) UnipusAI-Helper-算法层源码.zip
    给要看代码 / 要接到自己 fork 上的人
-   字节：438,554（428.3 KB）／条目 39（已剔除 __pycache__）
-   SHA256：369232CAA4CA441F4CE28B7076733A8B651DDF1C351ECC5CA1A90EB02E7A123B
+   字节：529,445（517.0 KB）／条目 53（已剔除 __pycache__）
+   SHA256：16A9BBE43CF47FCC1AF1C3084DB2B99A4B2FD95928D0C3A7338F4A4F8E07F8FA
    内含：UnipusAI-Helper-算法层源码/
-           algorithm/               算法层本体（13 模块 + 303 条测试 + selftest + 4 篇文档）
-           wiring/                  4 个改好的整车文件（含本版界面优先启动）+ git 补丁
-                                    + 桥 + 打包脚本 + 21 条接线测试
+           algorithm/   算法层本体（16 模块，7,341 行；362 条测试 + selftest 7 段 + 4 篇文档）
+           wiring/      改好的整车文件（主程序 / accuracy_control / answer_api /
+                        course_catalog / algo_bridge / protocol_gate / test_task_safety）
+                        + build_exe.ps1 + 21 条接线测试 + git 补丁（相对上游，1244 行）
+           protocol/    协议文档与直提样例
+                        - U校园-全平台协议.md：十五节，含真 POST 请求体与头、内容解密、
+                          两个 WebSocket、限流码、九个开源实现差分表、15 条未验证清单
+                        - 协议层抓包与直提样例.md：四类接口、双令牌、闸门三分支
+                        - protocol_direct.py：直提样例（--dry-run 可跑，--send 真发）
+                        - capture_init.js：CDP 预注入抓包脚本（fetch + XHR 双钩子）
            使用说明-算法层.txt
-   本版 `wiring/algo-wiring.diff` 已用 `git diff` 重生成（相对上游 eb0a58c，753 行）。
 
 3) _zip_exe.py / _zip_src.py / _repack_delivery.py / _repack_src.py
-   重打 exe 分享包 / 源码包的脚本（exe 包要先把新的 dist\UnipusAI-Helper\ 复制到
-   交付\_stage\ 再跑 _zip_exe.py；`_repack_delivery.py` 一把做完「换进交付本体 +
-   重打 zip + 打印字节与 SHA」）。
+   重打 exe 分享包 / 源码包的脚本（先换 dist 再跑，_repack_*.py 一把做完并打印字节与 SHA）。
 
-   重打流程与踩过的坑见 algorithm/docs/接线指南.md「零之二、打包成 exe」。
+   重打流程与踩过的坑见 algorithm/docs/接线指南.md「零之二、打包成 exe」；
+   本轮新增的接线见同一篇「九、协议客户端 + 提交节流的接线实况」；
+   提交回执判定见「零之四」，节流取值见 docs/算法完善说明.md 第 11 节。
+
+没验到的（如实记）：
+- /course/api/v3/submit 的成功回包仍未抓到 → submit_ack 的 ok 分支只有单测；
+- 直提 newExploration/submit 回 nginx 405（浏览器里那条是另一条链路）；
+- 节流参数是保守标定（取九个实现的上界），不是真账号跑完一单元后的实测拟合。
 
 说明：这个目录只放分享产物，构建中间件（dist/、_stage/、_stage_src/）一律不进交付内容。
+      抓包样本里的 cookie 与账号信息一律不带（protocol/.cookies.json、logs/*.json 都在剔除名单里）。

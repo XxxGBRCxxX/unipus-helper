@@ -19,6 +19,9 @@
     listening        听力转写对齐（锚定、排序重排、词形候选）
     pipeline         决策编排（来源优先级 + 预算 + 正确率前置参与）
     adapter          上游 UnipusAI_Helper 对象 <-> 本层数据结构 的翻译（鸭子类型）
+    submit_ack       提交回执判定（ok / 限流 600001·600002 / 致命 / 未知）
+    submit_pacer     提交节流（按题型间隔 + 每分钟上限 + 限流冷却 + 连续限流熔断）
+    protocol         U 校园协议客户端（内容解密 / 答案 / 进度 / 提交，注入式传输层）
 
 约定：本包**不 import selenium / requests / PySide6**，唯一外部依赖是可选的
 `cryptography`（有则加速 AES，没有就走自带的纯 Python 实现）。
@@ -38,7 +41,10 @@ _CORE = (
     "model",
     "official",
     "pipeline",
+    "protocol",
+    "submit_ack",
     "submit_oracle",
+    "submit_pacer",
     "text",
 )
 _OPTIONAL = ("accuracy", "listening", "schedule")
