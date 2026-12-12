@@ -39,9 +39,13 @@ def _auto_options(argv):
     ``--auto=scan|scan_unit|run|quick|all``：界面就绪后自动开跑；``all`` 是
     「先扫描、扫到任务再处理」。``--auto-url <url>``：开跑前先让课程浏览器打开
     这个地址（单元页），否则扫描只能看到当前页面。``--auto-exit``：跑完自动退出。
-    环境变量 ``UNIPUS_AUTO`` / ``UNIPUS_AUTO_URL`` 等价，便于脚本调用。
+    ``--auto-rounds N``：``all`` 跑完一轮还有没完成的任务时，重新扫描再跑，最多 N 轮
+    （默认 1）；跳过条件是「本轮 0 新增」或「已没有待处理」。环境变量
+    ``UNIPUS_AUTO`` / ``UNIPUS_AUTO_URL`` / ``UNIPUS_AUTO_ROUNDS`` 等价，便于脚本调用。
     """
-    options = {"action": "", "url": "", "exit": "--auto-exit" in argv}
+    options = {"action": "", "url": "", "exit": "--auto-exit" in argv,
+               "rounds": parse_rounds((os.environ.get("UNIPUS_AUTO_ROUNDS") or "").strip()
+                                      or None, DEFAULT_ROUNDS)}
     env_action = (os.environ.get("UNIPUS_AUTO") or "").strip().lower()
     if env_action in AUTO_ACTIONS:
         options["action"] = env_action
@@ -56,6 +60,10 @@ def _auto_options(argv):
             value = str(argv[index + 1] or "").strip().lower()
             if value in AUTO_ACTIONS:
                 options["action"] = value
+        elif text.startswith("--auto-rounds="):
+            options["rounds"] = parse_rounds(text.split("=", 1)[1], DEFAULT_ROUNDS)
+        elif text == "--auto-rounds" and index + 1 < len(argv):
+            options["rounds"] = parse_rounds(argv[index + 1], DEFAULT_ROUNDS)
         elif text.startswith("--auto-url="):
             options["url"] = text.split("=", 1)[1].strip()
         elif text == "--auto-url" and index + 1 < len(argv):
@@ -127,6 +135,7 @@ from unipus_helper.audio_recognizer import AudioTranscriber
 from unipus_helper.browser import DEFAULT_BROWSER, driver_api, get_spec, normalize_browser, quit_driver
 from unipus_helper import browser_mode
 from unipus_helper import cookie_guard
+from unipus_helper.auto_rounds import DEFAULT_ROUNDS, next_round, parse_rounds
 from unipus_helper.environment_checker import EnvironmentChecker
 from unipus_helper.course_catalog import (describe_directory_page_state,
                                       is_locked_placeholder, is_placeholder_status,
@@ -18266,8 +18275,10 @@ class UCampusBot:
         action = self._auto.get("action") or ""
         target_url = self._auto.get("url") or ""
         auto_exit = bool(self._auto.get("exit"))
+        max_rounds = int(self._auto.get("rounds") or DEFAULT_ROUNDS)
         plan = {"phase": "start", "fired": False, "busy_seen": False, "url": target_url,
-                "started_at": time.time(), "deadline": 45 * 60}
+                "started_at": time.time(), "deadline": 45 * 60,
+                "rounds": 0, "last_done": 0, "max_rounds": max_rounds}
 
         def say(text, level="info"):
             print(text)
@@ -18292,6 +18303,13 @@ class UCampusBot:
                     self.gui.close()
                 except Exception:
                     self.request_shutdown()
+
+        def _counts():
+            try:
+                snap = self.gui.snapshot() or {}
+                return ((snap.get("summary") or {}).get("counts") or {})
+            except Exception:
+                return {}
 
         def fire(name, label):
             result = self.gui.start_action(name) or {}
@@ -18351,12 +18369,33 @@ class UCampusBot:
                     return
                 if fire("run", "处理选中的任务"):
                     plan["phase"] = "running"
+                    plan["busy_seen"] = False
+                    plan["last_done"] = int(_counts().get("done", 0))
+                    plan["rounds"] += 1
                 else:
                     plan["phase"] = "done"
                 return
             if plan["phase"] == "running":
-                if plan["busy_seen"]:
+                if not plan["busy_seen"]:
+                    return
+                if action != "all":
+                    # 单动作（scan/run/quick）本来就只跑一次，轮数对它们没有意义。
                     finish("处理结束")
+                    return
+                counts = _counts()
+                pending = int(counts.get("pending", 0))
+                done = int(counts.get("done", 0))
+                keep, reason = next_round(rounds_done=plan["rounds"], max_rounds=plan["max_rounds"],
+                                          completed_delta=done - plan["last_done"], pending=pending)
+                if not keep:
+                    finish(reason or "处理结束")
+                    return
+                plan["last_done"] = done
+                plan["busy_seen"] = False
+                plan["phase"] = "start"
+                plan["url"] = ""
+                say(f"【自动】第 {plan['rounds'] + 1}/{plan['max_rounds']} 轮："
+                    f"还有 {pending} 项没完成，重新扫描后继续。")
                 return
 
         timer.timeout.connect(tick)
