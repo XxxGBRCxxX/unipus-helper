@@ -209,5 +209,61 @@ class TestBookkeeping(unittest.TestCase):
         self.assertEqual(pace.as_dict(), {"wait": 12.3, "reason": "冷却中", "blocked": False})
 
 
+class AdaptiveTests(unittest.TestCase):
+    """平台一路 ok 的时候别再按 30 秒硬等；被限流立刻回到原样。"""
+
+    def _pacer(self, **kw):
+        clock = {"t": 0.0}
+        args = dict(intervals={"choice": 30.0}, default_interval=30.0)
+        args.update(kw)
+        p = SubmitPacer(jitter=0.0, per_minute=100, clock=lambda: clock["t"],
+                        rng=random.Random(1), **args)
+        return p, clock
+
+    def test_no_tightening_before_threshold(self):
+        p, clock = self._pacer()
+        for _ in range(4):
+            p.note_sent()
+            p.note_ack("ok")
+            clock["t"] += 31.0
+        pace = p.next_wait("choice")
+        self.assertAlmostEqual(pace.wait, 0.0, places=3)  # 已经等够 30 秒了
+
+    def test_tightened_interval_after_threshold(self):
+        p, clock = self._pacer()
+        for _ in range(5):
+            p.note_sent()
+            p.note_ack("ok")
+            clock["t"] += 1.0
+        self.assertEqual(p.success_streak, 5)
+        pace = p.next_wait("choice")
+        # 30 * 0.8 = 24，已过 1 秒 ⇒ 还要 23 秒
+        self.assertAlmostEqual(pace.wait, 23.0, places=3)
+        self.assertIn("收窄", pace.reason)
+
+    def test_floor_never_slows_things_down(self):
+        p, clock = self._pacer(intervals={"choice": 10.0}, default_interval=10.0,
+                               efficiency_floor=12.0)
+        for _ in range(5):
+            p.note_sent()
+            p.note_ack("ok")
+            clock["t"] += 0.5
+        pace = p.next_wait("choice")
+        # 收窄结果 8s 被 floor 抬到 12s 会变慢 ⇒ 取原值 10s
+        self.assertAlmostEqual(pace.wait, 9.5, places=3)
+
+    def test_rate_limit_resets_streak(self):
+        p, clock = self._pacer()
+        for _ in range(6):
+            p.note_sent()
+            p.note_ack("ok")
+            clock["t"] += 1.0
+        self.assertEqual(p.success_streak, 6)
+        p.note_sent()
+        p.note_ack(600001)
+        self.assertEqual(p.success_streak, 0)
+        self.assertEqual(p.stats()["success_streak"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -152,6 +152,9 @@ class SubmitPacer:
         rng: Optional[random.Random] = None,
         clock=None,
         dry_run: bool = False,
+        tighten_after: int = 5,
+        tighten_factor: float = 0.8,
+        efficiency_floor: float = 12.0,
     ) -> None:
         self.intervals = dict(KIND_INTERVALS if intervals is None else intervals)
         self.default_interval = float(default_interval)
@@ -173,6 +176,11 @@ class SubmitPacer:
         self.consecutive_rate_limits = 0
         self.total_sends = 0
         self.total_rate_limits = 0
+        #: 连续 ``ok`` 到这个数以后开始收窄间隔（平台没意见就别每次干等 30 秒）。
+        self.tighten_after = max(1, int(tighten_after))
+        self.tighten_factor = _clamp(float(tighten_factor), 0.5, 1.0)
+        self.efficiency_floor = max(0.0, float(efficiency_floor))
+        self.success_streak = 0
 
     # ------------------------------------------------------------------ 查询
     def base_interval(self, kind: Optional[str] = None) -> float:
@@ -195,6 +203,9 @@ class SubmitPacer:
 
         now = float(self._clock())
         base = self.base_interval(kind)
+        if self.success_streak >= self.tighten_after:
+            # 收窄但绝不比原来更慢：floor 只用来挡住「收得过头」
+            base = min(base, max(self.efficiency_floor, base * self.tighten_factor))
         jittered = base * (1.0 + self._rng.uniform(0.0, self.jitter))
 
         wait = 0.0
@@ -212,7 +223,10 @@ class SubmitPacer:
             since_last = now - self.sends[-1]
             wait = max(wait, jittered - since_last)
             if wait > 0.05:
-                reasons.append(f"{'题型 ' + str(kind) + ' 的' if kind else '默认'}间隔 {jittered:.1f}s")
+                tightened = self.success_streak >= self.tighten_after
+                reasons.append(
+                    f"{'题型 ' + str(kind) + ' 的' if kind else '默认'}间隔 {jittered:.1f}s"
+                    + (f"（连续 {self.success_streak} 次通过，已收窄）" if tightened else ""))
 
         # 3) 每分钟硬上限（最老的那一次决定）
         window = [t for t in self.sends if now - t < 60.0]
@@ -246,9 +260,11 @@ class SubmitPacer:
         if text in {str(m).lower() for m in OK_MARKS}:
             self.consecutive_rate_limits = 0
             self.last_code = None
+            self.success_streak += 1
             return None
         code = _code_of(ack)
         if code in self.cooldowns:
+            self.success_streak = 0
             self.consecutive_rate_limits += 1
             self.last_code = code
             self.total_rate_limits += 1
@@ -264,6 +280,7 @@ class SubmitPacer:
             "sends": self.total_sends,
             "rate_limits": self.total_rate_limits,
             "consecutive": self.consecutive_rate_limits,
+            "success_streak": self.success_streak,
             "last_code": self.last_code,
         }
 

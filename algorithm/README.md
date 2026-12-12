@@ -12,7 +12,7 @@
 
 ```
 algorithm/
-├─ unipus_algorithm/            16 个模块，约 7,300 行
+├─ unipus_algorithm/            17 个模块，约 7,500 行
 │  ├─ model.py                  题型/题目/答案组/节点/决策 的数据结构（唯一真相源）
 │  ├─ text.py                   归一化、切词、相似度、编号切分（所有比较的地基）
 │  ├─ aes_ecb.py                AES-128-ECB（官方答案密文的解密原语，零依赖实现）
@@ -26,10 +26,11 @@ algorithm/
 │  ├─ pipeline.py               决策编排：官方接口 → 题库 → oracle → 大模型 → 兜底
 │  ├─ protocol.py               U 校园协议客户端：现签 token、内容解密、答案/提交/进度三个端点
 │  ├─ submit_ack.py             提交回包判定：成功/限流/未登录/其它错误，带冷却时长
-│  ├─ submit_pacer.py           提交节流：题型底盘间隔、600001/600002 冷却、每分钟硬上限、连续限流熔断
+│  ├─ submit_pacer.py           提交节流：题型底盘间隔、600001/600002 冷却、每分钟硬上限、连续限流熔断、连续成功后自适应收窄
 │  ├─ videotag.py              视频打点：整段 playPoint 出帧 + Socket.IO 包 + 区间覆盖率自检
+│  ├─ completion.py            完成度与剩余时间：逐项结果 → 完成度 / 最近十项均速 / 还需多久 / 卡住提示
 │  └─ adapter.py                上游 Question/答案 与 本层数据结构 的翻译（鸭子类型）
-├─ tests/                       410 条单测（14 个文件，标准库 unittest）
+├─ tests/                       436 条单测（15 个文件，标准库 unittest）
 ├─ run_tests.py                 跑测试（不需要 pytest）
 ├─ selftest.py                  端到端自检：7 段，全链路一遍跑通
 └─ docs/                        算法说明、九仓库对照、上游接线指南
@@ -40,7 +41,7 @@ algorithm/
 ```bash
 cd "D:\DeepSeek Works\10-unipus-helper\algorithm"
 
-# 1) 单测（410 条，约 0.15 秒）
+# 1) 单测（436 条，约 0.16 秒）
 PYTHONIOENCODING=utf-8 python run_tests.py
 
 # 2) 端到端自检（7 段：密码学 → 取答案 → 对齐 → 决策 → 回读 → 正确率 → 调度）
@@ -72,7 +73,7 @@ Windows 控制台默认 GBK，**必须带 `PYTHONIOENCODING=utf-8`**，否则中
 
 | 门禁 | 命令 | 结果 |
 | --- | --- | --- |
-| 单测 | `python run_tests.py` | **410 条 / 14 文件 / 0 失败 0 错误 0 跳过**，0.15 秒 |
+| 单测 | `python run_tests.py` | **436 条 / 15 文件 / 0 失败 0 错误 0 跳过**，0.16 秒 |
 | 协议与节流 | `python -m unittest tests.test_protocol tests.test_submit_ack tests.test_submit_pacer` | **62 条 OK**（密文回环、回包三态、间隔与熔断） |
 | 视频打点 | `python -m unittest tests.test_videotag` | **35 条 OK**（覆盖全片、点距 1–3、越界/乱序/空帧一律拒） |
 | 端到端自检 | `python selftest.py` | **7 段全绿**，exit 0 |
