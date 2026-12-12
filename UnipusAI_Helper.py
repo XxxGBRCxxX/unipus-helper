@@ -92,6 +92,7 @@ from unipus_helper.accuracy_control import (AccuracyController, _normalize_tf as
 from unipus_helper.answer_api import OfficialAnswerProvider
 from unipus_helper.audio_recognizer import AudioTranscriber
 from unipus_helper.browser import DEFAULT_BROWSER, driver_api, get_spec, normalize_browser, quit_driver
+from unipus_helper import browser_mode
 from unipus_helper.environment_checker import EnvironmentChecker
 from unipus_helper.course_catalog import (describe_directory_page_state,
                                       is_locked_placeholder, is_placeholder_status,
@@ -387,6 +388,7 @@ class Config:
     answer_api_secret: str = ""
     answer_api_host: str = ""
     answer_api_timeout: float = 30.0
+    automation_mode: str = "windowed"
     update_check: bool = True
 
     @property
@@ -444,8 +446,18 @@ class Config:
             answer_api_secret=(data.get("answer_api_secret") or "").strip(),
             answer_api_host=(data.get("answer_api_host") or "").strip(),
             answer_api_timeout=answer_api_timeout,
+            automation_mode=_automation_mode(data),
             update_check=_as_bool(data.get("update_check"), True),
         )
+
+
+def _automation_mode(data):
+    """运行模式：配置优先，其次 UNIPUS_HEADLESS=1，都没有就是有窗口。"""
+    text = str((data or {}).get("automation_mode") or "").strip()
+    if not text:
+        env = os.environ.get("UNIPUS_HEADLESS", "")
+        text = "headless" if str(env).strip().lower() in ("1", "true", "yes", "on") else ""
+    return browser_mode.parse_mode(text)
 
 
 def _parse_auth_token(raw: Any) -> Tuple[Optional[str], Optional[str]]:
@@ -17996,6 +18008,9 @@ class UCampusBot:
 
     def _start_browser(self, temp_dir: str, extra_args=()):
         options_cls, webdriver_cls, service_cls = driver_api(self.browser)
+        mode = browser_mode.parse_mode(getattr(self.config, 'automation_mode', 'windowed'))
+        _browser_name = getattr(self.browser, 'display_name', '') or getattr(self.browser, 'key', '')
+        print(f" 启动浏览器：{_browser_name}（{browser_mode.describe(mode, os.environ.get('UNIPUS_PROFILE_DIR'))}）")
         options = options_cls()
 
         install_path = self.browser.detect_install_path()
@@ -18017,10 +18032,32 @@ class UCampusBot:
         for argument in extra_args:
             options.add_argument(argument)
 
-        try:
-            user_data_dir = tempfile.mkdtemp(prefix='ucampus_', dir=temp_dir or None)
-        except Exception:
-            user_data_dir = tempfile.mkdtemp(prefix='ucampus_')
+        mode = browser_mode.parse_mode(getattr(self.config, 'automation_mode', 'windowed'))
+        for argument in browser_mode.extra_args(mode, existing=tuple(extra_args)):
+            options.add_argument(argument)
+        if browser_mode.is_headless(mode):
+            # 无头下页面常常「一直在加载、永不 load」：page_load_timeout 对这种情形的
+            # 强制力有限（CDP 调用会被渲染进程拖住），只有 none 策略能让 get() 立刻返回。
+            # 代价是「等页面就绪」全交给我们自己的轮询（_has_live_auth / _home_ready）。
+            try:
+                options.page_load_strategy = 'none'
+            except Exception:
+                pass
+        profile_override = browser_mode.profile_dir(os.environ.get('UNIPUS_PROFILE_DIR'))
+        if profile_override:
+            try:
+                os.makedirs(profile_override, exist_ok=True)
+                user_data_dir = profile_override
+            except Exception as exc:
+                print(f" 档案目录不可用（{exc}），改用一次性档案")
+                user_data_dir = ''
+        else:
+            user_data_dir = ''
+        if not user_data_dir:
+            try:
+                user_data_dir = tempfile.mkdtemp(prefix='ucampus_', dir=temp_dir or None)
+            except Exception:
+                user_data_dir = tempfile.mkdtemp(prefix='ucampus_')
         options.add_argument(f'--user-data-dir={user_data_dir}')
         if temp_dir:
             cache_dir = os.path.join(temp_dir, self.browser.profile_dir_name)
@@ -18049,6 +18086,12 @@ class UCampusBot:
             driver.set_script_timeout(60)
         except Exception:
             pass
+        if browser_mode.is_headless(mode):
+            # 无头下页面可能永不 load：脚本超时收紧，避免一次 execute_script 卡满 60 秒
+            try:
+                driver.set_script_timeout(15)
+            except Exception:
+                pass
         try:
             driver.execute_cdp_cmd("Page.addScriptToEvaluateOnNewDocument", {
                 "source": "Object.defineProperty(navigator, 'webdriver', {get: () => false});"
@@ -18066,7 +18109,69 @@ class UCampusBot:
         except Exception as exc:
             logger.warning(f"录音注入脚本安装失败: {str(exc)[:100]}")
         self._apply_background_keepalive(driver)
+        self._inject_cookies(driver)
         return driver
+
+    def _inject_cookies(self, driver) -> int:
+        """把 UNIPUS_COOKIES_FILE 里的 cookie 灌进浏览器（无头启动的关键一环）。
+
+        文件是标准 Selenium cookie 列表（``name/value/domain[/path][/secure]``），
+        由 ``scripts/export_cookies.py`` 从一次正常登录里导出。注入前先在同域
+        页面停一下 —— ``add_cookie`` 只对当前域生效，直接调会抛
+        ``invalid cookie domain``。
+        """
+        path = browser_mode.profile_dir(os.environ.get('UNIPUS_COOKIES_FILE'))
+        if not path:
+            return 0
+        import json as _json
+        try:
+            with open(path, 'r', encoding='utf-8') as handle:
+                rows = _json.load(handle)
+        except Exception as exc:
+            print(f" cookie 文件读取失败（{type(exc).__name__}: {str(exc)[:60]}），跳过")
+            return 0
+        if not isinstance(rows, list) or not rows:
+            print(" cookie 文件里没有内容，跳过")
+            return 0
+        try:
+            driver.get('https://ucloud.unipus.cn/')
+        except Exception:
+            pass
+        added = 0
+        for row in rows:
+            if not isinstance(row, dict) or not row.get('name'):
+                continue
+            cookie = {'name': str(row['name']), 'value': str(row.get('value') or '')}
+            for key in ('domain', 'path', 'expires'):
+                if row.get(key):
+                    cookie[key] = row[key]
+            if row.get('secure'):
+                cookie['secure'] = bool(row['secure'])
+            if row.get('httpOnly'):
+                cookie['httpOnly'] = bool(row['httpOnly'])
+            # 优先走 CDP：它不做「当前页域」校验，无头/SSO 跳转中途都能种上
+            try:
+                result = driver.execute_cdp_cmd('Network.setCookie', {
+                    'name': cookie['name'],
+                    'value': cookie['value'],
+                    'domain': str(cookie.get('domain') or '.unipus.cn'),
+                    'path': str(cookie.get('path') or '/'),
+                    'secure': bool(cookie.get('secure')),
+                    'httpOnly': bool(cookie.get('httpOnly')),
+                })
+                if isinstance(result, dict) and result.get('success') is False:
+                    raise RuntimeError('CDP 拒绝')
+                added += 1
+                continue
+            except Exception:
+                pass
+            try:
+                driver.add_cookie(cookie)
+                added += 1
+            except Exception as exc:
+                print(f" cookie {cookie['name']} 注入失败: {str(exc)[:60]}")
+        print(f" 已注入 {added} 条 cookie（来源 {os.path.basename(path)}）")
+        return added
 
     @staticmethod
     def _apply_background_keepalive(driver) -> None:
@@ -18243,7 +18348,9 @@ class UCampusBot:
     def _login(self) -> bool:
         try:
             login_url = self.config.url or DEFAULT_LOGIN_URL
+            print(f" 打开登录页 {login_url[:60]} …")
             self.driver.get(login_url)
+            print(f" 登录页已返回，当前地址 {str(getattr(self.driver, 'current_url', ''))[:70]}")
             try:
                 username = WebDriverWait(self.driver, 8).until(
                     EC.element_to_be_clickable((By.ID, 'username')))
@@ -18265,6 +18372,11 @@ class UCampusBot:
                     username = WebDriverWait(self.driver, 120).until(
                         EC.element_to_be_clickable((By.ID, 'username')))
                 else:
+                    if browser_mode.is_headless(getattr(self.config, 'automation_mode', '')):
+                        raise RuntimeError(
+                            "无头模式下没有可交互的登录页。请先用有窗口模式启动一次登录，"
+                            "再用 UNIPUS_PROFILE_DIR 复用档案；或把浏览器 cookie 导出成 JSON "
+                            "并用 UNIPUS_COOKIES_FILE 指给程序。")
                     raise
 
             if username is not None:
@@ -18468,8 +18580,44 @@ class UCampusBot:
         state = self._sync_auth_state(legacy_token, configured_jwt)
         print(f" 登录认证来源: {state.get('source', 'unknown')}")
 
-        self.driver.get(UCLOUD_HOME_URL)
-        WebDriverWait(self.driver, 45).until(self._home_ready)
+        headless_now = browser_mode.is_headless(getattr(self.config, 'automation_mode', ''))
+        if headless_now:
+            # 无头下首页可能永远等不到 load 事件（登录态无效时前端会一直转圈重试），
+            # 限死 20 秒并主动停载，别让「正在登录」挂到天荒地老。
+            try:
+                self.driver.set_page_load_timeout(20)
+            except Exception:
+                pass
+        print(" 正在打开 U校园 主页 …")
+        try:
+            self.driver.get(UCLOUD_HOME_URL)
+            print(f" 主页已返回，当前地址 {str(getattr(self.driver, 'current_url', ''))[:70]}")
+        except TimeoutException:
+            try:
+                self.driver.execute_script("window.stop()")
+            except Exception:
+                pass
+            print(" 打开主页超时（无头模式下常见于登录态无效），继续核对登录状态")
+        if headless_now:
+            try:
+                self.driver.set_page_load_timeout(45)
+            except Exception:
+                pass
+        if headless_now:
+            here = (getattr(self.driver, 'current_url', '') or '')
+            if 'sso.unipus.cn' in here:
+                raise RuntimeError(
+                    "无头模式下登录态无效：主页被弹回登录页。请用 scripts/export_cookies.py "
+                    "重新导出 cookie（或先在窗口模式登录一次），再设 UNIPUS_COOKIES_FILE 重跑。")
+        wait_seconds = 25 if headless_now else 45
+        try:
+            WebDriverWait(self.driver, wait_seconds).until(self._home_ready)
+        except TimeoutException:
+            if headless_now:
+                raise RuntimeError(
+                    f"无头模式：主页 {wait_seconds} 秒内没就绪，登录态多半已失效。"
+                    "用 scripts/export_cookies.py 重新导一次 cookie（或先窗口模式登录一次）再重跑。")
+            raise
         self._sync_auth_state(legacy_token, configured_jwt)
 
 

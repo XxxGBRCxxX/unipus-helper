@@ -1,5 +1,23 @@
 # 更新日志
 
+## 未发布
+
+### 运行模式：无头启动 / 档案复用 / cookie 导入
+
+- 新增 `unipus_helper/browser_mode.py`（纯函数 + 10 条单测）：`windowed` / `headless`
+  两种模式，别名归一，写错的值回落到有窗口。
+- 无头模式会追加 `--headless=new`、`--window-size=1600,1000`、`--hide-scrollbars`、
+  `--mute-audio`、`--disable-gpu`，并把 `page_load_strategy` 设为 `none`
+  （无头下 `load` 事件常常永远不来），脚本超时收紧到 15 秒。
+- 新增 `UNIPUS_PROFILE_DIR`：复用固定档案目录，登录态跨次保留（默认仍是一次性 temp）。
+- 新增 `scripts/export_cookies.py` + `UNIPUS_COOKIES_FILE`：从正在运行的 Edge
+  用 CDP 导出 cookie（不抢 `--user-data-dir`），启动时用 `Network.setCookie` 注入。
+- 登录失败不再静默：无头下没有登录表单、主页 25 秒没就绪、被弹回 SSO，
+  三种情况都抛一句「该怎么办」；同时把「打开登录页 / 打开主页」写进日志，
+  卡住时能看出停在哪一步。
+- 文档：`docs/运行模式与无头.md`。
+
+
 本文件记录 UnipusAI-Helper 各版本的更新与修复内容及社区致谢。返回项目主页请查看 [README.md](README.md)。
 
 ---
