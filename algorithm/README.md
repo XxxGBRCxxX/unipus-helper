@@ -27,8 +27,9 @@ algorithm/
 │  ├─ protocol.py               U 校园协议客户端：现签 token、内容解密、答案/提交/进度三个端点
 │  ├─ submit_ack.py             提交回包判定：成功/限流/未登录/其它错误，带冷却时长
 │  ├─ submit_pacer.py           提交节流：题型底盘间隔、600001/600002 冷却、每分钟硬上限、连续限流熔断
+│  ├─ videotag.py              视频打点：整段 playPoint 出帧 + Socket.IO 包 + 区间覆盖率自检
 │  └─ adapter.py                上游 Question/答案 与 本层数据结构 的翻译（鸭子类型）
-├─ tests/                       362 条单测（13 个文件，标准库 unittest）
+├─ tests/                       410 条单测（14 个文件，标准库 unittest）
 ├─ run_tests.py                 跑测试（不需要 pytest）
 ├─ selftest.py                  端到端自检：7 段，全链路一遍跑通
 └─ docs/                        算法说明、九仓库对照、上游接线指南
@@ -39,7 +40,7 @@ algorithm/
 ```bash
 cd "D:\DeepSeek Works\10-unipus-helper\algorithm"
 
-# 1) 单测（362 条，约 0.15 秒）
+# 1) 单测（410 条，约 0.15 秒）
 PYTHONIOENCODING=utf-8 python run_tests.py
 
 # 2) 端到端自检（7 段：密码学 → 取答案 → 对齐 → 决策 → 回读 → 正确率 → 调度）
@@ -71,14 +72,15 @@ Windows 控制台默认 GBK，**必须带 `PYTHONIOENCODING=utf-8`**，否则中
 
 | 门禁 | 命令 | 结果 |
 | --- | --- | --- |
-| 单测 | `python run_tests.py` | **362 条 / 13 文件 / 0 失败 0 错误 0 跳过**，0.15 秒 |
+| 单测 | `python run_tests.py` | **410 条 / 14 文件 / 0 失败 0 错误 0 跳过**，0.15 秒 |
 | 协议与节流 | `python -m unittest tests.test_protocol tests.test_submit_ack tests.test_submit_pacer` | **62 条 OK**（密文回环、回包三态、间隔与熔断） |
+| 视频打点 | `python -m unittest tests.test_videotag` | **35 条 OK**（覆盖全片、点距 1–3、越界/乱序/空帧一律拒） |
 | 端到端自检 | `python selftest.py` | **7 段全绿**，exit 0 |
 | AES 实现 | `aes_ecb.self_check()` | FIPS-197 向量 `69c4e0d8…` 与全零向量 `66e94bd4…` 均通过 |
 | 上游 pytest | `pytest tests`（`_refs/YSJohnson-UnipusAI-Helper`） | **未跑**：本机没装 pytest；改用 `python -m unittest` 跑点名文件 |
 | 接线验收 | `python -m unittest tests.test_algo_bridge_wiring`（`_refs/YSJohnson-UnipusAI-Helper`） | **21 条全绿**（假 selenium 起主程序，8 个替换点桥开 / 桥关各钉一遍） |
 | answer_api 既有测试 | `python -m unittest tests.test_answer_api_ci`（同上目录） | **8 条 OK**（装了 pycryptodome 后不再 skip；没装时 skip=4） |
-| 上游全部测试模块 | 逐个 `python -m unittest tests.test_xxx`（17 个模块，同上目录） | **341 条 OK**（320 条上游既有 + 21 条接线测试） |
+| 上游全部测试模块 | 逐个 `python -m unittest tests.test_xxx`（17 个模块，同上目录） | **353 条 OK**（320 条上游既有 + 21 条接线 + 12 条视频速通） |
 | 打包自检（源码） | `python UnipusAI_Helper.py --selftest`（同上目录） | **7/7 通过**；`--selftest --no-algo` 也是 **7/7**（降级路径） |
 | 打包自检（冻结包） | `scripts\build_exe.ps1`（收尾自动跑 `dist\UnipusAI-Helper\UnipusAI-Helper.exe --selftest`） | **7/7 通过**，状态行 `算法层已接入（打包内置，v1.0.0）`；`--selftest --no-algo` 也 **7/7**；exe **15,808,608 字节**、目录 **228.9 MB** |
 

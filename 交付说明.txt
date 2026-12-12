@@ -1,66 +1,34 @@
-交付清单（2026-12-12，第四次出包：协议客户端 + 提交节流接线）
+﻿交付清单（2026-12-12，第五次出包：视频速通 + 打点协议直报）
 ================================================================
 
-1) UnipusAI-Helper-3.9.19-algo-win64.zip
+1) UnipusAI-Helper-3.9.22-algo-win64.zip
    可直接分享的运行包（免安装，解压即用）
-   字节：103,371,890（98.6 MB）／条目 2,301／解压后 240,572,635 字节（229.4 MB）
-   SHA256：CBC4DB15EED68DC20A1EC2D90540B2D1590F5C87266561C0C98CBDE256CC1F65
-   内含：UnipusAI-Helper/（主程序 16,259,969 字节 + _internal + 算法包 + 使用说明.txt）
+   字节：103,396,622（98.6 MB）／条目 2,302／解压后 240,606,007 字节（229.5 MB）
+   SHA256：4543932408F0CCF2D2233AB92C708C7D405E5E31B20BC418CB3B3A495C771C81
+   内含：UnipusAI-Helper/（主程序 16,272,260 字节 + _internal + 算法包 + 使用说明.txt）
    验证：主程序 --selftest → 7/7（算法层生效）与 7/7（降级路径 --no-algo）；
-         用真 config.json 实跑 → 窗口出现、`boot: 浏览器已连接`、`登录认证来源: cookie`
-         （Edge 在 159 上仍先报 tab crashed，兼容模式接手后连上，属预期路径）。
+         冻结包 PYZ 里实测含 unipus_algorithm.videotag 与 unipus_helper.video_seek。
 
-   本版改了什么（相对第三次出包）：
-   ① 算法层新增三个模块：protocol.py（U 校园协议客户端：现签 x-annotator-auth-token、
-      AES-128-ECB 解内容、content/answers/progress/submit 五个方法）、
-      submit_ack.py（提交回包三态判定，上一版已有）、
-      submit_pacer.py（提交节流：题型底盘 20~30s、600001→90s、600002→180s、
-      每分钟 2 次硬上限、连续 2 次限流熔断）。
-   ② 主程序接线：`AISolver._paced_submit()` 把两个提交点（self_check 与 total_questions）
-      统一过闸门；限流分支把平台码喂回节流器，成功分支记 "ok" 清计数。
-      桥 `_bridge_call("pacer_wait" / "pacer_note_sent" / "pacer_note_ack")`，
-      算法层没装时整条闸门消失、行为与上游完全一致。
-   ③ 单测 378 条（14 个文件；本轮再 +16：真回包 13 条 + 包门面 3 条），
-      上游 17 个模块 341 条全绿（含 21 条接线测试）。
-   ④ 节流器支持 `UNIPUS_PACER_DRY=1`（一律不等），只在单测与离线自检里用。
+   本版改了什么（相对第四次出包）：
+   ① 视频速通（可选，默认关）：`config.json` 的 `video_seek_mode: true` 打开后，
+      `_play_video()` 不再实时播放，改走 `unipus_helper/video_seek.py`：
+      用 `execute_async_script` 把播放器 `currentTime` 每 1 秒顶一节、间隔 120ms、
+      收尾落到 `duration-0.3` 等 `ended`；任何异常都回退实时播放。
+      依据是实测：平台播放器自己按 `currentTime` 往 `/ucourse_videotag` 报 `playPoint`，
+      服务端只回 `send kafka success!`、不做实时校验（见协议文档 §8.9）。
+   ② 算法层新增 `videotag.py`：整段 `playPoint` 出帧、`42/ucourse_videotag,<i>[...]` 拼包、
+      区间覆盖率与自检（越界/乱序/空帧/覆盖不足一律拒）。桥新增 `videotag_plan()` /
+      `videotag_packets()` 两个门面，算法层缺席时回空、调用方照老逻辑跑。
+   ③ 单测 410 条（14 个文件，新增 35 条 videotag）＋ 上游 353 条（新增 12 条 video_seek）。
+   ④ 协议文档：`13-U校园.md` 新增 §8.9（打点帧格式、`#duration=` 只在 src 里、
+      独立标签页直连 socket.io 握手被拒的原因），另出 `14-U校园实测抓包.md`。
+
+   没验到的（如实写）：真账号上**没有**做「速通后平台判定完成」的端到端验证
+   （会改动账号进度）；只验证了帧格式、覆盖率与官方一致，以及打包后模块在位。
 
 2) UnipusAI-Helper-算法层源码.zip
    给要看代码 / 要接到自己 fork 上的人
-   字节：529,445（517.0 KB）／条目 53（已剔除 __pycache__）
-   SHA256：16A9BBE43CF47FCC1AF1C3084DB2B99A4B2FD95928D0C3A7338F4A4F8E07F8FA
-   内含：UnipusAI-Helper-算法层源码/
-           algorithm/   算法层本体（16 模块，7,341 行；362 条测试 + selftest 7 段 + 4 篇文档）
-           wiring/      改好的整车文件（主程序 / accuracy_control / answer_api /
-                        course_catalog / algo_bridge / protocol_gate / test_task_safety）
-                        + build_exe.ps1 + 21 条接线测试 + git 补丁（相对上游，1244 行）
-           protocol/    协议文档与直提样例
-                        - U校园-全平台协议.md：十五节，含真 POST 请求体与头、内容解密、
-                          两个 WebSocket、限流码、九个开源实现差分表、15 条未验证清单
-                        - 协议层抓包与直提样例.md：四类接口、双令牌、闸门三分支
-                        - protocol_direct.py：直提样例（--dry-run 可跑，--send 真发）
-                        - capture_init.js：CDP 预注入抓包脚本（fetch + XHR 双钩子）
-           使用说明-算法层.txt
-
-3) _zip_exe.py / _zip_src.py / _repack_delivery.py / _repack_src.py
-   重打 exe 分享包 / 源码包的脚本（先换 dist 再跑，_repack_*.py 一把做完并打印字节与 SHA）。
-
-   重打流程与踩过的坑见 algorithm/docs/接线指南.md「零之二、打包成 exe」；
-   本轮新增的接线见同一篇「九、协议客户端 + 提交节流的接线实况」；
-   提交回执判定见「零之四」，节流取值见 docs/算法完善说明.md 第 11 节。
-
-本轮（3.9.19，2026-12-12 下午）真账号实测补齐：
-- `newExploration/submit` 的**成功回包已抓到**：9 次提交 7 次 `code:0`（`data.state.state=1`、
-  `data.state.real_score_pct`、`data.analysis` 非空=已机评），2 次 `600002`（用 `msg` 键）。
-  回包结构冻进 `submit_ack.progress()` 与 `tests/test_measured_20261212.py`（16 条）。
-- 405 根因：页面相对路径 → `/_explorationpc_default/course/api/...` → nginx 静态位置；绝对路径同一份 body 回 200。见协议文档 8.4。
-- `KIND_INTERVALS` 按实测回填：答案提交 17~23 秒、心跳 12~15 秒、读接口 16 次/50 秒起 600001。
-- 修掉一个只在打包版暴露的坑：`progress` 被误列进 `unipus_algorithm._CORE`（函数当模块），已改导出并加 3 条门面测试。
-- 提交判定改成看监视器的 `code:0`：按钮消失不再算成功（实测 600002 时按钮照样收起），限流即等 90/180 秒重提一次。
-
-仍没验到（如实记）：
-- 讨论/写作题的真提交回包（Unit 6 只有选择/填空/录音）；
-- 录音题音频上传路径（`record:{"url":""}` 仍是占位）；
-- 老端点 `/v3/submit/{course}/{node}` 的成功回包（只测到 600001/600002 与 400）。
-
-说明：这个目录只放分享产物，构建中间件（dist/、_stage/、_stage_src/）一律不进交付内容。
-      抓包样本里的 cookie 与账号信息一律不带（protocol/.cookies.json、logs/*.json 都在剔除名单里）。
+   字节：514,974（502.9 KB）／条目 55（已剔除 __pycache__）
+   SHA256：DDBB375DDD892935412F3CABDA51F4B6156D1271FC6986165E3F4B1A496FB646
+   内含：algorithm/（18 个模块 + 14 个测试文件 + 接线指南）、protocol/（三份协议文档）、
+         wiring/（改过的上游文件：UnipusAI_Helper.py、algo_bridge.py、video_seek.py 等）

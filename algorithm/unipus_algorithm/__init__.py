@@ -22,6 +22,7 @@
     submit_ack       提交回执判定（ok / 限流 600001·600002 / 致命 / 未知）
     submit_pacer     提交节流（按题型间隔 + 每分钟上限 + 限流冷却 + 连续限流熔断）
     protocol         U 校园协议客户端（内容解密 / 答案 / 进度 / 提交，注入式传输层）
+    videotag         视频打点协议直报（playPoint 出帧 + payload + Socket.IO 包）
 
 约定：本包**不 import selenium / requests / PySide6**，唯一外部依赖是可选的
 `cryptography`（有则加速 AES，没有就走自带的纯 Python 实现）。
@@ -46,6 +47,7 @@ _CORE = (
     "submit_oracle",
     "submit_pacer",
     "text",
+    "videotag",
 )
 _OPTIONAL = ("accuracy", "listening", "schedule")
 
