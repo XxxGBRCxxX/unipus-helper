@@ -1,6 +1,6 @@
 # U 校园刷课算法层（unipus-algorithm）
 
-本目录是**算法层参考实现**：把本机 U 校园刷课应用（`D:\DeepSeek Works\10-unipus-helper\UnipusAI-Helper.exe`，
+本目录是**算法层参考实现**：把本机 U 校园刷课应用（`<本机安装目录>\UnipusAI-Helper.exe`，
 上游 <https://github.com/YSJohnson/UnipusAI-Helper> @ 58c48a2，AGPL-3.0）里散落在 1.8 万行主程序中的
 "取答案 / 对答案 / 排顺序 / 算时长 / 控正确率"逻辑，收敛成一套**纯函数 + 单测 + 端到端自检**的包；
 再结合 9 个开源实现（见 `docs/reference/9仓库算法对照.md`）补齐它们各自缺的那一环。
@@ -39,7 +39,7 @@ algorithm/
 ## 跑法（本机实测：Python 3.12.10，无第三方依赖）
 
 ```bash
-cd "D:\DeepSeek Works\10-unipus-helper\algorithm"
+cd "<本机安装目录>\algorithm"
 
 # 1) 单测（436 条，约 0.16 秒）
 PYTHONIOENCODING=utf-8 python run_tests.py
