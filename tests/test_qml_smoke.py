@@ -20,6 +20,16 @@ from unipus_helper import native_ui as ui
 from unipus_helper.paths import PROJECT_ROOT, QML_DIR
 
 
+def setUpModule():
+    """Qt 要求 QQuickStyle 在任何 Controls 组件加载之前设定。
+
+    放在模块级只调一次：逐个用例里再调，Qt 会打印
+    ``QQuickStyle::setStyle() must be called before loading QML ...``（CI 日志里的那行 ERROR）。
+    """
+
+    QQuickStyle.setStyle("Basic")
+
+
 class SyntaxAndQmlSmokeTests(unittest.TestCase):
     def test_all_python_sources_compile_cleanly(self):
         root = Path(PROJECT_ROOT)
@@ -34,7 +44,6 @@ class SyntaxAndQmlSmokeTests(unittest.TestCase):
                 py_compile.compile(str(path), doraise=True)
 
     def test_all_qml_files_compile_without_errors(self):
-        QQuickStyle.setStyle("Basic")
         _app = QGuiApplication.instance() or QGuiApplication(sys.argv[:1])
         engine = QQmlEngine()
         engine.addImportPath(str(QML_DIR))
@@ -49,7 +58,6 @@ class SyntaxAndQmlSmokeTests(unittest.TestCase):
                 self.assertEqual(component.status(), QQmlComponent.Status.Ready)
 
     def test_ui_reloader_blocks_reload_while_config_open_or_task_running(self):
-        QQuickStyle.setStyle("Basic")
         _app = QGuiApplication.instance() or QGuiApplication(sys.argv[:1])
         bridge = SimpleNamespace(state={"busy": False})
         reloader = ui.UiReloader(None, bridge, None, Path("Main.qml"), watch=False)
