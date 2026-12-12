@@ -2,6 +2,16 @@
 
 ## 未发布
 
+### 协议层提交重放（`scripts/submit_replay.py`）
+
+- 文本 / 阅读类任务可**完全不碰页面**：`--empty` 生成 `submitType:2 + quesDatas:[]` 的最小 body，
+  `--course/--node` 换 id，默认只打印不发（加 `--send` 才真的提交）。
+- 判分题走重放：`--body body.json` 把抓到的报文喂进来，只替换 course/node/openId，
+  其余（`specific_scores`、`asrDetail`、`record.url`）原样保留。
+- 回执用算法包的 `submit_ack` 归类（ok / 限流 600001·600002 / 致命 / 未知），口径与主程序一致；
+  提交前先跑 `cookie_guard`，过期直接拒发。
+- 16 条单测（含三条 CLI 干跑：正常 / 过期拒发 / 缺 body 报错）。
+
 ### cookie 健康检查（登录态过期先说人话）
 
 - 新增 `unipus_helper/cookie_guard.py`（纯函数 + 17 条单测）：读 JWT 的 `exp`（不验签）
