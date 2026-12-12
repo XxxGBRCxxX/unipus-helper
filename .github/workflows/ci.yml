@@ -85,6 +85,19 @@ jobs:
               sys.exit(1)
           "
 
+      - name: Run algorithm package tests (algorithm/tests)
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python -c "
+          import sys, unittest
+          sys.path.insert(0, 'algorithm')
+          suite = unittest.defaultTestLoader.discover('algorithm/tests', pattern='test_*.py', top_level_dir='algorithm/tests')
+          result = unittest.TextTestRunner(verbosity=1).run(suite)
+          if result.testsRun == 0 or not result.wasSuccessful():
+              sys.exit(1)
+          "
+
   userscript-checks:
     name: Userscript Typecheck, Tests & Build
     runs-on: ubuntu-latest
