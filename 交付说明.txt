@@ -1,45 +1,41 @@
-﻿交付清单（2026-12-12，第六次出包：完成度与自适应节流）
+交付清单（2026-12-12，第七次出包：界面改版 + 两个环境坑）
 ================================================================
 
-1) UnipusAI-Helper-3.9.22-algo-win64.zip
+1) UnipusAI-Helper-3.9.23-algo-win64.zip
    可直接分享的运行包（免安装，解压即用）
-   字节：103,414,103（98.6 MB）／条目 2,304／解压后 240,633,319 字节（229.5 MB）
-   SHA256：A1ACFA7593E6AA589D69B3B72C0A72F00A77996FDE0DD75370F739ADB7B745CE
-   内含：UnipusAI-Helper/（主程序 16,279,490 字节 + _internal + 算法包 + 使用说明.txt）
+   字节：103,226,942（98.4 MB）／条目 2,288
+   SHA256：52B24E5722A9E83C82174F0DF99E5374CE4C6EFA32A2A4FA1E32392A2542E317
+   内含：UnipusAI-Helper/（主程序 16,286,465 字节 + _internal + 算法包 + 使用说明.txt）
    验证：主程序 --selftest → 7/7（算法层生效）与 7/7（降级路径 --no-algo）；
-         冻结包 PYZ 里实测含 unipus_algorithm.videotag 与 unipus_helper.video_seek。
+         冻结包里实测：UNIPUS_START_PAGE=2 启动后窗口标题带「关于」，说明新界面与启动页开关都进了包。
 
-   本版改了什么（相对第五次出包）：
-   ① 完成度与剩余时间：主程序每处理完一项就报一行
-      「完成度 37/169（21.9%），失败/中断 2 项，按最近每项 24 秒估，还需约 52 分 48 秒」。
-      口径：平台已完成算完成、error/stopped 不算；剩余时间只取最近十项的耗时；
-      一项没跑完或最近十项都不到 1 秒，就只说完成度、不给剩余时间。
-      新增算法模块 `unipus_algorithm/completion.py`（21 条单测）。
-   ② 自适应节流：`submit_pacer` 连续 5 次 `ok` 后底座间隔收窄 20%（30→24 秒，下限 12 秒），
-      任何一次 600001/600002 立刻清零连击、回到原间隔；收窄绝不比原间隔更慢。
-      日志会写「题型 choice 的间隔 24.0s（连续 6 次通过，已收窄）⇒ 再等 23s」。
-   ③ 单测 436 条（15 个文件，新增 completion 21 条 + pacer 4 条自适应）。
-
-   上一版改了什么（相对第四次出包）：
-   ① 视频速通（可选，默认关）：`config.json` 的 `video_seek_mode: true` 打开后，
-      `_play_video()` 不再实时播放，改走 `unipus_helper/video_seek.py`：
-      用 `execute_async_script` 把播放器 `currentTime` 每 1 秒顶一节、间隔 120ms、
-      收尾落到 `duration-0.3` 等 `ended`；任何异常都回退实时播放。
-      依据是实测：平台播放器自己按 `currentTime` 往 `/ucourse_videotag` 报 `playPoint`，
-      服务端只回 `send kafka success!`、不做实时校验（见协议文档 §8.9）。
-   ② 算法层新增 `videotag.py`：整段 `playPoint` 出帧、`42/ucourse_videotag,<i>[...]` 拼包、
-      区间覆盖率与自检（越界/乱序/空帧/覆盖不足一律拒）。桥新增 `videotag_plan()` /
-      `videotag_packets()` 两个门面，算法层缺席时回空、调用方照老逻辑跑。
-   ③ 单测 410 条（14 个文件，新增 35 条 videotag）＋ 上游 353 条（新增 12 条 video_seek）。
-   ④ 协议文档：`13-U校园.md` 新增 §8.9（打点帧格式、`#duration=` 只在 src 里、
-      独立标签页直连 socket.io 握手被拒的原因），另出 `14-U校园实测抓包.md`。
-
-   没验到的（如实写）：真账号上**没有**做「速通后平台判定完成」的端到端验证
-   （会改动账号进度）；只验证了帧格式、覆盖率与官方一致，以及打包后模块在位。
+   本版改了什么（相对第六次出包）：
+   ① 界面改版：主界面改成左侧边栏三页（课程任务 / 运行日志 / 关于），
+      Ctrl+1..4 切页；`UNIPUS_START_PAGE=0..3` 指定启动后停在哪一页（截图与演示用）。
+      QML 里的 objectName 与 workbench/taskModel 契约一个字没动，老自动化脚本照旧能找到控件。
+      新增 `tests/test_qml_smoke.py`（3 条：全部 qml 逐个 QQmlComponent 编译、无错）。
+   ② 关于页新增「项目地址」卡：github.com/XxxGBRCxxX/unipus-helper，带「复制地址」「在浏览器打开」。
+      地址只写在 Main.qml 的 projectUrl / projectLabel 两行；更新检查（update_check.GITHUB_REPO /
+      MAIN_RAW_URL）也一并指向本仓库。
+   ③ 修 SE_CACHE_PATH：原来把驱动缓存锁进 <程序目录>/logs/selenium_cache，实测会让 Edge 起不来
+      （session not created: cannot create default profile directory）。同一份 msedgedriver
+      （sha256 64382bcd…，25,009,536 字节）走 Selenium Manager 默认可拉起 159.0.4402.55，
+      走 Program 缓存的 executable_path 必失败。现在默认不设该变量，只保留
+      prune_stale_drivers()（删浏览器主版本对不上的旧驱动，版本推不出时不动手），
+      要锁定请显式设 UNIPUS_PIN_SELENIUM_CACHE=1。
+   ④ 修 MSYS 的 /tmp：新增 paths.is_native_windows_path / msys_to_windows，
+      ensure_writable_temp_dir 只挑 Windows 原生路径，避免 --user-data-dir=/tmp/... 建不出 profile。
+   ⑤ 测试：上游 379 条（新增 test_temp_paths 8、test_browser_cache 12、test_qml_smoke 3）、
+      算法包 436 条（16 个文件）。
 
 2) UnipusAI-Helper-算法层源码.zip
-   给要看代码 / 要接到自己 fork 上的人
-   字节：514,974（502.9 KB）／条目 55（已剔除 __pycache__）
-   SHA256：DDBB375DDD892935412F3CABDA51F4B6156D1271FC6986165E3F4B1A496FB646
-   内含：algorithm/（18 个模块 + 14 个测试文件 + 接线指南）、protocol/（三份协议文档）、
-         wiring/（改过的上游文件：UnipusAI_Helper.py、algo_bridge.py、video_seek.py 等）
+   字节：245,341／条目 42
+   SHA256：145602DECC9E8E046A68A47B1CE94B958833E07BBF3A544A92242BF975B6B3F0
+   内容：algorithm/ 全量（18 个模块 + 16 个测试文件 + docs/接线指南.md）
+
+3) 发布位置（本轮已推）
+   软件仓库：https://github.com/XxxGBRCxxX/unipus-helper   （提交 a0488d0）
+   个人页：  https://xxxgbrcxxx.github.io/p/unipus.html     （提交 e67d4d2）
+
+上一版（第六次出包，3.9.22）改了什么，见 交付说明-3.9.22 段（完成度与自适应节流）。
+更早：视频速通与打点协议直报（3.9.22 首包）、协议直提与提交闸门（3.9.21）。
