@@ -13,6 +13,7 @@ U 校园助手在上游 UnipusAI-Helper 的基础上重写算法层：把散在�
 **要点**
 
 - 窗口先出、浏览器后台连：连不上也不影响界面（实测 1.6–2.1 秒出窗）
+- 协议层闸门：占位符不再当锁，先把平台进度读上来再开工（修 0/169）
 - 算法层 12 模块约 6900 行，303 条单测全绿，缺席即退回上游逻辑
 - 内置 Python 运行时，Windows x64 解压即用，不用另装环境
 - AI 接口留空也能跑：客观题走官方答案，主观题跳过不硬凑
@@ -96,10 +97,10 @@ U 校园助手在上游 UnipusAI-Helper 的基础上重写算法层：把散在�
 https://github.com/XxxGBRCxxX/unipus-helper/raw/main/dist/UnipusAI-Helper-3.9.18-algo-win64.zip
 ```
 
-[点此直接下载](https://github.com/XxxGBRCxxX/unipus-helper/raw/main/dist/UnipusAI-Helper-3.9.18-algo-win64.zip)（103,289,824 字节 / 98.5 MB）—— 也可以到仓库 dist/ 目录自己取。
+[点此直接下载](https://github.com/XxxGBRCxxX/unipus-helper/raw/main/dist/UnipusAI-Helper-3.9.18-algo-win64.zip)（103,300,326 字节 / 98.5 MB）—— 也可以到仓库 dist/ 目录自己取。
 
 ```
-SHA256  ab84491b77d9ef4ab077d94e40d1990a0c9f26f9163bd9251e60318a637f19eb
+SHA256  ba557726fde714ce748f8b4196b177c2f7c2d981f8f45a058aafa3a9c9583246
 ```
 
 更新于 2026-12-12（文件在仓库里最后一次变化的时间）。
