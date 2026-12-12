@@ -12,6 +12,7 @@ U 校园助手在上游 UnipusAI-Helper 的基础上重写算法层：把散在�
 
 **要点**
 
+- 窗口先出、浏览器后台连：连不上也不影响界面（实测 1.6–2.1 秒出窗）
 - 算法层 12 模块约 6900 行，303 条单测全绿，缺席即退回上游逻辑
 - 内置 Python 运行时，Windows x64 解压即用，不用另装环境
 - AI 接口留空也能跑：客观题走官方答案，主观题跳过不硬凑
@@ -95,13 +96,13 @@ U 校园助手在上游 UnipusAI-Helper 的基础上重写算法层：把散在�
 https://github.com/XxxGBRCxxX/unipus-helper/raw/main/dist/UnipusAI-Helper-3.9.18-algo-win64.zip
 ```
 
-[点此直接下载](https://github.com/XxxGBRCxxX/unipus-helper/raw/main/dist/UnipusAI-Helper-3.9.18-algo-win64.zip)（103,289,561 字节 / 98.5 MB）—— 也可以到仓库 dist/ 目录自己取。
+[点此直接下载](https://github.com/XxxGBRCxxX/unipus-helper/raw/main/dist/UnipusAI-Helper-3.9.18-algo-win64.zip)（103,289,824 字节 / 98.5 MB）—— 也可以到仓库 dist/ 目录自己取。
 
 ```
-SHA256  74dba007f73d62ea1c68b37edeb8c546947de8370c22c48800ab81a4ae599c4f
+SHA256  ab84491b77d9ef4ab077d94e40d1990a0c9f26f9163bd9251e60318a637f19eb
 ```
 
-更新于 2026-12-08（文件在仓库里最后一次变化的时间）。
+更新于 2026-12-12（文件在仓库里最后一次变化的时间）。
 
 打不开 GitHub 时把下载地址套一层镜像：`https://gh-proxy.com/` + 原地址（服务器直出）。
 
@@ -160,7 +161,7 @@ python run_tests.py
 
 ## 现状与已知不足
 
-算法层与打包可用：303 条单测、7 段端到端自检与冻结包自检全绿。不足是主观题仍靠跳过、听力依赖 FFmpeg。本机实测：Edge 158 起 webview 时 tab crashed，程序自动转兼容模式后停在「正在智能轮询登录状态」，未登录时「扫描全部单元」无响应、日志不新增，所以任务列表与处理过程没拍进截图（现有 4 张都是真实界面）。
+算法层与打包可用：303 条单测、7 段端到端自检与冻结包自检全绿。启动顺序已改成「先出界面、后连浏览器」——以前是先把 Edge 连好才建窗口，Edge 报 tab crashed 要重试、或 Selenium 要联网下 driver 时窗口就永远不出现（这就是「配置填完了主界面不出来」的真因）；现在实测窗口 1.6–2.1 秒出现，浏览器在后台连，连不上只在状态栏写「需要检查」+ 原因，点「重启浏览器」重试即可。不足是主观题仍靠跳过、听力依赖 FFmpeg；真账号跑完一个单元还没验。
 
 ## 交流
 

@@ -2,7 +2,7 @@
 
 跑法（Windows 控制台要 UTF-8，否则中文会 UnicodeEncodeError）：
 
-    cd algorithm
+    cd "D:\\DeepSeek Works\\10-unipus-helper\\algorithm"
     PYTHONIOENCODING=utf-8 python selftest.py
 
 它不联网、不碰浏览器、不写缓存文件：AES 与 JWT 用真实常量算，官方答案接口用
