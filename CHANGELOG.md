@@ -7,6 +7,8 @@
 - **无人值守**：`--auto=scan|scan_unit|run|quick|all`、`--auto-url=`、`--auto-exit`，也认 `UNIPUS_AUTO` / `UNIPUS_AUTO_URL`；界面就绪且空闲才动手，状态机 45 分钟封顶，出错只记一条日志（不会每 1.5 秒刷 traceback）。
 - **无头与登录复用**：`automation_mode`（或 `UNIPUS_HEADLESS=1`）用 `--headless=new` 起浏览器，`UNIPUS_PROFILE_DIR` 固定用户目录；`scripts/export_cookies.py` 从运行中的应用导出登录 cookie，`UNIPUS_COOKIES_FILE` 启动时注入（先 CDP `Network.setCookie`，失败再退回 Selenium `add_cookie`）。
 
+- **媒体题依赖（无头可用）**：视频/听力仍在浏览器里按原算法走（播放 → Whisper 转写 → 作答），转写需要 `openai-whisper`；装好后同一单元实测 6 次提交、3 项完成，`完成度 3/122`。
+
 ### 修复
 
 - `is_native_windows_path` 不再看运行平台，只在 `\\server\share` 与 `X:` 上放行；`/c/Temp`、`/tmp` 一律按 MSYS 路径转换。
