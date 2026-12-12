@@ -2,6 +2,19 @@
 
 ## 未发布
 
+### 修 CI（Linux 上被误判的「原生路径」）
+
+- `unipus_helper/paths.py` 的 `is_native_windows_path` 原先有 `if os.name != "nt": return True`
+  的早退，导致 ubuntu runner（Python 3.13）把 `/c/Temp` 直接判成原生路径、`msys_to_windows`
+  永远走不到，`test_temp_paths` 一直红（从 `075b935` 起 CI 全红）。
+- 现在改成**纯字符串判定**：只认盘符前缀（`C:`）与 UNC 前缀（`\\srv\share`），其余一律 False，
+  结果与运行平台无关；`ensure_writable_temp_dir` 的候选链（TEMP/TMP → LOCALAPPDATA → `logs/tmp` → `.tmp`）
+  在非 Windows 上仍能落盘（每个候选都建目录 + 写探针试写）。
+- `tests/test_temp_paths.py` 把原来那条「POSIX 平台一律放行」换成「判定与平台无关」；
+  `tests/test_qml_smoke.py` 把 `QQuickStyle.setStyle` 提到模块级，消掉 CI 日志里的
+  `QQuickStyle::setStyle() must be called before ...`。
+- 424 条全绿；CI 从 `b2449cc` 起转绿。
+
 ### 协议层提交重放（`scripts/submit_replay.py`）
 
 - 文本 / 阅读类任务可**完全不碰页面**：`--empty` 生成 `submitType:2 + quesDatas:[]` 的最小 body，
