@@ -147,6 +147,86 @@ def classify(body: Any, status: Optional[int] = None) -> Ack:
     return Ack("unknown", code, message, 0.0, text[:400])
 
 
+@dataclass(frozen=True)
+class Progress:
+    """成功回包里「平台到底记了什么」—— 2026-12-12 真回包结构。
+
+    真回包（fill 型，HTTP 200）::
+
+        {"code":0,"message":"成功","data":{
+            "analysis":"unipus.…",              # 非空 = 这一份已经机评过
+            "state":{"state":1,"expired":false,"lastSubmit":1797019631,
+                     "score":[1,1,1,1,1,1,1],"score_avg":100,"score_pct":1,
+                     "real_score_pct":1,"not_start":false,"score_avg":0,"score_pct":0},
+            "strategy":{"startTime":…,"endTime":…,"required":true,"task_mini_score_pct":0},
+            "version":"1797048454"}}
+
+    ``score_pct`` 在实测里出现过两种量纲（``1`` 与 ``0``），所以这里**原样保留**，
+    不替调用方换算百分比 —— 认不准的数字不猜。
+    """
+
+    state: Optional[int] = None
+    expired: Optional[bool] = None
+    graded: bool = False
+    score_pct: Optional[float] = None
+    real_score_pct: Optional[float] = None
+    required: Optional[bool] = None
+    version: Optional[str] = None
+    last_submit: Optional[int] = None
+
+    def describe(self) -> str:
+        bits = []
+        if self.state is not None:
+            bits.append(f"平台状态 {self.state}")
+        bits.append("已机评" if self.graded else "待机评")
+        if self.score_pct is not None:
+            bits.append(f"score_pct={self.score_pct:g}")
+        if self.required is not None:
+            bits.append("必修" if self.required else "选修")
+        return "，".join(bits)
+
+
+def _num(value):
+    if isinstance(value, bool) or value is None:
+        return None
+    if isinstance(value, (int, float)):
+        return float(value)
+    return None
+
+
+def progress(body: Any) -> Optional[Progress]:
+    """从成功回包里取出平台记账信息；不是成功回包就没有这东西（回 ``None``）。"""
+
+    payload = _json_payload(body)
+    if payload is None:
+        return None
+    if payload.get("code") not in (0, "0"):
+        return None
+    data = payload.get("data")
+    if not isinstance(data, Mapping):
+        return None
+    state = data.get("state")
+    state = state if isinstance(state, Mapping) else {}
+    strategy = data.get("strategy")
+    strategy = strategy if isinstance(strategy, Mapping) else {}
+    analysis = data.get("analysis")
+    state_int = state.get("state")
+    if isinstance(state_int, bool) or not isinstance(state_int, (int, float)):
+        state_int = None
+    else:
+        state_int = int(state_int)
+    return Progress(
+        state=state_int,
+        expired=state.get("expired") if isinstance(state.get("expired"), bool) else None,
+        graded=bool(isinstance(analysis, str) and analysis.strip()),
+        score_pct=_num(state.get("score_pct")),
+        real_score_pct=_num(state.get("real_score_pct")),
+        required=strategy.get("required") if isinstance(strategy.get("required"), bool) else None,
+        version=str(data.get("version")) if data.get("version") is not None else None,
+        last_submit=int(state["lastSubmit"]) if isinstance(state.get("lastSubmit"), int) else None,
+    )
+
+
 def decide(ack: Ack, attempts: int, max_attempts: int = 2) -> str:
     """下一步该干什么：``done`` / ``retry`` / ``give_up``。
 

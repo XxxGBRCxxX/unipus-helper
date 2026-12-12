@@ -45,18 +45,40 @@ import time
 from dataclasses import dataclass
 from typing import Dict, Optional
 
-#: 题型 → 底盘间隔（秒）。键取自 ``model.KIND_*`` 与上游配置里的题型名。
+#: 题型 → 底盘间隔（秒）。**2026-12-12 真账号实测回填**（Unit 6，真提交 9 次）：
+#:
+#: * 相邻两次「答案提交」间隔 **22.7s / 22.6s**（两次都是 fill 型，中间没有视频）；
+#: * 空提交（``submitType=2`` 心跳）间隔 12.5 / 13.2 / 15.5 / 11.7s —— 它不落答案，
+#:   不该拿它当题型底盘；116.9s 那次中间夹了一整条视频任务，也不代表题型间隔；
+#: * 平台限流实测：92 秒内 7 连击**没触发**；随后约 50 秒打 16 次 → 先 ``600001``、
+#:   继续打就升成 ``600002``（回包里 ``msg`` 是「您的操作过于频繁…」）。
+#:
+#: 取法 = 实测间隔 × 1.05（只往安全侧收一点，不用「看起来好看」的整数），
+#: 没测到的题型沿用「宁慢勿快」的 22s / 30s。键优先用 ``model.KIND_*``；
+#: 上游那套旧名字（discussion/choice/cloze…）留成别名，查表时两条都认。
 KIND_INTERVALS: Dict[str, float] = {
+    # model.KIND_*
+    "single": 20.0,
+    "multi": 20.0,
+    "tf": 20.0,
+    "dropdown": 20.0,
+    "fill": 24.0,        # 实测 22.6s → 24
+    "banked": 24.0,      # 同一类填空题，跟着 fill
+    "sorting": 22.0,
+    "pairs": 22.0,
+    "short": 30.0,
+    "speaking": 30.0,
+    "record": 30.0,
+    "unknown": 22.0,
+    # 上游旧名别名
+    "choice": 20.0,
+    "multichoice": 20.0,
+    "matching": 22.0,
+    "cloze": 24.0,
     "discussion": 30.0,
     "writing": 30.0,
     "translation": 30.0,
     "oral": 30.0,
-    "recording": 30.0,
-    "choice": 20.0,
-    "multichoice": 20.0,
-    "sorting": 20.0,
-    "matching": 20.0,
-    "cloze": 22.0,
 }
 
 #: 默认底盘（题型认不出时用）。

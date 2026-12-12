@@ -1,11 +1,11 @@
 交付清单（2026-12-12，第四次出包：协议客户端 + 提交节流接线）
 ================================================================
 
-1) UnipusAI-Helper-3.9.18-algo-win64.zip
+1) UnipusAI-Helper-3.9.19-algo-win64.zip
    可直接分享的运行包（免安装，解压即用）
-   字节：103,366,037（98.6 MB）／条目 2,300／解压后 240,559,390 字节（229.4 MB）
-   SHA256：e18bdfe9890f7d5c92a21f4ab24c1f9458cf8ffd4b8a38b5c4e201b351e39ac9
-   内含：UnipusAI-Helper/（主程序 16,257,137 字节 + _internal + 算法包 + 使用说明.txt）
+   字节：103,371,890（98.6 MB）／条目 2,301／解压后 240,572,635 字节（229.4 MB）
+   SHA256：CBC4DB15EED68DC20A1EC2D90540B2D1590F5C87266561C0C98CBDE256CC1F65
+   内含：UnipusAI-Helper/（主程序 16,259,969 字节 + _internal + 算法包 + 使用说明.txt）
    验证：主程序 --selftest → 7/7（算法层生效）与 7/7（降级路径 --no-algo）；
          用真 config.json 实跑 → 窗口出现、`boot: 浏览器已连接`、`登录认证来源: cookie`
          （Edge 在 159 上仍先报 tab crashed，兼容模式接手后连上，属预期路径）。
@@ -20,7 +20,7 @@
       统一过闸门；限流分支把平台码喂回节流器，成功分支记 "ok" 清计数。
       桥 `_bridge_call("pacer_wait" / "pacer_note_sent" / "pacer_note_ack")`，
       算法层没装时整条闸门消失、行为与上游完全一致。
-   ③ 单测 362 条（13 个文件，新增 62 条：protocol 20 + pacer 22 + ack 20），
+   ③ 单测 378 条（14 个文件；本轮再 +16：真回包 13 条 + 包门面 3 条），
       上游 17 个模块 341 条全绿（含 21 条接线测试）。
    ④ 节流器支持 `UNIPUS_PACER_DRY=1`（一律不等），只在单测与离线自检里用。
 
@@ -48,10 +48,19 @@
    本轮新增的接线见同一篇「九、协议客户端 + 提交节流的接线实况」；
    提交回执判定见「零之四」，节流取值见 docs/算法完善说明.md 第 11 节。
 
-没验到的（如实记）：
-- /course/api/v3/submit 的成功回包仍未抓到 → submit_ack 的 ok 分支只有单测；
-- 直提 newExploration/submit 回 nginx 405（浏览器里那条是另一条链路）；
-- 节流参数是保守标定（取九个实现的上界），不是真账号跑完一单元后的实测拟合。
+本轮（3.9.19，2026-12-12 下午）真账号实测补齐：
+- `newExploration/submit` 的**成功回包已抓到**：9 次提交 7 次 `code:0`（`data.state.state=1`、
+  `data.state.real_score_pct`、`data.analysis` 非空=已机评），2 次 `600002`（用 `msg` 键）。
+  回包结构冻进 `submit_ack.progress()` 与 `tests/test_measured_20261212.py`（16 条）。
+- 405 根因：页面相对路径 → `/_explorationpc_default/course/api/...` → nginx 静态位置；绝对路径同一份 body 回 200。见协议文档 8.4。
+- `KIND_INTERVALS` 按实测回填：答案提交 17~23 秒、心跳 12~15 秒、读接口 16 次/50 秒起 600001。
+- 修掉一个只在打包版暴露的坑：`progress` 被误列进 `unipus_algorithm._CORE`（函数当模块），已改导出并加 3 条门面测试。
+- 提交判定改成看监视器的 `code:0`：按钮消失不再算成功（实测 600002 时按钮照样收起），限流即等 90/180 秒重提一次。
+
+仍没验到（如实记）：
+- 讨论/写作题的真提交回包（Unit 6 只有选择/填空/录音）；
+- 录音题音频上传路径（`record:{"url":""}` 仍是占位）；
+- 老端点 `/v3/submit/{course}/{node}` 的成功回包（只测到 600001/600002 与 400）。
 
 说明：这个目录只放分享产物，构建中间件（dist/、_stage/、_stage_src/）一律不进交付内容。
       抓包样本里的 cookie 与账号信息一律不带（protocol/.cookies.json、logs/*.json 都在剔除名单里）。

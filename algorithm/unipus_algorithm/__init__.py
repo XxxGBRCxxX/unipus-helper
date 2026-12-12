@@ -56,4 +56,7 @@ for _name in _CORE + _OPTIONAL:
         globals()[_name] = None
         MISSING[_name] = f"{type(_exc).__name__}: {_exc}"
 
-__all__ = ["__version__", "MISSING", *_CORE, *_OPTIONAL]
+# ``progress`` 不是模块，是 ``submit_ack`` 里的纯函数；这里转出来省得调用方记路径
+progress = getattr(submit_ack, "progress", None)
+
+__all__ = ["__version__", "MISSING", "progress", *_CORE, *_OPTIONAL]

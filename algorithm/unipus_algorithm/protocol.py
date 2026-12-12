@@ -244,14 +244,18 @@ class UnipusProtocol:
 
     def submit_ack(self, body: Any, status: int = 200) -> Dict[str, Any]:
         """把提交回包归类成 ``ok / rate_limited / fatal / unknown``（见 submit_ack）。"""
-        from .submit_ack import classify
+        from .submit_ack import classify, progress
 
         ack = classify(body, status)
+        got = progress(body)
         return {
             "verdict": ack.state,
             "code": ack.code,
             "message": ack.message,
             "retry_after": ack.retry_after,
+            "state": got.state if got else None,
+            "graded": bool(got.graded) if got else False,
+            "score_pct": got.score_pct if got else None,
         }
 
 
