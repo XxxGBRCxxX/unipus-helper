@@ -4,9 +4,9 @@ U校园自动学习工具（Windows x64，自带算法层）。
 
 > 本项目已转为闭源分发，仓库仅保留下载链接与使用说明。
 
-## 下载最新版（3.9.24）
+## 下载（最新版直链）最新版（3.9.24）
 
-- [UnipusAI-Helper-3.9.24-algo-win64.zip](https://github.com/XxxGBRCxxX/unipus-helper/releases/download/v3.9.24/UnipusAI-Helper-3.9.24-algo-win64.zip)
+- [UnipusAI-Helper-3.9.24-algo-win64.zip](https://github.com/XxxGBRCxxX/unipus-helper/raw/main/versions/UnipusAI-Helper-3.9.24-algo-win64.zip)
 - 大小：104486893 字节（约 99.6 MB）
 - SHA-256：`faaebe28e70e6deeeee374b90be13b2d7ee80354a92ddeab1fe54eb672bd70dc`
 
