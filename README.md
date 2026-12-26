@@ -24,7 +24,7 @@ U 校园助手在上游 UnipusAI-Helper 的基础上重写算法层：把散在�
 - AES-128-ECB 用纯标准库实现，FIPS-197 向量对照通过
 - 算法层 18 模块、436 条单测全绿，另含协议客户端、提交节流、完成度估算、视频打点与录音链；缺席即退回上游逻辑
 
-## 功能（共 34 项）
+## 功能（共 36 项）
 
 ### 安装与启动（3）
 
@@ -36,7 +36,7 @@ U 校园助手在上游 UnipusAI-Helper 的基础上重写算法层：把散在�
 
 - **无头运行模式** — 设置 automation_mode 或环境变量 UNIPUS_HEADLESS=1 就不开浏览器窗口跑（冻结包实测认这个开关）；UNIPUS_PROFILE_DIR 复用固定档案保留登录态；scripts/export_cookies.py 从运行中的 Edge 走 CDP 导 cookie，启动时 Network.setCookie 注入；登录失败不再静默——无表单、主页 25 秒未就绪、被弹回 SSO 各有提示。
 
-### 登录与配置（6）
+### 登录与配置（7）
 
 - **账号登录** — 配置页可以填账号密码，也可以在 Edge 里手动登录后由程序接管会话，两种方式都不需要装额外浏览器插件。
 - **模型配置可留空** — 接口地址、密钥与模型名三项都能留空：留空时只走官方答案接口做客观题，主观题直接跳过，不会空转报错。
@@ -44,6 +44,13 @@ U 校园助手在上游 UnipusAI-Helper 的基础上重写算法层：把散在�
 - **界面改版与项目地址** — 主界面改成左侧边栏三页（课程任务 / 运行日志 / 关于），Ctrl+1..4 切页；关于页新增项目地址卡，能一键复制或在浏览器打开本仓库。
 - **协议层登录（3.9.24）** — 先直连 sso.unipus.cn 协议拿 Cookie 再灌进浏览器，遇验证码/风控自动回退表单登录；login_mode 可选 auto / protocol / browser；未登录中途走协议回灌，不弹可见窗口。
 - **课程目录协议化（3.9.26）** — 课程目录改协议层读取：账号信息 → 课程列表 → 学习策略 → 课程结构 → 各单元学习记录，纯协议拼出与浏览器扫描同构的任务树（已完成/进行中/未开始、必修、计分、分数、分节路径），不用先打开目录页逐单元点；任一接口失败 / 未登录 / 多门课认不出当前课程 / 没有 requests，自动回退浏览器扫描，老路径不变
+- **登录态自动恢复（3.9.27）** — 任务开始前与任务失败后检查登录态（401/403、被跳回 sso.unipus.cn、登录失效文案）；失效时用账号密码走协议层重登并回灌浏览器 Cookie，一轮最多重登 3 次、指数退避 2s→30s；auto_relogin 可关，遇验证码退回手动登录。
+
+### 自动化（3）
+
+- **失败重试、多章节并行与多账号（3.9.27）** — auto_retry（0~3，默认 1）让失败任务自动重试；协议目录按 parallel_units（1~8，默认 4）分组并发拉取各单元学习记录，结果保序、单章失败不影响整棵树；accounts 列表 + active_account / --account / UNIPUS_ACCOUNT 可切多个账号。
+- **无头运行与登录态复用** — UNIPUS_HEADLESS=1（或配置 automation_mode=headless）就不开浏览器窗口跑；UNIPUS_PROFILE_DIR 复用档案保留登录态，scripts/export_cookies.py 走 CDP 从运行中的 Edge 导 cookie，启动时注入。登录失败不再静默：没有登录表单、主页超时、被弹回 SSO 三种情况各自给一句能照做的提示。
+- **无人值守多轮续跑** — --auto=all --auto-rounds=N：扫到未完成任务就开跑，跑完一轮重新扫描接力。本轮 0 新增、没有待处理或到轮数上限就停，原因原话进日志。实测一门课 122 项：第 1 轮 35 分钟完成 33 项（27%），续跑只选剩下 89 项，视频转写缓存命中不重复识别。
 
 ### 官方答案接口（3）
 
@@ -94,11 +101,6 @@ U 校园助手在上游 UnipusAI-Helper 的基础上重写算法层：把散在�
 - **源码与打包** — 仓库里有算法层源码、测试与两份打包脚本，能重出程序包与源码包；文档写清替换点与回退方法。
 - **开源合规** — 上游与参考实现多是 AGPL 一类的开源项目，二次分发要保留来源与许可说明，方便别人接着改。
 
-### 自动化（2）
-
-- **无头运行与登录态复用** — UNIPUS_HEADLESS=1（或配置 automation_mode=headless）就不开浏览器窗口跑；UNIPUS_PROFILE_DIR 复用档案保留登录态，scripts/export_cookies.py 走 CDP 从运行中的 Edge 导 cookie，启动时注入。登录失败不再静默：没有登录表单、主页超时、被弹回 SSO 三种情况各自给一句能照做的提示。
-- **无人值守多轮续跑** — --auto=all --auto-rounds=N：扫到未完成任务就开跑，跑完一轮重新扫描接力。本轮 0 新增、没有待处理或到轮数上限就停，原因原话进日志。实测一门课 122 项：第 1 轮 35 分钟完成 33 项（27%），续跑只选剩下 89 项，视频转写缓存命中不重复识别。
-
 ## 截图
 
 <details>
@@ -121,22 +123,30 @@ U 校园助手在上游 UnipusAI-Helper 的基础上重写算法层：把散在�
 本仓库自带可运行成品：
 
 ```
-https://github.com/XxxGBRCxxX/unipus-helper/raw/main/versions/UnipusAI-Helper-3.9.26-algo-win64.zip
+https://github.com/XxxGBRCxxX/unipus-helper/raw/main/versions/UnipusAI-Helper-3.9.27-algo-win64.zip
 ```
 
-[点此直接下载](https://github.com/XxxGBRCxxX/unipus-helper/raw/main/versions/UnipusAI-Helper-3.9.26-algo-win64.zip)（104,274,956 字节 / 99.4 MB）—— 也可以到仓库 dist/ 目录自己取。
+[点此直接下载](https://github.com/XxxGBRCxxX/unipus-helper/raw/main/versions/UnipusAI-Helper-3.9.27-algo-win64.zip)（104,281,274 字节 / 99.5 MB）—— 也可以到仓库 dist/ 目录自己取。
 
 ```
-SHA256  c7e9a4240d6c2b190a816303889fde9ff2482a5be5fc1dedff2f421f900af152
+SHA256  e2bc70b2e3ac4a47197784d98f9f26c6a1a38a0b0af361c6454ddefd8485a2b8
 ```
 
-更新于 2026-12-25（文件在仓库里最后一次变化的时间）。
+更新于 2026-12-26（文件在仓库里最后一次变化的时间）。
 
 打不开 GitHub 时把下载地址套一层镜像：`https://gh-proxy.com/` + 原地址（服务器直出）。
 
 解压后运行 UnipusAI-Helper.exe；保持上游开源项目许可证约定（AGPL-3.0）。
 
 ## 更新日志
+
+### 3.9.27（2026-12-26）
+
+- 登录态自动检查与自动重登：任务开始前、任务失败后判定登录是否失效（401/403、被跳回 sso.unipus.cn、登录失效文案），用配置的账号密码走协议层重登并把 Cookie 灌回浏览器；一轮最多 3 次、指数退避 2s→30s，成功完成一项后清零
+- 任务失败自动重试：auto_retry（0~3，默认 1）控制错误任务自动重试次数，重试前同样复查登录态，不把「登录掉了」当成题目失败
+- 多章节并行读取：协议目录按 parallel_units（1~8，默认 4）分组并发拉取各单元学习记录，结果按原顺序归位、单章失败不影响整棵树
+- 多账号：config.json 的 accounts 列表 + active_account、命令行 --account <key>、环境变量 UNIPUS_ACCOUNT 切换账号；老单账号配置自动兼容
+- 新增 tests/test_accounts_session_parallel.py 30 条；全套 445 条测试通过；冻结包自检 7/7 双向
 
 ### 3.9.26（2026-12-25）
 
@@ -213,7 +223,7 @@ python run_tests.py
 
 ## 现状与已知不足
 
-v3.9.26：课程目录改协议层读取（账号→课程→策略→结构→单元学习记录，不点目录页就得到整棵任务树与完成状态），任何一步失败自动回退浏览器扫描；单测 417 passed；冻结包自检 7/7 双向。
+v3.9.27：登录态自动恢复 · 失败自动重试 · 多章节并行 · 多账号切换；单测 445 passed；冻结包自检 7/7 双向。
 
 ## 交流
 
