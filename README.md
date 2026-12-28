@@ -24,7 +24,7 @@ U 校园助手在上游 UnipusAI-Helper 的基础上重写算法层：把散在�
 - AES-128-ECB 用纯标准库实现，FIPS-197 向量对照通过
 - 算法层 18 模块、436 条单测全绿，另含协议客户端、提交节流、完成度估算、视频打点与录音链；缺席即退回上游逻辑
 
-## 功能（共 36 项）
+## 功能（共 37 项）
 
 ### 安装与启动（3）
 
@@ -46,7 +46,7 @@ U 校园助手在上游 UnipusAI-Helper 的基础上重写算法层：把散在�
 - **课程目录协议化（3.9.26）** — 课程目录改协议层读取：账号信息 → 课程列表 → 学习策略 → 课程结构 → 各单元学习记录，纯协议拼出与浏览器扫描同构的任务树（已完成/进行中/未开始、必修、计分、分数、分节路径），不用先打开目录页逐单元点；任一接口失败 / 未登录 / 多门课认不出当前课程 / 没有 requests，自动回退浏览器扫描，老路径不变
 - **登录态自动恢复（3.9.27）** — 任务开始前与任务失败后检查登录态（401/403、被跳回 sso.unipus.cn、登录失效文案）；失效时用账号密码走协议层重登并回灌浏览器 Cookie，一轮最多重登 3 次、指数退避 2s→30s；auto_relogin 可关，遇验证码退回手动登录。
 
-### 自动化（3）
+### 自动化（4）
 
 - **失败重试、多章节并行与多账号（3.9.27）** — auto_retry（0~3，默认 1）让失败任务自动重试；协议目录按 parallel_units（1~8，默认 4）分组并发拉取各单元学习记录，结果保序、单章失败不影响整棵树；accounts 列表 + active_account / --account / UNIPUS_ACCOUNT 可切多个账号。
 - **无头运行与登录态复用** — UNIPUS_HEADLESS=1（或配置 automation_mode=headless）就不开浏览器窗口跑；UNIPUS_PROFILE_DIR 复用档案保留登录态，scripts/export_cookies.py 走 CDP 从运行中的 Edge 导 cookie，启动时注入。登录失败不再静默：没有登录表单、主页超时、被弹回 SSO 三种情况各自给一句能照做的提示。
@@ -101,6 +101,8 @@ U 校园助手在上游 UnipusAI-Helper 的基础上重写算法层：把散在�
 - **源码与打包** — 仓库里有算法层源码、测试与两份打包脚本，能重出程序包与源码包；文档写清替换点与回退方法。
 - **开源合规** — 上游与参考实现多是 AGPL 一类的开源项目，二次分发要保留来源与许可说明，方便别人接着改。
 
+- **重试/跳过策略重构（3.9.28）** — 手机端任务自动跳过（正文命中手机端提示即记为「手机端任务」，不计入未完成、不重试）；限流重试次数与总等待预算可配（rate_limit_retries 默认 5、rate_limit_budget 默认 1800s），冷却结束自动重提；主循环后按 sweep_rounds（默认 1）再跑一轮收尾重试，把剩下的失败/待确认任务补完。
+
 ## 截图
 
 <details>
@@ -123,22 +125,31 @@ U 校园助手在上游 UnipusAI-Helper 的基础上重写算法层：把散在�
 本仓库自带可运行成品：
 
 ```
-https://github.com/XxxGBRCxxX/unipus-helper/raw/main/versions/UnipusAI-Helper-3.9.27-algo-win64.zip
+https://github.com/XxxGBRCxxX/unipus-helper/raw/main/versions/UnipusAI-Helper-3.9.28-algo-win64.zip
 ```
 
-[点此直接下载](https://github.com/XxxGBRCxxX/unipus-helper/raw/main/versions/UnipusAI-Helper-3.9.27-algo-win64.zip)（104,281,274 字节 / 99.5 MB）—— 也可以到仓库 dist/ 目录自己取。
+[点此直接下载](https://github.com/XxxGBRCxxX/unipus-helper/raw/main/versions/UnipusAI-Helper-3.9.28-algo-win64.zip)（104,320,900 字节 / 99.5 MB）—— 也可以到仓库 dist/ 目录自己取。
 
 ```
-SHA256  e2bc70b2e3ac4a47197784d98f9f26c6a1a38a0b0af361c6454ddefd8485a2b8
+SHA256  c411eb9ea02ecf4ad00e4d2b856fa2b5cff68489fb9f6d1868b2ed80e5fff2bf
 ```
 
-更新于 2026-12-26（文件在仓库里最后一次变化的时间）。
+更新于 2026-12-28（文件在仓库里最后一次变化的时间）。
 
 打不开 GitHub 时把下载地址套一层镜像：`https://gh-proxy.com/` + 原地址（服务器直出）。
 
 解压后运行 UnipusAI-Helper.exe；保持上游开源项目许可证约定（AGPL-3.0）。
 
 ## 更新日志
+
+### 3.9.28（2026-12-28）
+
+- 重试/跳过策略重构（算法层新增 retry_policy.py，纯逻辑零依赖）：手机端任务自动跳过、限流自动重试可配置、收尾重试轮
+- 手机端任务自动跳过：任务页正文命中「需在手机端完成」提示就记为「手机端任务」，不计入未完成、不重试、收尾轮也不再碰
+- 限流自动重试：600001/600002 重提次数从写死 2 次改成 rate_limit_retries（0~20，默认 5），总等待预算 rate_limit_budget（默认 1800s，上限 7200s）；冷却结束自动点「返回修改」重提、预算用尽才留下未完成
+- 收尾重试轮 sweep_rounds（0~3，默认 1）：主循环跑完再补跑一轮「失败 / 跳过无答案 / 待确认」任务，排除手机端、待上传、被前置锁住、未配 AI 的任务
+- algo_bridge 新增六个桥接入口（detect_mobile_only / is_mobile_tab / collect_sweep_targets / make_rate_limit_budget / extend_wait_cap / summarize_retry_plan），算法层缺失时逐项安全回退
+- 新增 algorithm/tests/test_retry_policy.py 与收尾轮用例；算法层 454 条 + 主程序 454 条测试通过；冻结包自检 9/9 双向
 
 ### 3.9.27（2026-12-26）
 
@@ -223,7 +234,7 @@ python run_tests.py
 
 ## 现状与已知不足
 
-v3.9.27：登录态自动恢复 · 失败自动重试 · 多章节并行 · 多账号切换；单测 445 passed；冻结包自检 7/7 双向。
+v3.9.28：限流自动重试 · 手机端自动跳过 · 收尾重试轮；单测 454 passed（算法层）/ 454 passed（主程序）；冻结包自检 9/9 双向。
 
 ## 交流
 
