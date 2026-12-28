@@ -24,7 +24,7 @@ U 校园助手在上游 UnipusAI-Helper 的基础上重写算法层：把散在�
 - AES-128-ECB 用纯标准库实现，FIPS-197 向量对照通过
 - 算法层 18 模块、436 条单测全绿，另含协议客户端、提交节流、完成度估算、视频打点与录音链；缺席即退回上游逻辑
 
-## 功能（共 39 项）
+## 功能（共 40 项）
 
 ### 安装与启动（3）
 
@@ -46,12 +46,13 @@ U 校园助手在上游 UnipusAI-Helper 的基础上重写算法层：把散在�
 - **课程目录协议化（3.9.26）** — 课程目录改协议层读取：账号信息 → 课程列表 → 学习策略 → 课程结构 → 各单元学习记录，纯协议拼出与浏览器扫描同构的任务树（已完成/进行中/未开始、必修、计分、分数、分节路径），不用先打开目录页逐单元点；任一接口失败 / 未登录 / 多门课认不出当前课程 / 没有 requests，自动回退浏览器扫描，老路径不变
 - **登录态自动恢复（3.9.27）** — 任务开始前与任务失败后检查登录态（401/403、被跳回 sso.unipus.cn、登录失效文案）；失效时用账号密码走协议层重登并回灌浏览器 Cookie，一轮最多重登 3 次、指数退避 2s→30s；auto_relogin 可关，遇验证码退回手动登录。
 
-### 自动化（6）
+### 自动化（7）
 
 - **失败重试、多章节并行与多账号（3.9.27）** — auto_retry（0~3，默认 1）让失败任务自动重试；协议目录按 parallel_units（1~8，默认 4）分组并发拉取各单元学习记录，结果保序、单章失败不影响整棵树；accounts 列表 + active_account / --account / UNIPUS_ACCOUNT 可切多个账号。
 - **重试/跳过策略重构（3.9.28）** — 手机端任务自动跳过（正文命中手机端提示即记为「手机端任务」，不计入未完成、不重试）；限流重试次数与总等待预算可配（rate_limit_retries 默认 5、rate_limit_budget 默认 1800s），冷却结束自动重提；主循环后按 sweep_rounds（默认 1）再跑一轮收尾重试，把剩下的失败/待确认任务补完。
 - **多账号管理 · 章节并行 · 配置即时生效（3.9.29）** — 主窗口「账号」栏一键切换账号（自动重新登录并重扫目录），多账号时多一颗「逐个账号处理」按钮；章节并行 1–4 道（parallel_lanes），每道各自一个浏览器只处理分到自己章节的任务并各自显示进度；配置保存即时生效无需重启；配置窗口补上并行 / 重试相关字段；打包版隐藏命令行黑框。
 - **河工大AI 通道：学校统一账号登录（3.9.30）** — AI 通道新增「河工大AI（学号 + 密码）」，走 CAS 协议登录 auth.haut.edu.cn，无需 API Key；自动拿 console / web 双票并支持过期续票，OpenAI 兼容层直接复用全部现有问答链路；配置窗口加入通道下拉与学号 / 密码 / 应用编号字段，保存按通道分开校验。
+- **识图兜底与下拉选项修复（3.9.31）** — AI 无答案的题先重问再自动截图交识图模型兜底（vision_fallback 可关）；下拉选项改为轮询读取可见候选、空则 ESC 后重试一次，序号越界给明确日志。
 - **无头运行与登录态复用** — UNIPUS_HEADLESS=1（或配置 automation_mode=headless）就不开浏览器窗口跑；UNIPUS_PROFILE_DIR 复用档案保留登录态，scripts/export_cookies.py 走 CDP 从运行中的 Edge 导 cookie，启动时注入。登录失败不再静默：没有登录表单、主页超时、被弹回 SSO 三种情况各自给一句能照做的提示。
 - **无人值守多轮续跑** — --auto=all --auto-rounds=N：扫到未完成任务就开跑，跑完一轮重新扫描接力。本轮 0 新增、没有待处理或到轮数上限就停，原因原话进日志。实测一门课 122 项：第 1 轮 35 分钟完成 33 项（27%），续跑只选剩下 89 项，视频转写缓存命中不重复识别。
 
@@ -126,13 +127,13 @@ U 校园助手在上游 UnipusAI-Helper 的基础上重写算法层：把散在�
 本仓库自带可运行成品：
 
 ```
-https://github.com/XxxGBRCxxX/unipus-helper/raw/main/versions/UnipusAI-Helper-3.9.30-algo-win64.zip
+https://github.com/XxxGBRCxxX/unipus-helper/raw/main/versions/UnipusAI-Helper-3.9.31-algo-win64.zip
 ```
 
-[点此直接下载](https://github.com/XxxGBRCxxX/unipus-helper/raw/main/versions/UnipusAI-Helper-3.9.30-algo-win64.zip)（104,365,052 字节 / 99.5 MB）—— 也可以到仓库 dist/ 目录自己取。
+[点此直接下载](https://github.com/XxxGBRCxxX/unipus-helper/raw/main/versions/UnipusAI-Helper-3.9.31-algo-win64.zip)（104,588,349 字节 / 99.7 MB）—— 也可以到仓库 dist/ 目录自己取。
 
 ```
-SHA256  d26b3d0a90679933f3638418f1f5a2ba8dc9af5a209b161600f2e494f1f992c5
+SHA256  f14a7271bdf979e10dcde3aac60429276fe6768bcdc5e898fed5715a782e3fed
 ```
 
 更新于 2026-12-28（文件在仓库里最后一次变化的时间）。
@@ -142,6 +143,14 @@ SHA256  d26b3d0a90679933f3638418f1f5a2ba8dc9af5a209b161600f2e494f1f992c5
 解压后运行 UnipusAI-Helper.exe；保持上游开源项目许可证约定（AGPL-3.0）。
 
 ## 更新日志
+
+### 3.9.31（2026-12-28）
+
+- 识图截图兜底（vision_fallback，默认开）：先让 AI 重问一遍仍无答案的题，把题目区域截图交给识图模型看题补答，识别出的答案按题号 + 题型对齐回填；配置窗口「识图模式」下新增「截图兜底」开关
+- 新增 AISolver 的 _question_screenshot / _extract_answer_for_question / _repair_questions / _vision_fallback_questions：二次修正后仍有失败题才滑到兜底，避免每题都截图烧额度
+- 下拉选择修复：点击触发器失败时回退 JS click 并在 finally 里 ESC 清场；打开后 2.5 秒内轮询可见候选项（过滤隐藏与占位符），为空则 ESC 后重点一次；按序号选项时用可见选项下标，越界日志写清菜单实际项数
+- 解析/作答时遇到缺选项的题，先探测下拉前 3 个可见候选项回填 banked_options，再交给 AI 判定
+- 新增 tests/test_vision_fallback_3931.py 14 条；主程序 501 条 + 算法层 454 条测试通过；冻结包自检 9/9 双向（修好 scripts/build_exe.ps1 算法目录优先级与自检正则）
 
 ### 3.9.30（2026-12-28）
 
@@ -252,7 +261,7 @@ python run_tests.py
 
 ## 现状与已知不足
 
-v3.9.30：新增河工大AI 通道（学校统一账号 CAS 登录 + SSE 对话，免 API Key）；单测 454 passed（算法层）/ 487 passed（主程序）；冻结包自检 9/9 双向。
+v3.9.31：AI 无答案题先重问再截图交识图模型兜底（vision_fallback），下拉选项轮询读取与越界修复；单测 454 passed（算法层）/ 501 passed（主程序）；冻结包自检 9/9 双向。
 
 ## 交流
 
